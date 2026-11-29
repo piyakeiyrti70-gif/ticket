@@ -309,12 +309,21 @@
             return JSON.parse(localStorage.getItem('registeredUsers') || '[]');
         }
 
+        // บันทึกอีเมลและเบอร์โทรของบัญชีที่ล็อกอินเข้า localStorage ทุกครั้ง
         function setActiveSession(userObj) {
+            const safeEmail = userObj.email || '-';
+            const safePhone = userObj.phone || '-';
+
             localStorage.setItem('authUser', userObj.username);
             localStorage.setItem('currentUser', userObj.username);
             localStorage.setItem('username', userObj.username);
-            localStorage.setItem('userPhone', userObj.phone || '-');
-            localStorage.setItem('userEmail', userObj.email || '-');
+            localStorage.setItem('userPhone', safePhone);
+            localStorage.setItem('userEmail', safeEmail);
+            localStorage.setItem('profile_' + userObj.username, JSON.stringify({
+                username: userObj.username,
+                email: safeEmail,
+                phone: safePhone
+            }));
         }
 
         function handleLogin(event) {
@@ -331,7 +340,8 @@
                 return;
             }
 
-            setActiveSession(matchedUser || { username: username, phone: '-', email: '-' });
+            const savedProfile = JSON.parse(localStorage.getItem('profile_' + username) || 'null');
+            setActiveSession(matchedUser || savedProfile || { username: username, phone: '-', email: '-' });
             window.location.replace('app.html');
         }
 
@@ -344,7 +354,8 @@
             const errorEl = document.getElementById('registerError');
 
             const users = getAllUsers();
-            if (users.some(u => u.username === username)) {
+            const existingIndex = users.findIndex(u => u.username === username);
+            if (existingIndex !== -1) {
                 errorEl.textContent = 'ชื่อผู้ใช้นี้มีคนใช้แล้ว กรุณาตั้งชื่ออื่นครับ';
                 return;
             }
@@ -353,7 +364,12 @@
             users.push(newUser);
             localStorage.setItem('registeredUsers', JSON.stringify(users));
 
-            // เก็บข้อมูลโปรไฟล์ไว้ แต่ยังไม่ตั้งค่า authUser จนกว่าจะกดเข้าสู่ระบบ
+            // เก็บอีเมลและเบอร์โทรแยกตามชื่อผู้ใช้ไว้ใช้ตอนล็อกอินครั้งถัดไป
+            localStorage.setItem('profile_' + username, JSON.stringify({
+                username,
+                phone,
+                email
+            }));
             localStorage.setItem('userPhone', phone || '-');
             localStorage.setItem('userEmail', email || '-');
             latestRegisteredUsername = username;
