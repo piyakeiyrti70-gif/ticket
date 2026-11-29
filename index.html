@@ -112,6 +112,14 @@
             transform: translateY(-1px);
         }
 
+        .error-msg {
+            color: #ff6b9d;
+            font-size: 0.88rem;
+            margin-top: 10px;
+            text-align: center;
+            min-height: 20px;
+        }
+
         .form-panel {
             display: none;
         }
@@ -230,12 +238,12 @@
         <div class="brand">🎟️ CONCERT PASS</div>
 
         <div class="tab-group">
-            <button type="button" class="tab-btn" id="loginTab" onclick="switchTab('login')">เข้าสู่ระบบ</button>
-            <button type="button" class="tab-btn active" id="registerTab" onclick="switchTab('register')">สมัครสมาชิก</button>
+            <button type="button" class="tab-btn active" id="loginTab" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+            <button type="button" class="tab-btn" id="registerTab" onclick="switchTab('register')">สมัครสมาชิก</button>
         </div>
 
         <!-- ฟอร์มเข้าสู่ระบบ -->
-        <form id="loginForm" class="form-panel" onsubmit="handleLogin(event)">
+        <form id="loginForm" class="form-panel active" onsubmit="handleLogin(event)">
             <div class="form-group">
                 <label for="loginUser">ชื่อผู้ใช้</label>
                 <input type="text" id="loginUser" class="form-control" placeholder="กรอกชื่อผู้ใช้" required>
@@ -245,13 +253,14 @@
                 <input type="password" id="loginPass" class="form-control" placeholder="กรอกรหัสผ่าน" required>
             </div>
             <button type="submit" class="submit-btn">เข้าสู่ระบบ</button>
+            <div class="error-msg" id="loginError"></div>
         </form>
 
         <!-- ฟอร์มสมัครสมาชิก -->
-        <form id="registerForm" class="form-panel active" onsubmit="handleRegister(event)">
+        <form id="registerForm" class="form-panel" onsubmit="handleRegister(event)">
             <div class="form-group">
                 <label for="regUser">ชื่อผู้ใช้</label>
-                <input type="text" id="regUser" class="form-control" placeholder="เช่น manyou" required>
+                <input type="text" id="regUser" class="form-control" placeholder="ตั้งชื่อผู้ใช้" required>
             </div>
             <div class="form-group">
                 <label for="regPass">รหัสผ่าน</label>
@@ -259,13 +268,14 @@
             </div>
             <div class="form-group">
                 <label for="regPhone">เบอร์โทรศัพท์</label>
-                <input type="tel" id="regPhone" class="form-control" placeholder="เช่น 0939782430" required>
+                <input type="tel" id="regPhone" class="form-control" placeholder="กรอกเบอร์โทรศัพท์" required>
             </div>
             <div class="form-group">
                 <label for="regEmail">อีเมล</label>
-                <input type="email" id="regEmail" class="form-control" placeholder="เช่น piyakeiyrt170@gmail.com" required>
+                <input type="email" id="regEmail" class="form-control" placeholder="กรอกอีเมล" required>
             </div>
             <button type="submit" class="submit-btn">ยืนยันการสมัครสมาชิก</button>
+            <div class="error-msg" id="registerError"></div>
         </form>
     </div>
 
@@ -289,36 +299,72 @@
             document.getElementById('registerTab').classList.toggle('active', !isLogin);
             document.getElementById('loginForm').classList.toggle('active', isLogin);
             document.getElementById('registerForm').classList.toggle('active', !isLogin);
+            document.getElementById('loginError').textContent = '';
+            document.getElementById('registerError').textContent = '';
         }
 
+        // ดึงรายชื่อบัญชีที่เคยสมัครไว้ทั้งหมด (รองรับหลาย User)
+        function getAllUsers() {
+            return JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+        }
+
+        // ส่วนที่ 3: ตั้งค่า Session ตอนเข้าสู่ระบบสำหรับทุก User
+        function setActiveSession(userObj) {
+            localStorage.setItem('authUser', userObj.username);
+            localStorage.setItem('currentUser', userObj.username);
+            localStorage.setItem('username', userObj.username);
+            localStorage.setItem('userPhone', userObj.phone || '-');
+            localStorage.setItem('userEmail', userObj.email || '-');
+        }
+
+        // เข้าสู่ระบบ
         function handleLogin(event) {
             event.preventDefault();
             const username = document.getElementById('loginUser').value.trim();
-            if (!username) return;
-            localStorage.setItem('currentUser', username);
-            localStorage.setItem('username', username);
-            window.location.href = 'app.html';
+            const password = document.getElementById('loginPass').value;
+            const errorEl = document.getElementById('loginError');
+
+            const users = getAllUsers();
+            const matchedUser = users.find(u => u.username === username && u.password === password);
+
+            if (users.length > 0 && !matchedUser) {
+                errorEl.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่หรือสมัครสมาชิกครับ';
+                return;
+            }
+
+            // บันทึกสถานะการเข้าสู่ระบบของ User ที่ล็อกอินเข้ามา
+            setActiveSession(matchedUser || { username: username, phone: '-', email: '-' });
+            window.location.replace('app.html');
         }
 
+        // สมัครสมาชิก
         function handleRegister(event) {
             event.preventDefault();
             const username = document.getElementById('regUser').value.trim();
+            const password = document.getElementById('regPass').value;
             const phone = document.getElementById('regPhone').value.trim();
             const email = document.getElementById('regEmail').value.trim();
+            const errorEl = document.getElementById('registerError');
 
-            if (!username) return;
+            const users = getAllUsers();
+            if (users.some(u => u.username === username)) {
+                errorEl.textContent = 'ชื่อผู้ใช้นี้มีคนใช้แล้ว กรุณาตั้งชื่ออื่นครับ';
+                return;
+            }
 
-            localStorage.setItem('currentUser', username);
-            localStorage.setItem('username', username);
-            localStorage.setItem('userPhone', phone);
-            localStorage.setItem('userEmail', email);
+            const newUser = { username, password, phone, email };
+            users.push(newUser);
+            localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+            // ตั้งค่าสถานะล็อกอินให้ User ใหม่ทันที
+            setActiveSession(newUser);
 
             document.getElementById('registeredUserName').textContent = username;
             document.getElementById('registerSuccessModal').classList.add('active');
         }
 
         function goToApp() {
-            window.location.href = 'app.html';
+            window.location.replace('app.html');
         }
     </script>
 
