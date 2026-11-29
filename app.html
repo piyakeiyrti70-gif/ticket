@@ -1,3 +1,9 @@
+(function checkSession() {
+    const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser');
+    if (!activeUser) {
+        window.location.replace('index.html');
+    }
+})();
 <!DOCTYPE html>
 <html lang="th">
 <head>
