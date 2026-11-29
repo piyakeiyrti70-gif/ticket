@@ -96,8 +96,8 @@
         }
 
         .profile-meta {
-            color: #9ca3af;
-            font-size: 0.92rem;
+            color: #cbd5e1;
+            font-size: 0.95rem;
             margin-bottom: 24px;
         }
 
@@ -671,7 +671,6 @@
 <body>
 
     <div class="container">
-        <!-- ปุ่มลูกศรย้อนกลับอย่างเดียว ไม่มีข้อความ -->
         <div class="top-bar">
             <a href="app.html" class="back-link" title="ย้อนกลับ" aria-label="ย้อนกลับ">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -681,7 +680,6 @@
             </a>
         </div>
 
-        <!-- การ์ดข้อมูลผู้ใช้ -->
         <div class="profile-card">
             <div class="profile-avatar" id="profileAvatar">U</div>
             <div class="profile-name" id="profileName">ผู้ใช้งาน</div>
@@ -693,7 +691,6 @@
             </div>
         </div>
 
-        <!-- หัวข้อประวัติการจอง + ปุ่มดู/ย่อรายการ -->
         <div class="section-header">
             <div class="header-left">
                 <h2 class="section-title">🎟️ ประวัติการจองบัตร (E-Ticket)</h2>
@@ -709,7 +706,6 @@
             <div class="ticket-list" id="ticketList"></div>
         </div>
 
-        <!-- ระบบเติมเงิน -->
         <div class="panel-card">
             <div class="panel-title">💳 ระบบเติมเงินผ่าน QR Code</div>
 
@@ -728,13 +724,11 @@
             <div class="status-msg" id="topupMsg"></div>
         </div>
 
-        <!-- ปุ่มออกจากระบบตรงกลางด้านล่าง ใหญ่ขึ้นเล็กน้อย -->
         <div class="bottom-logout-wrap">
             <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
         </div>
     </div>
 
-    <!-- ป๊อปอัปแสดง QR Code -->
     <div class="modal-overlay" id="qrModal">
         <div class="qr-modal-box">
             <div class="qr-title">📱 สแกน QR Code เพื่อเติมเงิน</div>
@@ -972,22 +966,35 @@
             return '';
         }
 
+        // ดึงอีเมลและเบอร์โทรของบัญชีผู้ใช้ที่กำลังใช้งานอยู่
         function findUserContact(username) {
-            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-            const found = users.find(u => u.username === username);
-            if (found) {
+            const key = (username || '').trim().toLowerCase();
+
+            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+            if (map[key] && (map[key].email !== '-' || map[key].phone !== '-')) {
                 return {
-                    email: found.email || localStorage.getItem('userEmail') || '-',
-                    phone: found.phone || localStorage.getItem('userPhone') || '-'
+                    email: map[key].email || '-',
+                    phone: map[key].phone || '-'
                 };
             }
-            const savedProfile = JSON.parse(localStorage.getItem('profile_' + username) || 'null');
-            if (savedProfile) {
+
+            const savedProfile = JSON.parse(localStorage.getItem('profile_' + key) || 'null');
+            if (savedProfile && (savedProfile.email !== '-' || savedProfile.phone !== '-')) {
                 return {
                     email: savedProfile.email || '-',
                     phone: savedProfile.phone || '-'
                 };
             }
+
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const found = users.find(u => (u.username || '').trim().toLowerCase() === key);
+            if (found) {
+                return {
+                    email: (found.email || '').trim() || localStorage.getItem('userEmail') || '-',
+                    phone: (found.phone || '').trim() || localStorage.getItem('userPhone') || '-'
+                };
+            }
+
             return {
                 email: localStorage.getItem('userEmail') || '-',
                 phone: localStorage.getItem('userPhone') || '-'
@@ -1002,6 +1009,9 @@
 
             const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
             const contact = findUserContact(savedUser);
+
+            localStorage.setItem('userEmail', contact.email);
+            localStorage.setItem('userPhone', contact.phone);
 
             document.getElementById('profileName').textContent = savedUser;
             document.getElementById('profileAvatar').textContent = savedUser.charAt(0).toUpperCase();
