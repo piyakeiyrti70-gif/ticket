@@ -309,21 +309,62 @@
             return JSON.parse(localStorage.getItem('registeredUsers') || '[]');
         }
 
-        // บันทึกอีเมลและเบอร์โทรของบัญชีที่ล็อกอินเข้า localStorage ทุกครั้ง
+        function saveUserContact(username, email, phone) {
+            const key = (username || '').trim().toLowerCase();
+            if (!key) return;
+
+            const contactObj = {
+                username: username.trim(),
+                email: (email || '').trim() || '-',
+                phone: (phone || '').trim() || '-'
+            };
+
+            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+            map[key] = contactObj;
+            localStorage.setItem('userContactsMap', JSON.stringify(map));
+            localStorage.setItem('profile_' + key, JSON.stringify(contactObj));
+        }
+
+        function getUserContact(username) {
+            const key = (username || '').trim().toLowerCase();
+            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+            if (map[key] && (map[key].email !== '-' || map[key].phone !== '-')) {
+                return map[key];
+            }
+
+            const savedProfile = JSON.parse(localStorage.getItem('profile_' + key) || 'null');
+            if (savedProfile && (savedProfile.email !== '-' || savedProfile.phone !== '-')) {
+                return savedProfile;
+            }
+
+            const users = getAllUsers();
+            const matched = users.find(u => (u.username || '').trim().toLowerCase() === key);
+            if (matched) {
+                return {
+                    username: matched.username,
+                    email: (matched.email || '').trim() || '-',
+                    phone: (matched.phone || '').trim() || '-'
+                };
+            }
+
+            return {
+                username: username,
+                email: localStorage.getItem('userEmail') || '-',
+                phone: localStorage.getItem('userPhone') || '-'
+            };
+        }
+
         function setActiveSession(userObj) {
-            const safeEmail = userObj.email || '-';
-            const safePhone = userObj.phone || '-';
+            const contact = getUserContact(userObj.username);
+            const finalEmail = (userObj.email && userObj.email !== '-') ? userObj.email : contact.email;
+            const finalPhone = (userObj.phone && userObj.phone !== '-') ? userObj.phone : contact.phone;
 
             localStorage.setItem('authUser', userObj.username);
             localStorage.setItem('currentUser', userObj.username);
             localStorage.setItem('username', userObj.username);
-            localStorage.setItem('userPhone', safePhone);
-            localStorage.setItem('userEmail', safeEmail);
-            localStorage.setItem('profile_' + userObj.username, JSON.stringify({
-                username: userObj.username,
-                email: safeEmail,
-                phone: safePhone
-            }));
+            localStorage.setItem('userPhone', finalPhone || '-');
+            localStorage.setItem('userEmail', finalEmail || '-');
+            saveUserContact(userObj.username, finalEmail, finalPhone);
         }
 
         function handleLogin(event) {
@@ -333,15 +374,21 @@
             const errorEl = document.getElementById('loginError');
 
             const users = getAllUsers();
-            const matchedUser = users.find(u => u.username === username && u.password === password);
+            const matchedUser = users.find(
+                u => (u.username || '').trim().toLowerCase() === username.toLowerCase() && u.password === password
+            );
 
             if (users.length > 0 && !matchedUser) {
                 errorEl.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่หรือสมัครสมาชิกครับ';
                 return;
             }
 
-            const savedProfile = JSON.parse(localStorage.getItem('profile_' + username) || 'null');
-            setActiveSession(matchedUser || savedProfile || { username: username, phone: '-', email: '-' });
+            const contact = getUserContact(username);
+            setActiveSession({
+                username: matchedUser ? matchedUser.username : username,
+                phone: (matchedUser && matchedUser.phone) || contact.phone || '-',
+                email: (matchedUser && matchedUser.email) || contact.email || '-'
+            });
             window.location.replace('app.html');
         }
 
@@ -354,7 +401,10 @@
             const errorEl = document.getElementById('registerError');
 
             const users = getAllUsers();
-            const existingIndex = users.findIndex(u => u.username === username);
+            const existingIndex = users.findIndex(
+                u => (u.username || '').trim().toLowerCase() === username.toLowerCase()
+            );
+
             if (existingIndex !== -1) {
                 errorEl.textContent = 'ชื่อผู้ใช้นี้มีคนใช้แล้ว กรุณาตั้งชื่ออื่นครับ';
                 return;
@@ -364,12 +414,8 @@
             users.push(newUser);
             localStorage.setItem('registeredUsers', JSON.stringify(users));
 
-            // เก็บอีเมลและเบอร์โทรแยกตามชื่อผู้ใช้ไว้ใช้ตอนล็อกอินครั้งถัดไป
-            localStorage.setItem('profile_' + username, JSON.stringify({
-                username,
-                phone,
-                email
-            }));
+            // บันทึกอีเมลและเบอร์โทรของบัญชีนี้ไว้ใช้ตอนเข้าสู่ระบบครั้งถัดไป
+            saveUserContact(username, email, phone);
             localStorage.setItem('userPhone', phone || '-');
             localStorage.setItem('userEmail', email || '-');
             latestRegisteredUsername = username;
