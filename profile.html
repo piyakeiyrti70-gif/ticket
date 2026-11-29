@@ -26,49 +26,48 @@
             padding: 0 20px;
         }
 
+        /* Top Bar & ปุ่มกลับไปหน้าจองบัตรแบบใหม่ */
         .top-bar {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
-            gap: 12px;
             margin-bottom: 24px;
-            flex-wrap: wrap;
         }
 
         .back-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            color: #a5b4fc;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(139, 92, 246, 0.16));
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            color: #e0f2fe;
             text-decoration: none;
             font-size: 0.95rem;
-            transition: 0.2s;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
         }
 
         .back-link:hover {
+            color: #ffffff;
+            border-color: #00e5ff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 229, 255, 0.28);
+        }
+
+        .back-arrow {
             color: #00e5ff;
+            font-weight: 700;
+            transition: transform 0.25s ease;
+        }
+
+        .back-link:hover .back-arrow {
             transform: translateX(-3px);
         }
 
-        .logout-btn {
-            background: rgba(255, 42, 133, 0.14);
-            color: #ff6b9d;
-            border: 1px solid rgba(255, 42, 133, 0.4);
-            padding: 8px 18px;
-            border-radius: 12px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-
-        .logout-btn:hover {
-            background: linear-gradient(90deg, #ff2a85, #e11d48);
-            color: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 6px 20px rgba(255, 42, 133, 0.35);
-        }
-
+        /* Profile Card */
         .profile-card {
             background: linear-gradient(145deg, #1b1736, #120f26);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -125,13 +124,14 @@
             color: #00e676;
         }
 
+        /* History Section Header + Toggle Button */
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             background: rgba(24, 20, 48, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 18px;
@@ -190,18 +190,19 @@
             transform: rotate(180deg);
         }
 
+        /* Collapsible Wrapper (เริ่มต้นพับเก็บไว้เสมอ) */
         .collapsible-wrapper {
             overflow: hidden;
             max-height: 3000px;
             opacity: 1;
             transition: max-height 0.45s ease, opacity 0.3s ease, margin-bottom 0.35s ease;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
 
         .collapsible-wrapper.collapsed {
             max-height: 0;
             opacity: 0;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             pointer-events: none;
         }
 
@@ -343,6 +344,7 @@
             color: #9ca3af;
         }
 
+        /* Top-up Box */
         .panel-card {
             background: #181430;
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -430,7 +432,33 @@
             color: #00e676;
         }
 
-        /* QR Code Modal จัดกึ่งกลางทุกองค์ประกอบ */
+        /* ปุ่มออกจากระบบด้านล่าง ถัดจากระบบเติมเงิน ขนาดพอดี */
+        .bottom-logout-wrap {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .logout-btn {
+            background: rgba(255, 42, 133, 0.14);
+            color: #ff6b9d;
+            border: 1px solid rgba(255, 42, 133, 0.38);
+            padding: 8px 16px;
+            border-radius: 11px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.22s;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(90deg, #ff2a85, #e11d48);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(255, 42, 133, 0.3);
+        }
+
+        /* QR Code Modal */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -643,11 +671,15 @@
 <body>
 
     <div class="container">
+        <!-- ปุ่มกลับไปหน้าจองบัตรแบบใหม่ -->
         <div class="top-bar">
-            <a href="app.html" class="back-link">← กลับไปหน้าจองบัตร</a>
-            <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+            <a href="app.html" class="back-link">
+                <span class="back-arrow">←</span>
+                <span>กลับไปหน้าจองบัตร</span>
+            </a>
         </div>
 
+        <!-- การ์ดข้อมูลผู้ใช้ -->
         <div class="profile-card">
             <div class="profile-avatar" id="profileAvatar">U</div>
             <div class="profile-name" id="profileName">ผู้ใช้งาน</div>
@@ -659,21 +691,23 @@
             </div>
         </div>
 
+        <!-- หัวข้อประวัติการจอง + ปุ่มดู/ย่อรายการ (พับย่อไว้เสมอตอนเข้ามา) -->
         <div class="section-header">
             <div class="header-left">
                 <h2 class="section-title">🎟️ ประวัติการจองบัตร (E-Ticket)</h2>
                 <span class="ticket-count-badge" id="ticketCountBadge">0 รายการ</span>
             </div>
             <button type="button" class="toggle-history-btn" id="toggleHistoryBtn" onclick="toggleHistory()">
-                <span id="toggleHistoryText">ย่อรายการ</span>
-                <span class="chevron-icon" id="toggleChevron">▲</span>
+                <span id="toggleHistoryText">ดูรายการ</span>
+                <span class="chevron-icon rotated" id="toggleChevron">▲</span>
             </button>
         </div>
 
-        <div class="collapsible-wrapper" id="historyWrapper">
+        <div class="collapsible-wrapper collapsed" id="historyWrapper">
             <div class="ticket-list" id="ticketList"></div>
         </div>
 
+        <!-- ระบบเติมเงิน -->
         <div class="panel-card">
             <div class="panel-title">💳 ระบบเติมเงินผ่าน QR Code</div>
 
@@ -691,9 +725,14 @@
 
             <div class="status-msg" id="topupMsg"></div>
         </div>
+
+        <!-- ย้ายปุ่มออกจากระบบมาไว้ด้านล่างถัดจากระบบเติมเงิน ขนาดพอดี -->
+        <div class="bottom-logout-wrap">
+            <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+        </div>
     </div>
 
-    <!-- ป๊อปอัปแสดง QR Code และยอดเงินที่ต้องชำระอยู่ตรงกลาง -->
+    <!-- ป๊อปอัปแสดง QR Code -->
     <div class="modal-overlay" id="qrModal">
         <div class="qr-modal-box">
             <div class="qr-title">📱 สแกน QR Code เพื่อเติมเงิน</div>
@@ -723,7 +762,8 @@
     </div>
 
     <script>
-        let isHistoryOpen = true;
+        // เริ่มต้นให้พับย่อประวัติการจองไว้ก่อนทุกครั้งที่เข้ามา
+        let isHistoryOpen = false;
         let pendingTopup = null;
         let qrTimerInterval = null;
         let isVerifying = false;
@@ -745,8 +785,7 @@
             window.location.replace('index.html');
         }
 
-        function toggleHistory() {
-            isHistoryOpen = !isHistoryOpen;
+        function applyHistoryCollapseState() {
             const wrapper = document.getElementById('historyWrapper');
             const textEl = document.getElementById('toggleHistoryText');
             const chevronEl = document.getElementById('toggleChevron');
@@ -760,6 +799,11 @@
                 textEl.textContent = 'ดูรายการ';
                 chevronEl.classList.add('rotated');
             }
+        }
+
+        function toggleHistory() {
+            isHistoryOpen = !isHistoryOpen;
+            applyHistoryCollapseState();
         }
 
         function getCurrentBalance() {
@@ -927,16 +971,34 @@
             return '';
         }
 
+        // ค้นหาข้อมูลอีเมลและเบอร์โทรจากบัญชีผู้ใช้ที่สมัครไว้
+        function findUserContact(username) {
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const found = users.find(u => u.username === username);
+            if (found) {
+                return {
+                    email: found.email || localStorage.getItem('userEmail') || '-',
+                    phone: found.phone || localStorage.getItem('userPhone') || '-'
+                };
+            }
+            return {
+                email: localStorage.getItem('userEmail') || '-',
+                phone: localStorage.getItem('userPhone') || '-'
+            };
+        }
+
         function renderBookings() {
             if (!requireAuth()) return;
 
+            isHistoryOpen = false;
+            applyHistoryCollapseState();
+
             const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
-            const savedEmail = localStorage.getItem('userEmail') || '-';
-            const savedPhone = localStorage.getItem('userPhone') || '-';
+            const contact = findUserContact(savedUser);
 
             document.getElementById('profileName').textContent = savedUser;
             document.getElementById('profileAvatar').textContent = savedUser.charAt(0).toUpperCase();
-            document.getElementById('profileMeta').textContent = 'อีเมล: ' + savedEmail + ' | เบอร์โทร: ' + savedPhone;
+            document.getElementById('profileMeta').textContent = 'อีเมล: ' + contact.email + ' | เบอร์โทร: ' + contact.phone;
 
             updateBalanceDisplay();
 
