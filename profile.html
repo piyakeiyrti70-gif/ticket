@@ -26,7 +26,7 @@
             padding: 0 20px;
         }
 
-        /* Top Bar & ปุ่มกลับไปหน้าจองบัตรแบบใหม่ */
+        /* Top Bar & ปุ่มลูกศรย้อนกลับอย่างเดียว */
         .top-bar {
             display: flex;
             justify-content: flex-start;
@@ -35,17 +35,16 @@
         }
 
         .back-link {
+            width: 44px;
+            height: 44px;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 20px;
+            justify-content: center;
             border-radius: 14px;
             background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(139, 92, 246, 0.16));
             border: 1px solid rgba(0, 229, 255, 0.35);
-            color: #e0f2fe;
+            color: #00e5ff;
             text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
         }
@@ -54,16 +53,14 @@
             color: #ffffff;
             border-color: #00e5ff;
             transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(0, 229, 255, 0.28);
+            box-shadow: 0 10px 26px rgba(0, 229, 255, 0.32);
         }
 
-        .back-arrow {
-            color: #00e5ff;
-            font-weight: 700;
+        .back-link svg {
             transition: transform 0.25s ease;
         }
 
-        .back-link:hover .back-arrow {
+        .back-link:hover svg {
             transform: translateX(-3px);
         }
 
@@ -432,30 +429,33 @@
             color: #00e676;
         }
 
-        /* ปุ่มออกจากระบบด้านล่าง ถัดจากระบบเติมเงิน ขนาดพอดี */
+        /* ปุ่มออกจากระบบอยู่ตรงกลางด้านล่าง ใหญ่ขึ้นเล็กน้อย */
         .bottom-logout-wrap {
-            margin-top: 18px;
+            margin-top: 26px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: center;
+            align-items: center;
         }
 
         .logout-btn {
-            background: rgba(255, 42, 133, 0.14);
+            background: rgba(255, 42, 133, 0.16);
             color: #ff6b9d;
-            border: 1px solid rgba(255, 42, 133, 0.38);
-            padding: 8px 16px;
-            border-radius: 11px;
-            font-size: 0.88rem;
+            border: 1px solid rgba(255, 42, 133, 0.45);
+            padding: 11px 28px;
+            min-width: 165px;
+            border-radius: 14px;
+            font-size: 0.98rem;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.22s;
+            transition: 0.25s ease;
         }
 
         .logout-btn:hover {
             background: linear-gradient(90deg, #ff2a85, #e11d48);
             color: #ffffff;
             border-color: transparent;
-            box-shadow: 0 6px 18px rgba(255, 42, 133, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
         }
 
         /* QR Code Modal */
@@ -671,11 +671,13 @@
 <body>
 
     <div class="container">
-        <!-- ปุ่มกลับไปหน้าจองบัตรแบบใหม่ -->
+        <!-- ปุ่มลูกศรย้อนกลับอย่างเดียว ไม่มีข้อความ -->
         <div class="top-bar">
-            <a href="app.html" class="back-link">
-                <span class="back-arrow">←</span>
-                <span>กลับไปหน้าจองบัตร</span>
+            <a href="app.html" class="back-link" title="ย้อนกลับ" aria-label="ย้อนกลับ">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
             </a>
         </div>
 
@@ -691,7 +693,7 @@
             </div>
         </div>
 
-        <!-- หัวข้อประวัติการจอง + ปุ่มดู/ย่อรายการ (พับย่อไว้เสมอตอนเข้ามา) -->
+        <!-- หัวข้อประวัติการจอง + ปุ่มดู/ย่อรายการ -->
         <div class="section-header">
             <div class="header-left">
                 <h2 class="section-title">🎟️ ประวัติการจองบัตร (E-Ticket)</h2>
@@ -726,7 +728,7 @@
             <div class="status-msg" id="topupMsg"></div>
         </div>
 
-        <!-- ย้ายปุ่มออกจากระบบมาไว้ด้านล่างถัดจากระบบเติมเงิน ขนาดพอดี -->
+        <!-- ปุ่มออกจากระบบตรงกลางด้านล่าง ใหญ่ขึ้นเล็กน้อย -->
         <div class="bottom-logout-wrap">
             <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
         </div>
@@ -762,7 +764,6 @@
     </div>
 
     <script>
-        // เริ่มต้นให้พับย่อประวัติการจองไว้ก่อนทุกครั้งที่เข้ามา
         let isHistoryOpen = false;
         let pendingTopup = null;
         let qrTimerInterval = null;
@@ -971,7 +972,6 @@
             return '';
         }
 
-        // ค้นหาข้อมูลอีเมลและเบอร์โทรจากบัญชีผู้ใช้ที่สมัครไว้
         function findUserContact(username) {
             const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
             const found = users.find(u => u.username === username);
@@ -979,6 +979,13 @@
                 return {
                     email: found.email || localStorage.getItem('userEmail') || '-',
                     phone: found.phone || localStorage.getItem('userPhone') || '-'
+                };
+            }
+            const savedProfile = JSON.parse(localStorage.getItem('profile_' + username) || 'null');
+            if (savedProfile) {
+                return {
+                    email: savedProfile.email || '-',
+                    phone: savedProfile.phone || '-'
                 };
             }
             return {
