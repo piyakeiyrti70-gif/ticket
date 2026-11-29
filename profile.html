@@ -26,7 +26,6 @@
             padding: 0 20px;
         }
 
-        /* Top Bar */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -70,7 +69,6 @@
             box-shadow: 0 6px 20px rgba(255, 42, 133, 0.35);
         }
 
-        /* Profile Card */
         .profile-card {
             background: linear-gradient(145deg, #1b1736, #120f26);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -127,7 +125,6 @@
             color: #00e676;
         }
 
-        /* History Section Header + Toggle Button */
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -193,7 +190,6 @@
             transform: rotate(180deg);
         }
 
-        /* Collapsible Wrapper */
         .collapsible-wrapper {
             overflow: hidden;
             max-height: 3000px;
@@ -209,7 +205,6 @@
             pointer-events: none;
         }
 
-        /* E-Ticket Cards */
         .ticket-list {
             display: flex;
             flex-direction: column;
@@ -269,13 +264,8 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .ticket-main::before {
-            top: -11px;
-        }
-
-        .ticket-main::after {
-            bottom: -11px;
-        }
+        .ticket-main::before { top: -11px; }
+        .ticket-main::after { bottom: -11px; }
 
         .ticket-top-row {
             display: flex;
@@ -327,14 +317,8 @@
             color: #e5e7eb;
         }
 
-        .badge-item strong {
-            color: #ff7ae6;
-        }
-
-        .ticket-date {
-            font-size: 0.82rem;
-            color: #9ca3af;
-        }
+        .badge-item strong { color: #ff7ae6; }
+        .ticket-date { font-size: 0.82rem; color: #9ca3af; }
 
         .ticket-side {
             min-width: 165px;
@@ -347,17 +331,8 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
-        .side-label {
-            font-size: 0.78rem;
-            color: #9ca3af;
-            margin-bottom: 4px;
-        }
-
-        .side-price {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #ffea00;
-        }
+        .side-label { font-size: 0.78rem; color: #9ca3af; margin-bottom: 4px; }
+        .side-price { font-size: 1.3rem; font-weight: 700; color: #ffea00; }
 
         .empty-state {
             background: rgba(255, 255, 255, 0.04);
@@ -368,7 +343,6 @@
             color: #9ca3af;
         }
 
-        /* Top-up Box */
         .panel-card {
             background: #181430;
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -419,7 +393,7 @@
 
         .topup-input {
             flex: 1;
-            min-width: 180px;
+            min-width: 185px;
             padding: 12px 16px;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -429,9 +403,7 @@
             outline: none;
         }
 
-        .topup-input:focus {
-            border-color: #00e676;
-        }
+        .topup-input:focus { border-color: #00e676; }
 
         .topup-btn {
             padding: 12px 24px;
@@ -462,10 +434,7 @@
             padding: 12px 16px;
         }
 
-        .slip-label {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-        }
+        .slip-label { font-size: 0.9rem; color: #cbd5e1; }
 
         .slip-preview {
             display: none;
@@ -474,9 +443,7 @@
             gap: 12px;
         }
 
-        .slip-preview.show {
-            display: flex;
-        }
+        .slip-preview.show { display: flex; }
 
         .slip-preview img {
             width: 64px;
@@ -494,25 +461,13 @@
         }
 
         @media (max-width: 650px) {
-            .e-ticket {
-                flex-direction: column;
-            }
-
-            .ticket-strip {
-                width: 100%;
-                height: 8px;
-            }
-
+            .e-ticket { flex-direction: column; }
+            .ticket-strip { width: 100%; height: 8px; }
             .ticket-main {
                 border-right: none;
                 border-bottom: 2px dashed rgba(255, 255, 255, 0.16);
             }
-
-            .ticket-main::before,
-            .ticket-main::after {
-                display: none;
-            }
-
+            .ticket-main::before, .ticket-main::after { display: none; }
             .ticket-side {
                 flex-direction: row;
                 justify-content: space-between;
@@ -525,17 +480,15 @@
 <body>
 
     <div class="container">
-        <!-- แถบนำทางด้านบน + ปุ่มออกจากระบบ -->
         <div class="top-bar">
             <a href="app.html" class="back-link">← กลับไปหน้าจองบัตร</a>
-            <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+            <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
         </div>
 
-        <!-- การ์ดข้อมูลผู้ใช้ -->
         <div class="profile-card">
-            <div class="profile-avatar" id="profileAvatar">P</div>
-            <div class="profile-name" id="profileName">paman</div>
-            <div class="profile-meta" id="profileMeta">อีเมล: piyakeiyrt170@gmail.com | เบอร์โทร: 0939782430</div>
+            <div class="profile-avatar" id="profileAvatar">U</div>
+            <div class="profile-name" id="profileName">ผู้ใช้งาน</div>
+            <div class="profile-meta" id="profileMeta">อีเมล: - | เบอร์โทร: -</div>
 
             <div class="balance-box">
                 <div class="balance-label">จำนวนเงินคงเหลือ</div>
@@ -543,7 +496,6 @@
             </div>
         </div>
 
-        <!-- หัวข้อประวัติการจอง + ปุ่มเปิด/ย่อรายการ -->
         <div class="section-header">
             <div class="header-left">
                 <h2 class="section-title">🎟️ ประวัติการจองบัตร (E-Ticket)</h2>
@@ -555,12 +507,10 @@
             </button>
         </div>
 
-        <!-- กล่องรายการตั๋วแบบย่อ/เปิดได้ -->
         <div class="collapsible-wrapper" id="historyWrapper">
             <div class="ticket-list" id="ticketList"></div>
         </div>
 
-        <!-- ระบบเติมเงิน -->
         <div class="panel-card">
             <div class="panel-title">💳 ระบบเติมเงิน (ผ่าน QR Code / สลิป)</div>
 
@@ -592,6 +542,25 @@
 
     <script>
         let isHistoryOpen = true;
+
+        // บังคับให้ทุก User ต้องมีสถานะเข้าสู่ระบบ มิฉะนั้นเด้งไปหน้า index.html
+        function requireAuth() {
+            const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser');
+            if (!activeUser) {
+                window.location.replace('index.html');
+                return false;
+            }
+            return true;
+        }
+
+        function logout() {
+            // ล้างสถานะการเข้าสู่ระบบของทุก User
+            localStorage.removeItem('authUser');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('username');
+            sessionStorage.clear();
+            window.location.replace('index.html');
+        }
 
         function toggleHistory() {
             isHistoryOpen = !isHistoryOpen;
@@ -666,13 +635,6 @@
             msgEl.textContent = 'เติมเงินสำเร็จ +' + amount.toLocaleString() + ' บาท เรียบร้อยแล้วครับ!';
         }
 
-        function logout() {
-            // ล้างข้อมูลการใช้งานทั้งหมดใน LocalStorage เพื่อความปลอดภัย
-            localStorage.clear();
-            // บังคับเปลี่ยนหน้าใหม่ไปยัง index.html ทันที
-            window.location.replace('index.html');
-        }
-
         function getThemeClass(concertName) {
             const upper = (concertName || '').toUpperCase();
             if (upper.includes('STARLIGHT')) return 'theme-starlight';
@@ -682,9 +644,15 @@
         }
 
         function renderBookings() {
-            const savedUser = localStorage.getItem('currentUser') || localStorage.getItem('username') || 'paman';
+            if (!requireAuth()) return;
+
+            const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
+            const savedEmail = localStorage.getItem('userEmail') || '-';
+            const savedPhone = localStorage.getItem('userPhone') || '-';
+
             document.getElementById('profileName').textContent = savedUser;
             document.getElementById('profileAvatar').textContent = savedUser.charAt(0).toUpperCase();
+            document.getElementById('profileMeta').textContent = 'อีเมล: ' + savedEmail + ' | เบอร์โทร: ' + savedPhone;
 
             updateBalanceDisplay();
 
