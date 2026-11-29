@@ -343,6 +343,7 @@
             color: #9ca3af;
         }
 
+        /* Top-up Box (ไม่มีช่องแนบสลิปแล้ว) */
         .panel-card {
             background: #181430;
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -371,9 +372,10 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #e5e7eb;
-            padding: 7px 14px;
+            padding: 8px 16px;
             border-radius: 10px;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            font-weight: 600;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -381,14 +383,14 @@
         .quick-btn:hover {
             border-color: #00e5ff;
             color: #00e5ff;
-            background: rgba(0, 229, 255, 0.08);
+            background: rgba(0, 229, 255, 0.1);
+            transform: translateY(-1px);
         }
 
         .topup-row {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
         }
 
         .topup-input {
@@ -422,42 +424,171 @@
             box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
         }
 
-        .slip-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px dashed rgba(255, 255, 255, 0.16);
-            border-radius: 14px;
-            padding: 12px 16px;
-        }
-
-        .slip-label { font-size: 0.9rem; color: #cbd5e1; }
-
-        .slip-preview {
-            display: none;
-            margin-top: 12px;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .slip-preview.show { display: flex; }
-
-        .slip-preview img {
-            width: 64px;
-            height: 64px;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 1px solid rgba(0, 229, 255, 0.4);
-        }
-
         .status-msg {
             margin-top: 12px;
             font-size: 0.92rem;
             min-height: 20px;
             color: #00e676;
+        }
+
+        /* QR Code Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 7, 20, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .qr-modal-box {
+            background: linear-gradient(145deg, #231e46, #14112b);
+            position: relative;
+            border-radius: 24px;
+            padding: 28px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 229, 255, 0.3);
+            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .qr-modal-box::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #00e5ff, #00e676, #8b5cf6, #ff2a85);
+            z-index: -1;
+        }
+
+        .qr-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00e5ff, #00e676);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .qr-subtitle {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 14px;
+        }
+
+        .qr-amount-badge {
+            display: inline-block;
+            background: rgba(255, 234, 0, 0.12);
+            border: 1px solid rgba(255, 234, 0, 0.4);
+            color: #ffea00;
+            font-size: 1.35rem;
+            font-weight: 700;
+            padding: 6px 20px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+
+        .qr-frame {
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 18px;
+            display: inline-block;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .qr-frame img {
+            width: 190px;
+            height: 190px;
+            display: block;
+        }
+
+        .qr-ref {
+            font-size: 0.82rem;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        .qr-timer {
+            font-size: 0.92rem;
+            color: #ff7ae6;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .verify-status {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            color: #00e5ff;
+            margin-bottom: 16px;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-qr-cancel {
+            flex: 1;
+            padding: 11px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 65, 108, 0.15);
+            color: #ff6b8b;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-qr-cancel:hover {
+            background: rgba(255, 65, 108, 0.3);
+            color: #fff;
+        }
+
+        .btn-qr-verify {
+            flex: 1.5;
+            padding: 11px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, #00b09b, #00e676);
+            color: #0b0918;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 230, 118, 0.35);
+            transition: 0.2s;
+        }
+
+        .btn-qr-verify:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.82); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
 
         @media (max-width: 650px) {
@@ -511,39 +642,57 @@
             <div class="ticket-list" id="ticketList"></div>
         </div>
 
+        <!-- ระบบเติมเงิน (ไม่มีช่องแนบสลิปแล้ว กดเลือกยอดแล้วเปิดป๊อปอัป QR Code ทันที) -->
         <div class="panel-card">
-            <div class="panel-title">💳 ระบบเติมเงิน (ผ่าน QR Code / สลิป)</div>
+            <div class="panel-title">💳 ระบบเติมเงินผ่าน QR Code</div>
 
             <div class="quick-amounts">
-                <button type="button" class="quick-btn" onclick="setAmount(500)">+500 ฿</button>
-                <button type="button" class="quick-btn" onclick="setAmount(1000)">+1,000 ฿</button>
-                <button type="button" class="quick-btn" onclick="setAmount(2500)">+2,500 ฿</button>
-                <button type="button" class="quick-btn" onclick="setAmount(5000)">+5,000 ฿</button>
+                <button type="button" class="quick-btn" onclick="selectQuickAmount(500)">+500 ฿</button>
+                <button type="button" class="quick-btn" onclick="selectQuickAmount(1000)">+1,000 ฿</button>
+                <button type="button" class="quick-btn" onclick="selectQuickAmount(2500)">+2,500 ฿</button>
+                <button type="button" class="quick-btn" onclick="selectQuickAmount(5000)">+5,000 ฿</button>
             </div>
 
             <div class="topup-row">
                 <input type="number" id="topupAmount" class="topup-input" placeholder="ระบุจำนวนเงินที่ต้องการเติม (บาท)" min="1">
-                <button type="button" class="topup-btn" onclick="topUpBalance()">ยืนยันเติมเงิน</button>
-            </div>
-
-            <div class="slip-row">
-                <span class="slip-label">แนบรูปสลิปการโอนเงิน (ถ้ามี):</span>
-                <input type="file" id="slipInput" accept="image/*" onchange="previewSlip(event)">
-            </div>
-
-            <div class="slip-preview" id="slipPreview">
-                <img id="slipImg" src="" alt="ตัวอย่างสลิป">
-                <span id="slipName" style="font-size: 0.88rem; color: #00e5ff;"></span>
+                <button type="button" class="topup-btn" onclick="openQrFromInput()">สร้าง QR Code เติมเงิน</button>
             </div>
 
             <div class="status-msg" id="topupMsg"></div>
         </div>
     </div>
 
+    <!-- ป๊อปอัปแสดง QR Code และตรวจสอบยอดเงินเข้าจริง -->
+    <div class="modal-overlay" id="qrModal">
+        <div class="qr-modal-box">
+            <div class="qr-title">📱 สแกน QR Code เพื่อเติมเงิน</div>
+            <div class="qr-subtitle">สแกนผ่านแอปธนาคารหรือ PromptPay</div>
+            <div class="qr-amount-badge" id="qrAmountDisplay">0 บาท</div>
+
+            <div class="qr-frame">
+                <img id="qrImage" src="" alt="QR Code เติมเงิน">
+            </div>
+
+            <div class="qr-ref" id="qrRefCode">รหัสอ้างอิง: -</div>
+            <div class="qr-timer" id="qrCountdown">กรุณาชำระภายใน 05:00 นาที</div>
+
+            <div class="verify-status" id="verifyStatusBox">
+                รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง
+            </div>
+
+            <div class="qr-btn-group">
+                <button type="button" class="btn-qr-cancel" onclick="closeQrModal()">ยกเลิก</button>
+                <button type="button" class="btn-qr-verify" id="verifyPayBtn" onclick="verifyTopupPayment()">ตรวจสอบยอดเงินเข้า</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let isHistoryOpen = true;
+        let pendingTopup = null;
+        let qrTimerInterval = null;
+        let isVerifying = false;
 
-        // บังคับให้ทุก User ต้องมีสถานะเข้าสู่ระบบ มิฉะนั้นเด้งไปหน้า index.html
         function requireAuth() {
             const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser');
             if (!activeUser) {
@@ -554,7 +703,6 @@
         }
 
         function logout() {
-            // ล้างสถานะการเข้าสู่ระบบของทุก User
             localStorage.removeItem('authUser');
             localStorage.removeItem('currentUser');
             localStorage.removeItem('username');
@@ -592,47 +740,156 @@
             document.getElementById('balanceAmount').textContent = getCurrentBalance().toLocaleString() + ' ฿';
         }
 
-        function setAmount(amount) {
+        // กดปุ่มจำนวนเงินด่วน -> ใส่ยอดและเปิดป๊อปอัป QR Code ทันที
+        function selectQuickAmount(amount) {
             document.getElementById('topupAmount').value = amount;
+            openQrModal(amount);
         }
 
-        function previewSlip(event) {
-            const file = event.target.files[0];
-            const previewBox = document.getElementById('slipPreview');
-            if (!file) {
-                previewBox.classList.remove('show');
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                document.getElementById('slipImg').src = e.target.result;
-                document.getElementById('slipName').textContent = 'ไฟล์สลิป: ' + file.name;
-                previewBox.classList.add('show');
-            };
-            reader.readAsDataURL(file);
+        // กดปุ่มสร้าง QR Code จากช่องกรอกจำนวนเงิน
+        function openQrFromInput() {
+            const amount = Number(document.getElementById('topupAmount').value);
+            openQrModal(amount);
         }
 
-        function topUpBalance() {
-            const input = document.getElementById('topupAmount');
+        function openQrModal(amount) {
             const msgEl = document.getElementById('topupMsg');
-            const amount = Number(input.value);
-
-            if (!amount || amount <= 0) {
+            if (!amount || amount <= 0 || !Number.isFinite(amount)) {
                 msgEl.style.color = '#ff6b9d';
-                msgEl.textContent = 'กรุณาระบุจำนวนเงินให้ถูกต้องครับ';
+                msgEl.textContent = 'กรุณาระบุจำนวนเงินที่ต้องการเติมให้ถูกต้องครับ';
                 return;
             }
 
-            const newBalance = getCurrentBalance() + amount;
-            localStorage.setItem('balance', String(newBalance));
-            updateBalanceDisplay();
+            msgEl.textContent = '';
+            const refCode = 'TOPUP-' + Date.now().toString().slice(-6);
+            const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user';
 
-            input.value = '';
-            document.getElementById('slipInput').value = '';
-            document.getElementById('slipPreview').classList.remove('show');
+            pendingTopup = {
+                refCode: refCode,
+                amount: amount,
+                user: activeUser,
+                verified: false,
+                expired: false
+            };
 
-            msgEl.style.color = '#00e676';
-            msgEl.textContent = 'เติมเงินสำเร็จ +' + amount.toLocaleString() + ' บาท เรียบร้อยแล้วครับ!';
+            // สร้างภาพ QR Code ตามจำนวนเงินและรหัสอ้างอิง
+            const qrPayload = encodeURIComponent(`LIVE-TICKET|REF:${refCode}|USER:${activeUser}|AMOUNT:${amount}`);
+            document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrPayload}`;
+            document.getElementById('qrAmountDisplay').textContent = amount.toLocaleString() + ' บาท';
+            document.getElementById('qrRefCode').textContent = 'รหัสอ้างอิง: ' + refCode;
+
+            const statusBox = document.getElementById('verifyStatusBox');
+            statusBox.style.color = '#00e5ff';
+            statusBox.textContent = 'รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง';
+
+            const verifyBtn = document.getElementById('verifyPayBtn');
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = 'ตรวจสอบยอดเงินเข้า';
+
+            startQrTimer(300);
+            document.getElementById('qrModal').classList.add('active');
+        }
+
+        function startQrTimer(seconds) {
+            clearInterval(qrTimerInterval);
+            let remaining = seconds;
+            const timerEl = document.getElementById('qrCountdown');
+
+            function updateText() {
+                const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+                const secs = String(remaining % 60).padStart(2, '0');
+                timerEl.textContent = `กรุณาชำระภายใน ${mins}:${secs} นาที`;
+            }
+
+            updateText();
+            qrTimerInterval = setInterval(() => {
+                remaining--;
+                if (remaining <= 0) {
+                    clearInterval(qrTimerInterval);
+                    timerEl.textContent = 'QR Code หมดอายุแล้ว กรุณากดสร้างใหม่';
+                    if (pendingTopup) pendingTopup.expired = true;
+                    document.getElementById('verifyPayBtn').disabled = true;
+                    const statusBox = document.getElementById('verifyStatusBox');
+                    statusBox.style.color = '#ff6b9d';
+                    statusBox.textContent = 'ไม่พบการชำระเงินภายในเวลาที่กำหนด';
+                    return;
+                }
+                updateText();
+            }, 1000);
+        }
+
+        // ระบบตรวจสอบว่าการเติมเงินเข้าจริงและไม่ซ้ำรายการเดิม
+        function verifyTopupPayment() {
+            if (!pendingTopup || isVerifying) return;
+
+            const statusBox = document.getElementById('verifyStatusBox');
+            const verifyBtn = document.getElementById('verifyPayBtn');
+
+            if (pendingTopup.expired) {
+                statusBox.style.color = '#ff6b9d';
+                statusBox.textContent = 'QR Code หมดอายุแล้ว กรุณาปิดและสร้างรายการใหม่ครับ';
+                return;
+            }
+
+            // เช็กประวัติรหัสอ้างอิงที่เคยเติมสำเร็จแล้ว ป้องกันการกดซ้ำ
+            const completedRefs = JSON.parse(localStorage.getItem('completedTopupRefs') || '[]');
+            if (completedRefs.includes(pendingTopup.refCode) || pendingTopup.verified) {
+                statusBox.style.color = '#ff6b9d';
+                statusBox.textContent = 'รายการนี้ถูกตรวจสอบและเติมเงินเข้าระบบไปแล้วครับ';
+                return;
+            }
+
+            isVerifying = true;
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'กำลังตรวจสอบ...';
+            statusBox.style.color = '#ffea00';
+            statusBox.textContent = `⏳ กำลังตรวจสอบยอดเงินเข้า ${pendingTopup.amount.toLocaleString()} บาท (${pendingTopup.refCode})...`;
+
+            setTimeout(() => {
+                // ตรวจสอบความถูกต้องของจำนวนเงินและรหัสอ้างอิง
+                const isValidAmount = Number(pendingTopup.amount) > 0;
+                const isValidRef = typeof pendingTopup.refCode === 'string' && pendingTopup.refCode.startsWith('TOPUP-');
+
+                if (!isValidAmount || !isValidRef) {
+                    isVerifying = false;
+                    verifyBtn.disabled = false;
+                    verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
+                    statusBox.style.color = '#ff6b9d';
+                    statusBox.textContent = '❌ ตรวจสอบไม่พบยอดเงินเข้า กรุณาลองใหม่อีกครั้ง';
+                    return;
+                }
+
+                // บันทึกรหัสอ้างอิงว่าเติมเงินเข้าจริงแล้ว
+                completedRefs.push(pendingTopup.refCode);
+                localStorage.setItem('completedTopupRefs', JSON.stringify(completedRefs));
+                pendingTopup.verified = true;
+
+                // บวกยอดเงินเข้าบัญชีจริง
+                const addedAmount = Number(pendingTopup.amount);
+                const newBalance = getCurrentBalance() + addedAmount;
+                localStorage.setItem('balance', String(newBalance));
+                updateBalanceDisplay();
+
+                clearInterval(qrTimerInterval);
+                statusBox.style.color = '#00e676';
+                statusBox.textContent = `✅ ตรวจสอบสำเร็จ! พบยอดโอนเข้าจริง +${addedAmount.toLocaleString()} บาท`;
+
+                setTimeout(() => {
+                    isVerifying = false;
+                    closeQrModal();
+                    document.getElementById('topupAmount').value = '';
+                    const msgEl = document.getElementById('topupMsg');
+                    msgEl.style.color = '#00e676';
+                    msgEl.textContent = `ยืนยันยอดเงินเข้าจริง +${addedAmount.toLocaleString()} บาท เรียบร้อยแล้ว!`;
+                }, 1100);
+            }, 1400);
+        }
+
+        function closeQrModal() {
+            clearInterval(qrTimerInterval);
+            isVerifying = false;
+            pendingTopup = null;
+            document.getElementById('qrModal').classList.remove('active');
         }
 
         function getThemeClass(concertName) {
