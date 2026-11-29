@@ -286,13 +286,15 @@
             <div class="modal-title">สมัครสมาชิกสำเร็จ!</div>
             <div class="modal-desc">
                 ยินดีต้อนรับคุณ <strong id="registeredUserName">-</strong><br>
-                บัญชีของคุณพร้อมใช้งานสำหรับจองบัตรคอนเสิร์ตแล้วครับ
+                กรุณากดปุ่มด้านล่างเพื่อไปหน้าเข้าสู่ระบบครับ
             </div>
-            <button type="button" class="modal-ok-btn" onclick="goToApp()">ไปหน้าจองบัตรคอนเสิร์ต</button>
+            <button type="button" class="modal-ok-btn" onclick="goToLoginTab()">ไปหน้าเข้าสู่ระบบ</button>
         </div>
     </div>
 
     <script>
+        let latestRegisteredUsername = '';
+
         function switchTab(mode) {
             const isLogin = mode === 'login';
             document.getElementById('loginTab').classList.toggle('active', isLogin);
@@ -303,12 +305,10 @@
             document.getElementById('registerError').textContent = '';
         }
 
-        // ดึงรายชื่อบัญชีที่เคยสมัครไว้ทั้งหมด (รองรับหลาย User)
         function getAllUsers() {
             return JSON.parse(localStorage.getItem('registeredUsers') || '[]');
         }
 
-        // ส่วนที่ 3: ตั้งค่า Session ตอนเข้าสู่ระบบสำหรับทุก User
         function setActiveSession(userObj) {
             localStorage.setItem('authUser', userObj.username);
             localStorage.setItem('currentUser', userObj.username);
@@ -317,7 +317,6 @@
             localStorage.setItem('userEmail', userObj.email || '-');
         }
 
-        // เข้าสู่ระบบ
         function handleLogin(event) {
             event.preventDefault();
             const username = document.getElementById('loginUser').value.trim();
@@ -332,12 +331,10 @@
                 return;
             }
 
-            // บันทึกสถานะการเข้าสู่ระบบของ User ที่ล็อกอินเข้ามา
             setActiveSession(matchedUser || { username: username, phone: '-', email: '-' });
             window.location.replace('app.html');
         }
 
-        // สมัครสมาชิก
         function handleRegister(event) {
             event.preventDefault();
             const username = document.getElementById('regUser').value.trim();
@@ -356,15 +353,24 @@
             users.push(newUser);
             localStorage.setItem('registeredUsers', JSON.stringify(users));
 
-            // ตั้งค่าสถานะล็อกอินให้ User ใหม่ทันที
-            setActiveSession(newUser);
+            // เก็บข้อมูลโปรไฟล์ไว้ แต่ยังไม่ตั้งค่า authUser จนกว่าจะกดเข้าสู่ระบบ
+            localStorage.setItem('userPhone', phone || '-');
+            localStorage.setItem('userEmail', email || '-');
+            latestRegisteredUsername = username;
 
             document.getElementById('registeredUserName').textContent = username;
             document.getElementById('registerSuccessModal').classList.add('active');
         }
 
-        function goToApp() {
-            window.location.replace('app.html');
+        function goToLoginTab() {
+            document.getElementById('registerSuccessModal').classList.remove('active');
+            switchTab('login');
+            if (latestRegisteredUsername) {
+                document.getElementById('loginUser').value = latestRegisteredUsername;
+                document.getElementById('loginPass').value = '';
+                document.getElementById('loginPass').focus();
+            }
+            document.getElementById('registerForm').reset();
         }
     </script>
 
