@@ -3,168 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONCERT PASS - เข้าสู่ระบบ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>CONCERT PASS - เข้าสู่ระบบ / สมัครสมาชิก</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #ff2a85;
-            --secondary: #7928ca;
-            --accent: #00d2ff;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; }
+
         body {
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            color: white;
+            background: radial-gradient(circle at top, #1f1942 0%, #0d0b1e 100%);
+            color: #ffffff;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 20px;
+            justify-content: center;
+            padding: 24px;
         }
-        .auth-box {
-            background: rgba(20, 20, 40, 0.85);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            padding: 35px;
+
+        .auth-card {
+            background: rgba(24, 20, 52, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 32px 28px;
             width: 100%;
-            max-width: 400px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            max-width: 420px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
-        .auth-tabs {
-            display: flex;
-            margin-bottom: 25px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-            padding: 5px;
-        }
-        .auth-tab {
-            flex: 1;
+
+        .brand {
             text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff2a85, #8b5cf6, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tab-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            flex: 1;
             padding: 10px;
-            cursor: pointer;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .auth-tab.active {
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-        }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #ccc; }
-        .form-group input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
             background: rgba(255, 255, 255, 0.05);
-            color: white;
+            color: #cbd5e1;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #ff2a85, #8b5cf6);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: #110e26;
+            color: #ffffff;
+            font-size: 0.95rem;
             outline: none;
         }
-        .form-group input:focus { border-color: var(--accent); }
-        .btn-main {
+
+        .form-control:focus {
+            border-color: #ff2a85;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        /* กล่องข้อความแจ้งเตือนสมัครสมาชิกสำเร็จแบบมีสีสัน */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 7, 20, 0.82);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-box {
+            background: linear-gradient(145deg, #241f47, #15122e);
+            position: relative;
+            border-radius: 24px;
+            padding: 32px 26px;
+            max-width: 390px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.35);
+            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-box::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #ff2a85, #00e5ff, #ffea00, #8b5cf6);
+            z-index: -1;
+        }
+
+        .modal-icon {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .modal-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00e5ff, #ff2a85, #ffea00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .modal-desc {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 22px;
+            color: #e5e7eb;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .modal-desc strong {
+            color: #00e5ff;
+        }
+
+        .modal-ok-btn {
             width: 100%;
             padding: 12px;
             border: none;
-            border-radius: 10px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            color: white;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #00c6ff, #8b5cf6, #ff2a85);
+            color: #ffffff;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            margin-top: 10px;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+            transition: 0.2s;
         }
-        .hidden { display: none; }
+
+        .modal-ok-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.82); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-6px); }
+        }
     </style>
 </head>
 <body>
-    <div class="auth-box">
-        <h2 style="text-align: center; margin-bottom: 20px;">🎟️ CONCERT PASS</h2>
-        <div class="auth-tabs">
-            <div id="tabLogin" class="auth-tab active" onclick="switchTab('login')">เข้าสู่ระบบ</div>
-            <div id="tabRegister" class="auth-tab" onclick="switchTab('register')">สมัครสมาชิก</div>
+
+    <div class="auth-card">
+        <div class="brand">🎟️ CONCERT PASS</div>
+
+        <div class="tab-group">
+            <button type="button" class="tab-btn" id="loginTab" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+            <button type="button" class="tab-btn active" id="registerTab" onclick="switchTab('register')">สมัครสมาชิก</button>
         </div>
 
-        <form id="loginForm" onsubmit="handleLogin(event)">
+        <!-- ฟอร์มเข้าสู่ระบบ -->
+        <form id="loginForm" class="form-panel" onsubmit="handleLogin(event)">
             <div class="form-group">
-                <label>ชื่อผู้ใช้</label>
-                <input type="text" id="loginUsername" required placeholder="กรอกชื่อผู้ใช้">
+                <label for="loginUser">ชื่อผู้ใช้</label>
+                <input type="text" id="loginUser" class="form-control" placeholder="กรอกชื่อผู้ใช้" required>
             </div>
             <div class="form-group">
-                <label>รหัสผ่าน</label>
-                <input type="password" id="loginPassword" required placeholder="กรอกรหัสผ่าน">
+                <label for="loginPass">รหัสผ่าน</label>
+                <input type="password" id="loginPass" class="form-control" placeholder="กรอกรหัสผ่าน" required>
             </div>
-            <button type="submit" class="btn-main">เข้าสู่ระบบ</button>
+            <button type="submit" class="submit-btn">เข้าสู่ระบบ</button>
         </form>
 
-        <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <!-- ฟอร์มสมัครสมาชิก -->
+        <form id="registerForm" class="form-panel active" onsubmit="handleRegister(event)">
             <div class="form-group">
-                <label>ชื่อผู้ใช้</label>
-                <input type="text" id="regUsername" required placeholder="ตั้งชื่อผู้ใช้">
+                <label for="regUser">ชื่อผู้ใช้</label>
+                <input type="text" id="regUser" class="form-control" placeholder="เช่น manyou" required>
             </div>
             <div class="form-group">
-                <label>รหัสผ่าน</label>
-                <input type="password" id="regPassword" required placeholder="ตั้งรหัสผ่าน">
+                <label for="regPass">รหัสผ่าน</label>
+                <input type="password" id="regPass" class="form-control" placeholder="ตั้งรหัสผ่าน" required>
             </div>
             <div class="form-group">
-                <label>เบอร์โทรศัพท์</label>
-                <input type="tel" id="regPhone" required placeholder="08X-XXX-XXXX">
+                <label for="regPhone">เบอร์โทรศัพท์</label>
+                <input type="tel" id="regPhone" class="form-control" placeholder="เช่น 0939782430" required>
             </div>
             <div class="form-group">
-                <label>อีเมล</label>
-                <input type="email" id="regEmail" required placeholder="example@email.com">
+                <label for="regEmail">อีเมล</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="เช่น piyakeiyrt170@gmail.com" required>
             </div>
-            <button type="submit" class="btn-main">ยืนยันการสมัครสมาชิก</button>
+            <button type="submit" class="submit-btn">ยืนยันการสมัครสมาชิก</button>
         </form>
     </div>
 
+    <!-- กล่องแจ้งเตือนสมัครสมาชิกสำเร็จแบบมีสีสัน -->
+    <div class="modal-overlay" id="registerSuccessModal">
+        <div class="modal-box">
+            <div class="modal-icon">✨🎉</div>
+            <div class="modal-title">สมัครสมาชิกสำเร็จ!</div>
+            <div class="modal-desc">
+                ยินดีต้อนรับคุณ <strong id="registeredUserName">-</strong><br>
+                บัญชีของคุณพร้อมใช้งานสำหรับจองบัตรคอนเสิร์ตแล้วครับ
+            </div>
+            <button type="button" class="modal-ok-btn" onclick="goToApp()">ไปหน้าจองบัตรคอนเสิร์ต</button>
+        </div>
+    </div>
+
     <script>
-        function switchTab(tab) {
-            document.getElementById('loginForm').classList.toggle('hidden', tab === 'register');
-            document.getElementById('registerForm').classList.toggle('hidden', tab === 'login');
-            document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
-            document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+        function switchTab(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('loginTab').classList.toggle('active', isLogin);
+            document.getElementById('registerTab').classList.toggle('active', !isLogin);
+            document.getElementById('loginForm').classList.toggle('active', isLogin);
+            document.getElementById('registerForm').classList.toggle('active', !isLogin);
         }
 
-        function handleRegister(e) {
-            e.preventDefault();
-            const username = document.getElementById('regUsername').value.trim();
-            const password = document.getElementById('regPassword').value;
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUser').value.trim();
+            if (!username) return;
+            localStorage.setItem('currentUser', username);
+            localStorage.setItem('username', username);
+            window.location.href = 'app.html';
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const username = document.getElementById('regUser').value.trim();
             const phone = document.getElementById('regPhone').value.trim();
             const email = document.getElementById('regEmail').value.trim();
 
-            let users = JSON.parse(localStorage.getItem('concert_users')) || {};
-            if (users[username]) {
-                alert('ชื่อผู้ใช้นี้มีในระบบแล้ว');
-                return;
-            }
+            if (!username) return;
 
-            users[username] = { password, phone, email, balance: 0, history: [] };
-            localStorage.setItem('concert_users', JSON.stringify(users));
-            alert('สมัครสมาชิกสำเร็จ!');
-            switchTab('login');
-            document.getElementById('loginUsername').value = username;
+            localStorage.setItem('currentUser', username);
+            localStorage.setItem('username', username);
+            localStorage.setItem('userPhone', phone);
+            localStorage.setItem('userEmail', email);
+
+            document.getElementById('registeredUserName').textContent = username;
+            document.getElementById('registerSuccessModal').classList.add('active');
         }
 
-        function handleLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('loginUsername').value.trim();
-            const password = document.getElementById('loginPassword').value;
-
-            let users = JSON.parse(localStorage.getItem('concert_users')) || {};
-            if (users[username] && users[username].password === password) {
-                localStorage.setItem('current_user', username);
-                window.location.href = 'app.html';
-            } else {
-                alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง!');
-            }
+        function goToApp() {
+            window.location.href = 'app.html';
         }
-
-        window.onload = () => {
-            if (localStorage.getItem('current_user')) {
-                window.location.href = 'app.html';
-            }
-        };
     </script>
+
 </body>
 </html>
