@@ -253,6 +253,7 @@
             border: 1px solid rgba(0, 230, 118, 0.35);
             border-radius: 18px;
             padding: 16px 38px;
+            max-width: 100%;
         }
 
         .balance-label {
@@ -265,6 +266,7 @@
             font-size: 2rem;
             font-weight: 700;
             color: #00e676;
+            word-break: break-all;
         }
 
         .section-header {
@@ -950,6 +952,48 @@
         let isVerifying = false;
         let pendingAvatarDataUrl = null;
 
+        function parseSafeBigInt(raw, fallbackStr = '10501') {
+            if (raw === null || raw === undefined) return BigInt(fallbackStr);
+            const cleaned = String(raw).replace(/[^0-9-]/g, '');
+            if (!cleaned || cleaned === '-') return BigInt(fallbackStr);
+            try {
+                return BigInt(cleaned);
+            } catch (e) {
+                return BigInt(fallbackStr);
+            }
+        }
+
+        function formatExactAmount(bigVal) {
+            const str = BigInt(bigVal).toString();
+            return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function getCurrentBalanceBigInt() {
+            const raw = localStorage.getItem('balance');
+            if (raw === null) {
+                localStorage.setItem('balance', '10501');
+                return 10501n;
+            }
+            const val = parseSafeBigInt(raw, '10501');
+            const normalized = val < 0n ? 0n : val;
+            if (String(raw) !== normalized.toString()) {
+                localStorage.setItem('balance', normalized.toString());
+            }
+            return normalized;
+        }
+
+        function setCurrentBalanceBigInt(bigAmount) {
+            const safeBig = BigInt(bigAmount) < 0n ? 0n : BigInt(bigAmount);
+            localStorage.setItem('balance', safeBig.toString());
+            updateBalanceDisplay();
+            return safeBig;
+        }
+
+        function updateBalanceDisplay() {
+            const bal = getCurrentBalanceBigInt();
+            document.getElementById('balanceAmount').textContent = formatExactAmount(bal) + ' ฿';
+        }
+
         function requireAuth() {
             const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser');
             if (!activeUser) {
@@ -1072,33 +1116,13 @@
             applyHistoryCollapseState();
         }
 
-        function getCurrentBalance() {
-            const raw = localStorage.getItem('balance');
-            if (raw === null || isNaN(Number(raw))) {
-                localStorage.setItem('balance', '10501');
-                return 10501;
-            }
-            return Number(raw);
-        }
-
-        function setCurrentBalance(amount) {
-            const safeAmount = Math.max(0, Math.round(Number(amount)));
-            localStorage.setItem('balance', String(safeAmount));
-            updateBalanceDisplay();
-            return safeAmount;
-        }
-
-        function updateBalanceDisplay() {
-            document.getElementById('balanceAmount').textContent = getCurrentBalance().toLocaleString() + ' ฿';
-        }
-
         function selectQuickAmount(amount) {
             document.getElementById('topupAmount').value = amount;
             openQrModal(amount);
         }
 
         function openQrFromInput() {
-            const amount = Number(document.getElementById('topupAmount').value);
+            const amount = Math.floor(Number(document.getElementById('topupAmount').value));
             openQrModal(amount);
         }
 
@@ -1209,8 +1233,8 @@
                 localStorage.setItem('completedTopupRefs', JSON.stringify(completedRefs));
                 pendingTopup.verified = true;
 
-                const addedAmount = Number(pendingTopup.amount);
-                setCurrentBalance(getCurrentBalance() + addedAmount);
+                const addedAmount = Math.floor(Number(pendingTopup.amount));
+                setCurrentBalanceBigInt(getCurrentBalanceBigInt() + BigInt(addedAmount));
 
                 clearInterval(qrTimerInterval);
                 statusBox.style.color = '#00e676';
@@ -1248,14 +1272,18 @@
             if (!item || item.isFullyPaid || (item.remainingAmount || 0) <= 0) return;
 
             const payNow = getInstallmentStepAmount(item);
-            const balance = getCurrentBalance();
-            if (balance < payNow) {
+            const payNowBig = BigInt(payNow);
+            const balanceBig = getCurrentBalanceBigInt();
+
+            if (balanceBig < payNowBig) {
                 alert('ยอดเงินคงเหลือไม่เพียงพอสำหรับจ่ายงวดนี้ กรุณาเติมเงินก่อนครับ');
                 return;
             }
 
+            // หักเงินตามจำนวนงวดที่จ่ายจริงเป๊ะและอัปเดตยอดเรียลไทม์
+            setCurrentBalanceBigInt(balanceBig - payNowBig);
+
             const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
-            setCurrentBalance(balance - payNow);
             item.paidAmount = (Number(item.paidAmount) || 0) + payNow;
             item.remainingAmount = Math.max(0, (Number(item.remainingAmount) || 0) - payNow);
             item.paidPeriods = Math.min(totalPeriods, (Number(item.paidPeriods) || 1) + 1);
