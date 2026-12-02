@@ -70,7 +70,7 @@
             padding: 36px 24px;
             text-align: center;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
 
         .profile-avatar {
@@ -96,26 +96,30 @@
             object-position: center 20%;
         }
 
-        .gallery-btn-wrap {
+        .profile-actions-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-bottom: 14px;
         }
 
-        .gallery-btn {
+        .pill-action-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background: rgba(0, 229, 255, 0.12);
             border: 1px solid rgba(0, 229, 255, 0.38);
             color: #00e5ff;
-            padding: 7px 16px;
+            padding: 6px 15px;
             border-radius: 50px;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
             transition: 0.22s;
         }
 
-        .gallery-btn:hover {
+        .pill-action-btn:hover {
             background: rgba(0, 229, 255, 0.24);
             color: #ffffff;
             transform: translateY(-1px);
@@ -129,8 +133,77 @@
 
         .profile-meta {
             color: #cbd5e1;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             margin-bottom: 24px;
+        }
+
+        .contact-edit-box {
+            display: none;
+            max-width: 440px;
+            margin: 0 auto 22px;
+            background: rgba(13, 11, 30, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .contact-edit-box.show {
+            display: block;
+        }
+
+        .contact-edit-field {
+            margin-bottom: 10px;
+        }
+
+        .contact-edit-field label {
+            display: block;
+            font-size: 0.82rem;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+
+        .contact-edit-input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: #181430;
+            color: #ffffff;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .contact-edit-input:focus {
+            border-color: #00e5ff;
+        }
+
+        .contact-edit-btns {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .save-contact-btn {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #00b09b, #00e676);
+            color: #0b0918;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cancel-contact-btn {
+            padding: 7px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.86rem;
+            cursor: pointer;
         }
 
         .balance-box {
@@ -151,64 +224,6 @@
             font-size: 2rem;
             font-weight: 700;
             color: #00e676;
-        }
-
-        /* การ์ดสรุปยอดเต็มจำนวน vs จำนวนคนที่ทยอยจ่ายเป็นงวดๆ */
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .summary-card {
-            background: #181430;
-            border-radius: 18px;
-            padding: 18px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-        }
-
-        .summary-card.full-card {
-            border-color: rgba(0, 230, 118, 0.35);
-        }
-
-        .summary-card.inst-card {
-            border-color: rgba(217, 70, 239, 0.4);
-        }
-
-        .summary-label {
-            font-size: 0.88rem;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .summary-main-val {
-            font-size: 1.55rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .full-card .summary-main-val {
-            color: #00e676;
-        }
-
-        .inst-card .summary-main-val {
-            color: #f0abfc;
-        }
-
-        .summary-sub-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.84rem;
-            color: #9ca3af;
-        }
-
-        .summary-sub-row strong {
-            color: #ffffff;
         }
 
         .section-header {
@@ -388,16 +403,24 @@
         }
 
         .badge-item strong { color: #ff7ae6; }
+
+        .installment-progress-text {
+            font-size: 0.88rem;
+            color: #fde68a;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
         .ticket-date { font-size: 0.82rem; color: #9ca3af; }
 
         .pay-next-btn {
             margin-top: 10px;
-            padding: 7px 14px;
+            padding: 8px 16px;
             border: none;
             border-radius: 10px;
             background: linear-gradient(90deg, #ff2a85, #8b5cf6);
             color: #ffffff;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
             transition: 0.2s;
@@ -409,7 +432,7 @@
         }
 
         .ticket-side {
-            min-width: 180px;
+            min-width: 185px;
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -421,7 +444,7 @@
 
         .side-label { font-size: 0.78rem; color: #9ca3af; margin-bottom: 2px; }
         .side-price { font-size: 1.25rem; font-weight: 700; color: #ffea00; margin-bottom: 6px; }
-        .side-sub { font-size: 0.8rem; color: #cbd5e1; }
+        .side-sub { font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; }
 
         .empty-state {
             background: rgba(255, 255, 255, 0.04);
@@ -770,46 +793,37 @@
         <div class="profile-card">
             <div class="profile-avatar" id="profileAvatar">U</div>
 
-            <div class="gallery-btn-wrap">
+            <div class="profile-actions-row">
                 <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="handleGalleryChange(event)">
-                <button type="button" class="gallery-btn" onclick="document.getElementById('galleryInput').click()">
+                <button type="button" class="pill-action-btn" onclick="document.getElementById('galleryInput').click()">
                     📷 เลือกรูปจากแกลเลอรี
+                </button>
+                <button type="button" class="pill-action-btn" onclick="toggleContactEdit()">
+                    ✏️ แก้ไขอีเมล / เบอร์โทร
                 </button>
             </div>
 
             <div class="profile-name" id="profileName">ผู้ใช้งาน</div>
             <div class="profile-meta" id="profileMeta">อีเมล: - | เบอร์โทร: -</div>
 
+            <div class="contact-edit-box" id="contactEditBox">
+                <div class="contact-edit-field">
+                    <label for="editEmailInput">อีเมล</label>
+                    <input type="email" id="editEmailInput" class="contact-edit-input" placeholder="กรอกอีเมล">
+                </div>
+                <div class="contact-edit-field">
+                    <label for="editPhoneInput">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="editPhoneInput" class="contact-edit-input" placeholder="กรอกเบอร์โทรศัพท์">
+                </div>
+                <div class="contact-edit-btns">
+                    <button type="button" class="cancel-contact-btn" onclick="toggleContactEdit(false)">ยกเลิก</button>
+                    <button type="button" class="save-contact-btn" onclick="saveEditedContact()">บันทึกข้อมูล</button>
+                </div>
+            </div>
+
             <div class="balance-box">
                 <div class="balance-label">จำนวนเงินคงเหลือ</div>
                 <div class="balance-amount" id="balanceAmount">10,501 ฿</div>
-            </div>
-        </div>
-
-        <!-- สรุปยอดซื้อเต็มจำนวน และจำนวนคนที่ทยอยจ่ายเป็นงวดๆ -->
-        <div class="summary-grid">
-            <div class="summary-card full-card">
-                <div class="summary-label">
-                    <span>💚 ยอดรวมซื้อราคาเต็มจำนวน</span>
-                    <span id="fullCountLabel">0 รายการ</span>
-                </div>
-                <div class="summary-main-val" id="fullTotalAmount">0 บาท</div>
-                <div class="summary-sub-row">
-                    <span>จำนวนบัตรที่ซื้อเต็ม:</span>
-                    <strong id="fullTicketsCount">0 ใบ</strong>
-                </div>
-            </div>
-
-            <div class="summary-card inst-card">
-                <div class="summary-label">
-                    <span>💜 ยอดจ่ายแล้ว (ทยอยจ่ายเป็นงวดๆ)</span>
-                    <span id="instPeopleCount">0 คน</span>
-                </div>
-                <div class="summary-main-val" id="instPaidAmount">0 บาท</div>
-                <div class="summary-sub-row">
-                    <span>จำนวนคนที่ทยอยจ่ายเป็นงวดๆ: <strong id="instPeopleSub">0 คน</strong></span>
-                    <span>ค้างชำระ: <strong id="instRemainingAmount">0 บาท</strong></span>
-                </div>
             </div>
         </div>
 
@@ -934,6 +948,46 @@
                 renderAvatarDisplay(savedUser);
             };
             reader.readAsDataURL(file);
+        }
+
+        function toggleContactEdit(forceState) {
+            const box = document.getElementById('contactEditBox');
+            const nextState = typeof forceState === 'boolean' ? forceState : !box.classList.contains('show');
+            if (nextState) {
+                const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
+                const contact = findUserContact(savedUser);
+                document.getElementById('editEmailInput').value = contact.email !== '-' ? contact.email : '';
+                document.getElementById('editPhoneInput').value = contact.phone !== '-' ? contact.phone : '';
+                box.classList.add('show');
+            } else {
+                box.classList.remove('show');
+            }
+        }
+
+        function saveEditedContact() {
+            const savedUser = (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน').trim();
+            const key = savedUser.toLowerCase();
+            const email = (document.getElementById('editEmailInput').value || '').trim() || '-';
+            const phone = (document.getElementById('editPhoneInput').value || '').trim() || '-';
+
+            const contactObj = { username: savedUser, email, phone };
+            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+            map[key] = contactObj;
+            localStorage.setItem('userContactsMap', JSON.stringify(map));
+            localStorage.setItem('profile_' + key, JSON.stringify(contactObj));
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userPhone', phone);
+
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const idx = users.findIndex(u => (u.username || '').trim().toLowerCase() === key);
+            if (idx !== -1) {
+                users[idx].email = email;
+                users[idx].phone = phone;
+                localStorage.setItem('registeredUsers', JSON.stringify(users));
+            }
+
+            toggleContactEdit(false);
+            renderBookings(true);
         }
 
         function applyHistoryCollapseState() {
@@ -1114,26 +1168,31 @@
             document.getElementById('qrModal').classList.remove('active');
         }
 
+        function getInstallmentStepAmount(item) {
+            const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
+            const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
+            const baseStep = Number(item.installmentAmount) || Math.ceil(fullPrice / totalPeriods);
+            const remaining = Number(item.remainingAmount || 0);
+            return Math.min(baseStep, remaining);
+        }
+
         function payNextInstallment(bookingIndex) {
             const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
             const item = bookings[bookingIndex];
             if (!item || item.isFullyPaid || (item.remainingAmount || 0) <= 0) return;
 
-            const leftPeriods = Math.max(1, (item.totalPeriods || 2) - (item.paidPeriods || 1));
-            const payNow = leftPeriods === 1
-                ? item.remainingAmount
-                : Math.ceil(item.remainingAmount / leftPeriods);
-
+            const payNow = getInstallmentStepAmount(item);
             const balance = getCurrentBalance();
             if (balance < payNow) {
                 alert('ยอดเงินคงเหลือไม่เพียงพอสำหรับจ่ายงวดนี้ กรุณาเติมเงินก่อนครับ');
                 return;
             }
 
+            const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
             localStorage.setItem('balance', String(balance - payNow));
-            item.paidAmount = (item.paidAmount || 0) + payNow;
-            item.remainingAmount = Math.max(0, (item.remainingAmount || 0) - payNow);
-            item.paidPeriods = Math.min(item.totalPeriods || 2, (item.paidPeriods || 1) + 1);
+            item.paidAmount = (Number(item.paidAmount) || 0) + payNow;
+            item.remainingAmount = Math.max(0, (Number(item.remainingAmount) || 0) - payNow);
+            item.paidPeriods = Math.min(totalPeriods, (Number(item.paidPeriods) || 1) + 1);
             if (item.remainingAmount === 0) {
                 item.isFullyPaid = true;
             }
@@ -1145,14 +1204,23 @@
 
         function findUserContact(username) {
             const key = (username || '').trim().toLowerCase();
+
             const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
-            if (map[key] && (map[key].email !== '-' || map[key].phone !== '-')) {
-                return map[key];
+            if (map[key] && (map[key].email || map[key].phone)) {
+                return {
+                    email: map[key].email || '-',
+                    phone: map[key].phone || '-'
+                };
             }
+
             const savedProfile = JSON.parse(localStorage.getItem('profile_' + key) || 'null');
-            if (savedProfile && (savedProfile.email !== '-' || savedProfile.phone !== '-')) {
-                return savedProfile;
+            if (savedProfile && (savedProfile.email || savedProfile.phone)) {
+                return {
+                    email: savedProfile.email || '-',
+                    phone: savedProfile.phone || '-'
+                };
             }
+
             const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
             const found = users.find(u => (u.username || '').trim().toLowerCase() === key);
             if (found) {
@@ -1161,48 +1229,11 @@
                     phone: (found.phone || '').trim() || localStorage.getItem('userPhone') || '-'
                 };
             }
+
             return {
                 email: localStorage.getItem('userEmail') || '-',
                 phone: localStorage.getItem('userPhone') || '-'
             };
-        }
-
-        function updateSummaryStats(bookings, currentUser) {
-            let fullAmount = 0;
-            let fullCount = 0;
-            let fullTickets = 0;
-
-            let instPaidAmount = 0;
-            let instRemainingAmount = 0;
-            const instPeopleSet = new Set();
-
-            bookings.forEach((item) => {
-                const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
-                const paidAmt = Number(item.paidAmount || fullPrice);
-                const remAmt = Number(item.remainingAmount || 0);
-                const qty = Number(item.quantity || 1);
-
-                if (item.paymentMode === 'installment') {
-                    instPaidAmount += paidAmt;
-                    instRemainingAmount += remAmt;
-                    const personKey = ((item.username || currentUser || 'ผู้ใช้งาน') + '').trim().toLowerCase();
-                    instPeopleSet.add(personKey);
-                } else {
-                    fullAmount += fullPrice;
-                    fullCount += 1;
-                    fullTickets += qty;
-                }
-            });
-
-            const instPeopleCount = instPeopleSet.size;
-            document.getElementById('fullCountLabel').textContent = fullCount + ' รายการ';
-            document.getElementById('fullTotalAmount').textContent = fullAmount.toLocaleString() + ' บาท';
-            document.getElementById('fullTicketsCount').textContent = fullTickets + ' ใบ';
-
-            document.getElementById('instPeopleCount').textContent = instPeopleCount + ' คน';
-            document.getElementById('instPaidAmount').textContent = instPaidAmount.toLocaleString() + ' บาท';
-            document.getElementById('instPeopleSub').textContent = instPeopleCount + ' คน';
-            document.getElementById('instRemainingAmount').textContent = instRemainingAmount.toLocaleString() + ' บาท';
         }
 
         function renderBookings(keepOpenState = false) {
@@ -1223,8 +1254,6 @@
             updateBalanceDisplay();
 
             const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-            updateSummaryStats(bookings, savedUser);
-
             const listEl = document.getElementById('ticketList');
             const badgeEl = document.getElementById('ticketCountBadge');
 
@@ -1247,17 +1276,24 @@
                 const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
                 const paidAmount = Number(item.paidAmount || fullPrice);
                 const remainingAmount = isInstallment ? Number(item.remainingAmount || 0) : 0;
-                const totalPeriods = Number(item.totalPeriods || 1);
-                const paidPeriods = Number(item.paidPeriods || 1);
+                const totalPeriods = Math.max(1, Number(item.totalPeriods || 1));
+                const paidPeriods = Math.min(totalPeriods, Math.max(1, Number(item.paidPeriods || 1)));
+                const leftPeriods = Math.max(0, totalPeriods - paidPeriods);
                 const isDone = !isInstallment || remainingAmount <= 0 || item.isFullyPaid;
+
+                const nextStepAmount = getInstallmentStepAmount({ ...item, remainingAmount });
 
                 const modeBadgeClass = isInstallment ? 'mode-tag-inst' : 'mode-tag-full';
                 const modeBadgeText = isInstallment
-                    ? (isDone ? `ทยอยจ่ายเป็นงวดๆ ครบ (${totalPeriods}/${totalPeriods} งวด)` : `ทยอยจ่ายเป็นงวดๆ (${paidPeriods}/${totalPeriods} งวด)`)
+                    ? (isDone ? `ทยอยจ่ายครบ (${totalPeriods}/${totalPeriods} งวด)` : `ทยอยจ่าย (${paidPeriods}/${totalPeriods} งวด)`)
                     : 'ซื้อราคาเต็มจำนวน';
 
+                const installmentInfoHtml = isInstallment
+                    ? `<div class="installment-progress-text">จ่ายไปแล้ว ${paidPeriods} งวด | คงเหลือ ${leftPeriods} งวด (ยอดค้าง ${remainingAmount.toLocaleString()} บาท)</div>`
+                    : '';
+
                 const nextPayBtnHtml = (isInstallment && !isDone)
-                    ? `<button type="button" class="pay-next-btn" onclick="payNextInstallment(${item.realIndex})">จ่ายงวดถัดไป (ค้าง ${remainingAmount.toLocaleString()} บ.)</button>`
+                    ? `<button type="button" class="pay-next-btn" onclick="payNextInstallment(${item.realIndex})">จ่ายงวดถัดไป ${nextStepAmount.toLocaleString()} บาท (คงเหลือ ${leftPeriods} งวด)</button>`
                     : '';
 
                 return `
@@ -1274,13 +1310,14 @@
                                 <span class="badge-item">จำนวน: <strong>${item.quantity || 1} ใบ</strong></span>
                                 <span class="badge-item">จ่ายแล้ว: <strong>${paidAmount.toLocaleString()} บ.</strong></span>
                             </div>
+                            ${installmentInfoHtml}
                             <div class="ticket-date">ทำรายการเมื่อ: ${item.date || '-'}</div>
                             ${nextPayBtnHtml}
                         </div>
                         <div class="ticket-side">
                             <div class="side-label">ราคาเต็มทั้งหมด</div>
                             <div class="side-price">${fullPrice.toLocaleString()} บาท</div>
-                            <div class="side-sub">${isInstallment ? `คงเหลือ: ${remainingAmount.toLocaleString()} บาท` : 'ชำระเต็มจำนวนแล้ว'}</div>
+                            <div class="side-sub">${isInstallment ? `จ่ายไปแล้ว ${paidPeriods} งวด<br>คงเหลือ ${leftPeriods} งวด` : 'ชำระเต็มจำนวนแล้ว'}</div>
                         </div>
                     </div>
                 `;
