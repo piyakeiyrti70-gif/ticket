@@ -26,7 +26,6 @@
             padding: 0 20px;
         }
 
-        /* Top Bar & ปุ่มลูกศรย้อนกลับอย่างเดียว */
         .top-bar {
             display: flex;
             justify-content: flex-start;
@@ -64,7 +63,6 @@
             transform: translateX(-3px);
         }
 
-        /* Profile Card */
         .profile-card {
             background: linear-gradient(145deg, #1b1736, #120f26);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -72,21 +70,55 @@
             padding: 36px 24px;
             text-align: center;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .profile-avatar {
-            width: 84px;
-            height: 84px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             background: linear-gradient(135deg, #00c6ff, #0072ff);
+            border: 3px solid rgba(0, 229, 255, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
+            font-size: 2.3rem;
             font-weight: 700;
-            margin: 0 auto 14px;
+            margin: 0 auto 12px;
+            overflow: hidden;
             box-shadow: 0 8px 25px rgba(0, 198, 255, 0.35);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        .gallery-btn-wrap {
+            margin-bottom: 14px;
+        }
+
+        .gallery-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.38);
+            color: #00e5ff;
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.22s;
+        }
+
+        .gallery-btn:hover {
+            background: rgba(0, 229, 255, 0.24);
+            color: #ffffff;
+            transform: translateY(-1px);
         }
 
         .profile-name {
@@ -121,7 +153,64 @@
             color: #00e676;
         }
 
-        /* History Section Header + Toggle Button */
+        /* การ์ดสรุปยอดเต็มจำนวน vs จำนวนคนที่ทยอยจ่ายเป็นงวดๆ */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: #181430;
+            border-radius: 18px;
+            padding: 18px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .summary-card.full-card {
+            border-color: rgba(0, 230, 118, 0.35);
+        }
+
+        .summary-card.inst-card {
+            border-color: rgba(217, 70, 239, 0.4);
+        }
+
+        .summary-label {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .summary-main-val {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .full-card .summary-main-val {
+            color: #00e676;
+        }
+
+        .inst-card .summary-main-val {
+            color: #f0abfc;
+        }
+
+        .summary-sub-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: #9ca3af;
+        }
+
+        .summary-sub-row strong {
+            color: #ffffff;
+        }
+
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -187,10 +276,9 @@
             transform: rotate(180deg);
         }
 
-        /* Collapsible Wrapper (เริ่มต้นพับเก็บไว้เสมอ) */
         .collapsible-wrapper {
             overflow: hidden;
-            max-height: 3000px;
+            max-height: 4000px;
             opacity: 1;
             transition: max-height 0.45s ease, opacity 0.3s ease, margin-bottom 0.35s ease;
             margin-bottom: 28px;
@@ -231,18 +319,6 @@
             flex-shrink: 0;
         }
 
-        .ticket-strip.theme-starlight {
-            background: linear-gradient(180deg, #00e5ff, #1565c0);
-        }
-
-        .ticket-strip.theme-cyberpunk {
-            background: linear-gradient(180deg, #ffea00, #ff6f00);
-        }
-
-        .ticket-strip.theme-midnight {
-            background: linear-gradient(180deg, #00e676, #00897b);
-        }
-
         .ticket-main {
             flex: 1;
             padding: 20px 24px;
@@ -250,27 +326,13 @@
             position: relative;
         }
 
-        .ticket-main::before,
-        .ticket-main::after {
-            content: "";
-            position: absolute;
-            right: -11px;
-            width: 20px;
-            height: 20px;
-            background: #0f0c22;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .ticket-main::before { top: -11px; }
-        .ticket-main::after { bottom: -11px; }
-
         .ticket-top-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
             margin-bottom: 8px;
+            flex-wrap: wrap;
         }
 
         .ticket-code {
@@ -280,13 +342,23 @@
             padding: 3px 10px;
             border-radius: 8px;
             font-weight: 600;
-            letter-spacing: 0.5px;
         }
 
-        .ticket-status {
-            font-size: 0.8rem;
+        .mode-tag-full {
+            font-size: 0.78rem;
             color: #00e676;
-            background: rgba(0, 230, 118, 0.12);
+            background: rgba(0, 230, 118, 0.14);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .mode-tag-inst {
+            font-size: 0.78rem;
+            color: #f0abfc;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(217, 70, 239, 0.4);
             padding: 3px 10px;
             border-radius: 8px;
             font-weight: 600;
@@ -318,8 +390,26 @@
         .badge-item strong { color: #ff7ae6; }
         .ticket-date { font-size: 0.82rem; color: #9ca3af; }
 
+        .pay-next-btn {
+            margin-top: 10px;
+            padding: 7px 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ff2a85, #8b5cf6);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pay-next-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(255, 42, 133, 0.35);
+        }
+
         .ticket-side {
-            min-width: 165px;
+            min-width: 180px;
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -329,8 +419,9 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
-        .side-label { font-size: 0.78rem; color: #9ca3af; margin-bottom: 4px; }
-        .side-price { font-size: 1.3rem; font-weight: 700; color: #ffea00; }
+        .side-label { font-size: 0.78rem; color: #9ca3af; margin-bottom: 2px; }
+        .side-price { font-size: 1.25rem; font-weight: 700; color: #ffea00; margin-bottom: 6px; }
+        .side-sub { font-size: 0.8rem; color: #cbd5e1; }
 
         .empty-state {
             background: rgba(255, 255, 255, 0.04);
@@ -341,7 +432,6 @@
             color: #9ca3af;
         }
 
-        /* Top-up Box */
         .panel-card {
             background: #181430;
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -429,7 +519,6 @@
             color: #00e676;
         }
 
-        /* ปุ่มออกจากระบบอยู่ตรงกลางด้านล่าง ใหญ่ขึ้นเล็กน้อย */
         .bottom-logout-wrap {
             margin-top: 26px;
             display: flex;
@@ -458,7 +547,6 @@
             box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
         }
 
-        /* QR Code Modal */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -658,7 +746,6 @@
                 border-right: none;
                 border-bottom: 2px dashed rgba(255, 255, 255, 0.16);
             }
-            .ticket-main::before, .ticket-main::after { display: none; }
             .ticket-side {
                 flex-direction: row;
                 justify-content: space-between;
@@ -682,12 +769,47 @@
 
         <div class="profile-card">
             <div class="profile-avatar" id="profileAvatar">U</div>
+
+            <div class="gallery-btn-wrap">
+                <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="handleGalleryChange(event)">
+                <button type="button" class="gallery-btn" onclick="document.getElementById('galleryInput').click()">
+                    📷 เลือกรูปจากแกลเลอรี
+                </button>
+            </div>
+
             <div class="profile-name" id="profileName">ผู้ใช้งาน</div>
             <div class="profile-meta" id="profileMeta">อีเมล: - | เบอร์โทร: -</div>
 
             <div class="balance-box">
                 <div class="balance-label">จำนวนเงินคงเหลือ</div>
                 <div class="balance-amount" id="balanceAmount">10,501 ฿</div>
+            </div>
+        </div>
+
+        <!-- สรุปยอดซื้อเต็มจำนวน และจำนวนคนที่ทยอยจ่ายเป็นงวดๆ -->
+        <div class="summary-grid">
+            <div class="summary-card full-card">
+                <div class="summary-label">
+                    <span>💚 ยอดรวมซื้อราคาเต็มจำนวน</span>
+                    <span id="fullCountLabel">0 รายการ</span>
+                </div>
+                <div class="summary-main-val" id="fullTotalAmount">0 บาท</div>
+                <div class="summary-sub-row">
+                    <span>จำนวนบัตรที่ซื้อเต็ม:</span>
+                    <strong id="fullTicketsCount">0 ใบ</strong>
+                </div>
+            </div>
+
+            <div class="summary-card inst-card">
+                <div class="summary-label">
+                    <span>💜 ยอดจ่ายแล้ว (ทยอยจ่ายเป็นงวดๆ)</span>
+                    <span id="instPeopleCount">0 คน</span>
+                </div>
+                <div class="summary-main-val" id="instPaidAmount">0 บาท</div>
+                <div class="summary-sub-row">
+                    <span>จำนวนคนที่ทยอยจ่ายเป็นงวดๆ: <strong id="instPeopleSub">0 คน</strong></span>
+                    <span>ค้างชำระ: <strong id="instRemainingAmount">0 บาท</strong></span>
+                </div>
             </div>
         </div>
 
@@ -778,6 +900,40 @@
             localStorage.removeItem('username');
             sessionStorage.clear();
             window.location.replace('index.html');
+        }
+
+        function getAvatarKey(username) {
+            return 'avatar_' + (username || 'user').trim().toLowerCase();
+        }
+
+        function renderAvatarDisplay(username) {
+            const avatarEl = document.getElementById('profileAvatar');
+            const savedDataUrl = localStorage.getItem(getAvatarKey(username)) || localStorage.getItem('profileAvatar');
+            if (savedDataUrl) {
+                avatarEl.innerHTML = `<img src="${savedDataUrl}" alt="รูปโปรไฟล์">`;
+            } else {
+                avatarEl.textContent = (username || 'U').charAt(0).toUpperCase();
+            }
+        }
+
+        function handleGalleryChange(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                alert('กรุณาเลือกไฟล์รูปภาพเท่านั้นครับ');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Img = e.target.result;
+                const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
+                localStorage.setItem(getAvatarKey(savedUser), base64Img);
+                localStorage.setItem('profileAvatar', base64Img);
+                renderAvatarDisplay(savedUser);
+            };
+            reader.readAsDataURL(file);
         }
 
         function applyHistoryCollapseState() {
@@ -958,34 +1114,45 @@
             document.getElementById('qrModal').classList.remove('active');
         }
 
-        function getThemeClass(concertName) {
-            const upper = (concertName || '').toUpperCase();
-            if (upper.includes('STARLIGHT')) return 'theme-starlight';
-            if (upper.includes('CYBERPUNK')) return 'theme-cyberpunk';
-            if (upper.includes('MIDNIGHT')) return 'theme-midnight';
-            return '';
+        function payNextInstallment(bookingIndex) {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const item = bookings[bookingIndex];
+            if (!item || item.isFullyPaid || (item.remainingAmount || 0) <= 0) return;
+
+            const leftPeriods = Math.max(1, (item.totalPeriods || 2) - (item.paidPeriods || 1));
+            const payNow = leftPeriods === 1
+                ? item.remainingAmount
+                : Math.ceil(item.remainingAmount / leftPeriods);
+
+            const balance = getCurrentBalance();
+            if (balance < payNow) {
+                alert('ยอดเงินคงเหลือไม่เพียงพอสำหรับจ่ายงวดนี้ กรุณาเติมเงินก่อนครับ');
+                return;
+            }
+
+            localStorage.setItem('balance', String(balance - payNow));
+            item.paidAmount = (item.paidAmount || 0) + payNow;
+            item.remainingAmount = Math.max(0, (item.remainingAmount || 0) - payNow);
+            item.paidPeriods = Math.min(item.totalPeriods || 2, (item.paidPeriods || 1) + 1);
+            if (item.remainingAmount === 0) {
+                item.isFullyPaid = true;
+            }
+
+            bookings[bookingIndex] = item;
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+            renderBookings(true);
         }
 
-        // ดึงอีเมลและเบอร์โทรของบัญชีผู้ใช้ที่กำลังใช้งานอยู่
         function findUserContact(username) {
             const key = (username || '').trim().toLowerCase();
-
             const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
             if (map[key] && (map[key].email !== '-' || map[key].phone !== '-')) {
-                return {
-                    email: map[key].email || '-',
-                    phone: map[key].phone || '-'
-                };
+                return map[key];
             }
-
             const savedProfile = JSON.parse(localStorage.getItem('profile_' + key) || 'null');
             if (savedProfile && (savedProfile.email !== '-' || savedProfile.phone !== '-')) {
-                return {
-                    email: savedProfile.email || '-',
-                    phone: savedProfile.phone || '-'
-                };
+                return savedProfile;
             }
-
             const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
             const found = users.find(u => (u.username || '').trim().toLowerCase() === key);
             if (found) {
@@ -994,32 +1161,70 @@
                     phone: (found.phone || '').trim() || localStorage.getItem('userPhone') || '-'
                 };
             }
-
             return {
                 email: localStorage.getItem('userEmail') || '-',
                 phone: localStorage.getItem('userPhone') || '-'
             };
         }
 
-        function renderBookings() {
+        function updateSummaryStats(bookings, currentUser) {
+            let fullAmount = 0;
+            let fullCount = 0;
+            let fullTickets = 0;
+
+            let instPaidAmount = 0;
+            let instRemainingAmount = 0;
+            const instPeopleSet = new Set();
+
+            bookings.forEach((item) => {
+                const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
+                const paidAmt = Number(item.paidAmount || fullPrice);
+                const remAmt = Number(item.remainingAmount || 0);
+                const qty = Number(item.quantity || 1);
+
+                if (item.paymentMode === 'installment') {
+                    instPaidAmount += paidAmt;
+                    instRemainingAmount += remAmt;
+                    const personKey = ((item.username || currentUser || 'ผู้ใช้งาน') + '').trim().toLowerCase();
+                    instPeopleSet.add(personKey);
+                } else {
+                    fullAmount += fullPrice;
+                    fullCount += 1;
+                    fullTickets += qty;
+                }
+            });
+
+            const instPeopleCount = instPeopleSet.size;
+            document.getElementById('fullCountLabel').textContent = fullCount + ' รายการ';
+            document.getElementById('fullTotalAmount').textContent = fullAmount.toLocaleString() + ' บาท';
+            document.getElementById('fullTicketsCount').textContent = fullTickets + ' ใบ';
+
+            document.getElementById('instPeopleCount').textContent = instPeopleCount + ' คน';
+            document.getElementById('instPaidAmount').textContent = instPaidAmount.toLocaleString() + ' บาท';
+            document.getElementById('instPeopleSub').textContent = instPeopleCount + ' คน';
+            document.getElementById('instRemainingAmount').textContent = instRemainingAmount.toLocaleString() + ' บาท';
+        }
+
+        function renderBookings(keepOpenState = false) {
             if (!requireAuth()) return;
 
-            isHistoryOpen = false;
+            if (!keepOpenState) {
+                isHistoryOpen = false;
+            }
             applyHistoryCollapseState();
 
             const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
             const contact = findUserContact(savedUser);
 
-            localStorage.setItem('userEmail', contact.email);
-            localStorage.setItem('userPhone', contact.phone);
-
             document.getElementById('profileName').textContent = savedUser;
-            document.getElementById('profileAvatar').textContent = savedUser.charAt(0).toUpperCase();
+            renderAvatarDisplay(savedUser);
             document.getElementById('profileMeta').textContent = 'อีเมล: ' + contact.email + ' | เบอร์โทร: ' + contact.phone;
 
             updateBalanceDisplay();
 
             const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            updateSummaryStats(bookings, savedUser);
+
             const listEl = document.getElementById('ticketList');
             const badgeEl = document.getElementById('ticketCountBadge');
 
@@ -1034,45 +1239,57 @@
                 return;
             }
 
-            const indexedBookings = bookings.map((item, idx) => ({ ...item, index: idx }));
+            const indexedBookings = bookings.map((item, idx) => ({ ...item, realIndex: idx }));
             indexedBookings.reverse();
 
             listEl.innerHTML = indexedBookings.map((item) => {
-                const ticketCode = item.ticketCode || ('#TKT-' + String(1001 + item.index));
-                const concertTitle = item.concert || 'CONCERT TICKET';
-                const zoneText = item.zone || '-';
-                const qtyText = item.quantity ? (item.quantity + ' ใบ') : '1 ใบ';
-                const priceText = item.totalPrice
-                    ? (Number(item.totalPrice).toLocaleString() + ' บาท')
-                    : 'ชำระแล้ว';
-                const dateText = item.date || '-';
-                const themeClass = getThemeClass(concertTitle);
+                const isInstallment = item.paymentMode === 'installment';
+                const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
+                const paidAmount = Number(item.paidAmount || fullPrice);
+                const remainingAmount = isInstallment ? Number(item.remainingAmount || 0) : 0;
+                const totalPeriods = Number(item.totalPeriods || 1);
+                const paidPeriods = Number(item.paidPeriods || 1);
+                const isDone = !isInstallment || remainingAmount <= 0 || item.isFullyPaid;
+
+                const modeBadgeClass = isInstallment ? 'mode-tag-inst' : 'mode-tag-full';
+                const modeBadgeText = isInstallment
+                    ? (isDone ? `ทยอยจ่ายเป็นงวดๆ ครบ (${totalPeriods}/${totalPeriods} งวด)` : `ทยอยจ่ายเป็นงวดๆ (${paidPeriods}/${totalPeriods} งวด)`)
+                    : 'ซื้อราคาเต็มจำนวน';
+
+                const nextPayBtnHtml = (isInstallment && !isDone)
+                    ? `<button type="button" class="pay-next-btn" onclick="payNextInstallment(${item.realIndex})">จ่ายงวดถัดไป (ค้าง ${remainingAmount.toLocaleString()} บ.)</button>`
+                    : '';
 
                 return `
                     <div class="e-ticket">
-                        <div class="ticket-strip ${themeClass}"></div>
+                        <div class="ticket-strip"></div>
                         <div class="ticket-main">
                             <div class="ticket-top-row">
-                                <span class="ticket-code">${ticketCode}</span>
-                                <span class="ticket-status">✓ ยืนยันการจองแล้ว</span>
+                                <span class="ticket-code">${item.ticketCode || ('#TKT-' + (1001 + item.realIndex))}</span>
+                                <span class="${modeBadgeClass}">${modeBadgeText}</span>
                             </div>
-                            <div class="ticket-concert">${concertTitle}</div>
+                            <div class="ticket-concert">${item.concert || 'CONCERT TICKET'}</div>
                             <div class="ticket-badges">
-                                <span class="badge-item">โซน: <strong>${zoneText}</strong></span>
-                                <span class="badge-item">จำนวน: <strong>${qtyText}</strong></span>
+                                <span class="badge-item">โซน: <strong>${item.zone || '-'}</strong></span>
+                                <span class="badge-item">จำนวน: <strong>${item.quantity || 1} ใบ</strong></span>
+                                <span class="badge-item">จ่ายแล้ว: <strong>${paidAmount.toLocaleString()} บ.</strong></span>
                             </div>
-                            <div class="ticket-date">จองเมื่อ: ${dateText}</div>
+                            <div class="ticket-date">ทำรายการเมื่อ: ${item.date || '-'}</div>
+                            ${nextPayBtnHtml}
                         </div>
                         <div class="ticket-side">
-                            <div class="side-label">ยอดชำระรวม</div>
-                            <div class="side-price">${priceText}</div>
+                            <div class="side-label">ราคาเต็มทั้งหมด</div>
+                            <div class="side-price">${fullPrice.toLocaleString()} บาท</div>
+                            <div class="side-sub">${isInstallment ? `คงเหลือ: ${remainingAmount.toLocaleString()} บาท` : 'ชำระเต็มจำนวนแล้ว'}</div>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        window.onload = renderBookings;
+        window.onload = function() {
+            renderBookings(false);
+        };
     </script>
 
 </body>
