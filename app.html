@@ -132,16 +132,10 @@
             border-color: rgba(255, 42, 133, 0.4);
         }
 
-        /* แบนเนอร์รูปภาพศิลปิน เห็นใบหน้าชัดเจน */
+        /* แบนเนอร์รูปภาพศิลปิน มุมซ้ายบนเป็นชื่อศิลปิน ตรงกลางโล่ง */
         .card-banner {
             position: relative;
-            height: 230px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            text-align: center;
-            padding: 14px 18px;
+            height: 235px;
             overflow: hidden;
         }
 
@@ -156,7 +150,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 18%;
+            object-position: center 15%;
             z-index: 1;
             transition: transform 0.45s ease;
         }
@@ -169,42 +163,28 @@
             position: absolute;
             inset: 0;
             background: linear-gradient(
-                to top,
-                rgba(13, 11, 30, 0.9) 0%,
-                rgba(13, 11, 30, 0.22) 45%,
-                rgba(13, 11, 30, 0.0) 100%
+                135deg,
+                rgba(13, 11, 30, 0.52) 0%,
+                rgba(13, 11, 30, 0.0) 55%
             );
             z-index: 2;
         }
 
-        .banner-tag {
+        .artist-corner-name {
             position: absolute;
-            top: 12px;
-            left: 12px;
+            top: 14px;
+            left: 14px;
             z-index: 3;
-            background: rgba(13, 11, 30, 0.72);
+            background: rgba(13, 11, 30, 0.78);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: #00e5ff;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 4px 11px;
-            border-radius: 50px;
-            letter-spacing: 0.5px;
-        }
-
-        .banner-title {
-            position: relative;
-            z-index: 3;
-            font-size: 1.35rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
             color: #ffffff;
-            background: rgba(13, 11, 30, 0.65);
-            backdrop-filter: blur(4px);
-            padding: 4px 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 6px 14px;
             border-radius: 12px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
         }
 
         .card-body {
@@ -212,7 +192,7 @@
         }
 
         .concert-name {
-            font-size: 1.18rem;
+            font-size: 1.15rem;
             font-weight: 600;
             margin-bottom: 14px;
             color: #f3f4f6;
@@ -401,7 +381,6 @@
             transform: scale(0.98);
         }
 
-        /* Modal Overlay */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -624,16 +603,15 @@
         <h2 class="section-title">🔥 คอนเสิร์ตที่เปิดให้กดบัตรขณะนี้</h2>
 
         <div class="concert-grid">
-            <!-- 1.1 คอนเสิร์ต Saran -->
+            <!-- 1.1 Saran -->
             <div class="concert-card">
                 <div class="card-banner banner-1">
-                    <img class="banner-img" src="saran.jpg" alt="คอนเสิร์ต Saran" onerror="this.style.display='none'">
+                    <img class="banner-img" src="saran.jpg" alt="Saran" onerror="this.style.display='none'">
                     <div class="banner-overlay"></div>
-                    <span class="banner-tag">HIP-HOP LIVE</span>
-                    <div class="banner-title">คอนเสิร์ต Saran</div>
+                    <div class="artist-corner-name">Saran</div>
                 </div>
                 <div class="card-body">
-                    <div class="concert-name">คอนเสิร์ต Saran - SARAN LIVE IN CONCERT</div>
+                    <div class="concert-name">Saran - LIVE IN BANGKOK</div>
 
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-1" onclick="setPaymentMode(1, 'full')">ซื้อราคาเต็มจำนวน</button>
@@ -663,20 +641,19 @@
                         </select>
                     </div>
 
-                    <button class="book-btn full-mode" id="submit-btn-1" onclick="openConfirmModal(1, 'คอนเสิร์ต Saran')">ซื้อราคาเต็มจำนวน</button>
+                    <button class="book-btn full-mode" id="submit-btn-1" onclick="openConfirmModal(1, 'Saran')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
 
-            <!-- 1.2 คอนเสิร์ต pun -->
+            <!-- 1.2 pun -->
             <div class="concert-card">
                 <div class="card-banner banner-2">
-                    <img class="banner-img" src="pun.jpg" alt="คอนเสิร์ต pun" onerror="this.style.display='none'">
+                    <img class="banner-img" src="pun.jpg" alt="pun" onerror="this.style.display='none'">
                     <div class="banner-overlay"></div>
-                    <span class="banner-tag">INDIE POP LIVE</span>
-                    <div class="banner-title">คอนเสิร์ต pun</div>
+                    <div class="artist-corner-name">pun</div>
                 </div>
                 <div class="card-body">
-                    <div class="concert-name">คอนเสิร์ต pun - PUN LIVE SHOW</div>
+                    <div class="concert-name">pun - LIVE SHOW</div>
 
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-2" onclick="setPaymentMode(2, 'full')">ซื้อราคาเต็มจำนวน</button>
@@ -706,20 +683,19 @@
                         </select>
                     </div>
 
-                    <button class="book-btn full-mode" id="submit-btn-2" onclick="openConfirmModal(2, 'คอนเสิร์ต pun')">ซื้อราคาเต็มจำนวน</button>
+                    <button class="book-btn full-mode" id="submit-btn-2" onclick="openConfirmModal(2, 'pun')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
 
-            <!-- 1.3 คอนเสิร์ตก้องห้วยไร่ -->
+            <!-- 1.3 ก้องห้วยไร่ -->
             <div class="concert-card">
                 <div class="card-banner banner-3">
-                    <img class="banner-img" src="kong.jpg" alt="คอนเสิร์ตก้องห้วยไร่" onerror="this.style.display='none'">
+                    <img class="banner-img" src="kong.jpg" alt="ก้องห้วยไร่" onerror="this.style.display='none'">
                     <div class="banner-overlay"></div>
-                    <span class="banner-tag">THAI FOLK & LIVE</span>
-                    <div class="banner-title">คอนเสิร์ตก้องห้วยไร่</div>
+                    <div class="artist-corner-name">ก้องห้วยไร่</div>
                 </div>
                 <div class="card-body">
-                    <div class="concert-name">คอนเสิร์ตก้องห้วยไร่ - ม่วนซื่นเต็มเวที</div>
+                    <div class="concert-name">ก้องห้วยไร่ - ม่วนซื่นเต็มเวที</div>
 
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-3" onclick="setPaymentMode(3, 'full')">ซื้อราคาเต็มจำนวน</button>
@@ -749,20 +725,19 @@
                         </select>
                     </div>
 
-                    <button class="book-btn full-mode" id="submit-btn-3" onclick="openConfirmModal(3, 'คอนเสิร์ตก้องห้วยไร่')">ซื้อราคาเต็มจำนวน</button>
+                    <button class="book-btn full-mode" id="submit-btn-3" onclick="openConfirmModal(3, 'ก้องห้วยไร่')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
 
-            <!-- 1.4 คอนเสิร์ตลำไยไหทองคำ -->
+            <!-- 1.4 ลำไยไหทองคำ -->
             <div class="concert-card">
                 <div class="card-banner banner-4">
-                    <img class="banner-img" src="lamyai.jpg" alt="คอนเสิร์ตลำไยไหทองคำ" onerror="this.style.display='none'">
+                    <img class="banner-img" src="lamyai.jpg" alt="ลำไยไหทองคำ" onerror="this.style.display='none'">
                     <div class="banner-overlay"></div>
-                    <span class="banner-tag">SUPER SHOW LIVE</span>
-                    <div class="banner-title">คอนเสิร์ตลำไยไหทองคำ</div>
+                    <div class="artist-corner-name">ลำไยไหทองคำ</div>
                 </div>
                 <div class="card-body">
-                    <div class="concert-name">คอนเสิร์ตลำไยไหทองคำ - จัดเต็มแดนซ์สนั่น</div>
+                    <div class="concert-name">ลำไยไหทองคำ - จัดเต็มแดนซ์สนั่น</div>
 
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-4" onclick="setPaymentMode(4, 'full')">ซื้อราคาเต็มจำนวน</button>
@@ -792,7 +767,7 @@
                         </select>
                     </div>
 
-                    <button class="book-btn full-mode" id="submit-btn-4" onclick="openConfirmModal(4, 'คอนเสิร์ตลำไยไหทองคำ')">ซื้อราคาเต็มจำนวน</button>
+                    <button class="book-btn full-mode" id="submit-btn-4" onclick="openConfirmModal(4, 'ลำไยไหทองคำ')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
         </div>
@@ -805,7 +780,7 @@
             <div class="modal-title confirm-title" id="confirmModalTitle">ยืนยันการซื้อราคาเต็ม</div>
             <div class="modal-details">
                 <p>รูปแบบ: <span id="confirmModeText">-</span></p>
-                <p>คอนเสิร์ต: <span id="confirmConcert">-</span></p>
+                <p>ศิลปิน: <span id="confirmConcert">-</span></p>
                 <p>โซนที่เลือก: <span id="confirmZone">-</span></p>
                 <p>จำนวนบัตร: <span id="confirmQty">-</span></p>
                 <p>ราคาบัตรรวมทั้งหมด: <span id="confirmFullPrice">-</span></p>
@@ -828,7 +803,7 @@
             <div class="modal-title" id="successModalTitle">ทำรายการสำเร็จ!</div>
             <div class="modal-details">
                 <p>รูปแบบ: <span id="modalMode">-</span></p>
-                <p>คอนเสิร์ต: <span id="modalConcert">-</span></p>
+                <p>ศิลปิน: <span id="modalConcert">-</span></p>
                 <p>โซนที่เลือก: <span id="modalZone">-</span></p>
                 <p>จำนวน: <span id="modalQty">-</span></p>
                 <p class="pay-now-row">ชำระรอบนี้: <span id="modalPaidNow">-</span></p>
@@ -918,7 +893,7 @@
             renderNavAvatar();
         };
 
-        function openConfirmModal(cardId, concertName) {
+        function openConfirmModal(cardId, artistName) {
             const mode = cardModes[cardId] || 'full';
             const zoneEl = document.getElementById('zone-' + cardId);
             const selectedOption = zoneEl.options[zoneEl.selectedIndex];
@@ -944,13 +919,14 @@
 
             pendingBooking = {
                 mode: mode,
-                concert: concertName,
+                concert: artistName,
                 zone: zoneName,
                 unitPrice: unitPrice,
                 quantity: quantity,
                 totalFullPrice: totalFullPrice,
                 totalPeriods: totalPeriods,
                 paidPeriods: 1,
+                installmentAmount: payNowAmount,
                 payNowAmount: payNowAmount,
                 remainingInstallmentAmount: remainingInstallmentAmount
             };
@@ -962,7 +938,7 @@
             document.getElementById('confirmModeText').textContent = isInstallment
                 ? `ทยอยจ่ายเป็นช่วงๆ (${totalPeriods} ช่วง)`
                 : 'ซื้อราคาเต็มจำนวน (จ่ายครั้งเดียว)';
-            document.getElementById('confirmConcert').textContent = concertName;
+            document.getElementById('confirmConcert').textContent = artistName;
             document.getElementById('confirmZone').textContent = 'โซน ' + zoneName + ' (' + unitPrice.toLocaleString() + ' บ.)';
             document.getElementById('confirmQty').textContent = quantity + ' ใบ';
             document.getElementById('confirmFullPrice').textContent = totalFullPrice.toLocaleString() + ' บาท';
@@ -1025,6 +1001,7 @@
                 zone: pendingBooking.zone,
                 quantity: pendingBooking.quantity,
                 totalFullPrice: pendingBooking.totalFullPrice,
+                installmentAmount: pendingBooking.installmentAmount,
                 paidAmount: pendingBooking.payNowAmount,
                 remainingAmount: pendingBooking.remainingInstallmentAmount,
                 totalPeriods: pendingBooking.totalPeriods,
