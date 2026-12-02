@@ -20,7 +20,6 @@
             padding-bottom: 50px;
         }
 
-        /* Navbar */
         .navbar {
             display: flex;
             justify-content: space-between;
@@ -60,9 +59,12 @@
             border-radius: 50px;
             font-size: 0.9rem;
             font-weight: 600;
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        /* ปุ่มโปรไฟล์บน Navbar แบบมีเฉพาะรูป/ไอคอนโปรไฟล์ ไม่มีชื่อผู้ใช้ */
         .profile-icon-btn {
             width: 42px;
             height: 42px;
@@ -86,7 +88,6 @@
             box-shadow: 0 8px 24px rgba(0, 229, 255, 0.45);
         }
 
-        /* Main Container */
         .container {
             max-width: 1100px;
             margin: 40px auto;
@@ -96,13 +97,12 @@
         .section-title {
             font-size: 1.6rem;
             font-weight: 700;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        /* Concert Grid */
         .concert-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
@@ -124,17 +124,17 @@
             border-color: rgba(255, 42, 133, 0.4);
         }
 
+        /* แบนเนอร์รูปภาพคอนเสิร์ต */
         .card-banner {
-            height: 170px;
+            position: relative;
+            height: 200px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 1px;
+            justify-content: flex-end;
             text-align: center;
-            padding: 20px;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            padding: 18px 20px;
+            overflow: hidden;
         }
 
         .banner-1 { background: linear-gradient(135deg, #d81b60, #6a1b9a); }
@@ -142,32 +142,121 @@
         .banner-3 { background: linear-gradient(135deg, #ff6f00, #d84315); }
         .banner-4 { background: linear-gradient(135deg, #00b09b, #2e7d32); }
 
+        .banner-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            transition: transform 0.45s ease;
+        }
+
+        .concert-card:hover .banner-img {
+            transform: scale(1.06);
+        }
+
+        .banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(13, 11, 30, 0.92) 0%,
+                rgba(13, 11, 30, 0.42) 55%,
+                rgba(13, 11, 30, 0.15) 100%
+            );
+            z-index: 2;
+        }
+
+        .banner-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 3;
+            background: rgba(13, 11, 30, 0.72);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #00e5ff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+        }
+
+        .banner-title {
+            position: relative;
+            z-index: 3;
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #ffffff;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+        }
+
         .card-body {
-            padding: 24px;
+            padding: 22px;
         }
 
         .concert-name {
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             font-weight: 600;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             color: #f3f4f6;
+        }
+
+        /* สวิตช์แยกโหมด: จ่ายเต็มจำนวน vs ทยอยจ่ายเป็นช่วงๆ */
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #110f24;
+            padding: 5px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 14px;
+        }
+
+        .mode-btn {
+            padding: 8px 10px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #9ca3af;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.22s;
+        }
+
+        .mode-btn.active-full {
+            background: linear-gradient(90deg, #00b09b, #00e676);
+            color: #0b0918;
+            box-shadow: 0 4px 14px rgba(0, 230, 118, 0.28);
+        }
+
+        .mode-btn.active-installment {
+            background: linear-gradient(90deg, #ff2a85, #8b5cf6);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(255, 42, 133, 0.32);
         }
 
         .selection-row {
             display: flex;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
             align-items: stretch;
         }
 
         .zone-select {
             flex: 1.8;
-            padding: 12px 14px;
+            padding: 11px 13px;
             border-radius: 12px;
             background: #110f24;
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 0.95rem;
+            font-size: 0.93rem;
             outline: none;
             cursor: pointer;
             transition: 0.2s;
@@ -177,10 +266,9 @@
             border-color: #ff2a85;
         }
 
-        /* ช่องจำนวนบัตรแบบมีปุ่ม - และ + และกดพิมพ์ตัวเลขได้ */
         .qty-stepper {
             flex: 1.1;
-            min-width: 128px;
+            min-width: 126px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -219,10 +307,6 @@
             color: #ffffff;
         }
 
-        .qty-step-btn:active {
-            transform: scale(0.94);
-        }
-
         .qty-input {
             width: 48px;
             background: transparent;
@@ -241,21 +325,65 @@
             margin: 0;
         }
 
+        .installment-box {
+            display: none;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .installment-box.show {
+            display: flex;
+        }
+
+        .installment-label {
+            font-size: 0.88rem;
+            color: #e9d5ff;
+            font-weight: 500;
+        }
+
+        .installment-select {
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: #110f24;
+            color: #ffea00;
+            border: 1px solid rgba(255, 234, 0, 0.35);
+            font-size: 0.9rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
         .book-btn {
             width: 100%;
-            padding: 13px;
+            padding: 12px;
             border: none;
             border-radius: 12px;
-            background: linear-gradient(90deg, #ff2a85, #9c27b0);
             color: #fff;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 600;
             cursor: pointer;
             transition: opacity 0.3s, transform 0.1s;
         }
 
+        .book-btn.full-mode {
+            background: linear-gradient(90deg, #009688, #00c853);
+            color: #08121c;
+            font-weight: 700;
+        }
+
+        .book-btn.installment-mode {
+            background: linear-gradient(90deg, #ff2a85, #8b5cf6);
+            color: #ffffff;
+        }
+
         .book-btn:hover {
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         .book-btn:active {
@@ -287,7 +415,7 @@
             position: relative;
             border-radius: 24px;
             padding: 32px 28px;
-            max-width: 420px;
+            max-width: 430px;
             width: 100%;
             text-align: center;
             box-shadow: 0 20px 50px rgba(255, 42, 133, 0.35);
@@ -308,14 +436,14 @@
         }
 
         .modal-icon {
-            font-size: 3.3rem;
+            font-size: 3.2rem;
             margin-bottom: 10px;
             display: inline-block;
             animation: bounce 1s infinite alternate;
         }
 
         .modal-title {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             background: linear-gradient(90deg, #00e5ff, #ff2a85);
             -webkit-background-clip: text;
@@ -333,14 +461,14 @@
             background: rgba(255, 255, 255, 0.06);
             border-radius: 14px;
             padding: 16px 18px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             text-align: left;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .modal-details p {
             margin: 8px 0;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             color: #e5e7eb;
             display: flex;
             justify-content: space-between;
@@ -353,17 +481,17 @@
             text-align: right;
         }
 
-        .total-price-row {
+        .pay-now-row {
             margin-top: 12px !important;
             padding-top: 10px;
             border-top: 1px dashed rgba(255, 255, 255, 0.2);
-            font-size: 1.1rem !important;
+            font-size: 1.08rem !important;
             font-weight: 700;
         }
 
-        .total-price-row span {
+        .pay-now-row span {
             color: #ffea00 !important;
-            font-size: 1.2rem;
+            font-size: 1.18rem;
         }
 
         .remain-balance-row span {
@@ -468,7 +596,6 @@
 </head>
 <body>
 
-    <!-- Navbar -->
     <nav class="navbar">
         <a href="app.html" class="logo">⚡ LIVE TICKET</a>
         <div class="nav-right">
@@ -482,22 +609,32 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
     <div class="container">
         <h2 class="section-title">🔥 คอนเสิร์ตที่เปิดให้กดบัตรขณะนี้</h2>
 
         <div class="concert-grid">
-            <!-- คอนเสิร์ตที่ 1 -->
+            <!-- 1.1 คอนเสิร์ต Saran -->
             <div class="concert-card">
-                <div class="card-banner banner-1">NEON WORLD TOUR</div>
+                <div class="card-banner banner-1">
+                    <img class="banner-img" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="คอนเสิร์ต Saran" onerror="this.style.display='none'">
+                    <div class="banner-overlay"></div>
+                    <span class="banner-tag">HIP-HOP LIVE</span>
+                    <div class="banner-title">คอนเสิร์ต Saran</div>
+                </div>
                 <div class="card-body">
-                    <div class="concert-name">NEON WORLD TOUR IN BANGKOK</div>
+                    <div class="concert-name">คอนเสิร์ต Saran - SARAN LIVE IN CONCERT</div>
+
+                    <div class="mode-switch">
+                        <button type="button" class="mode-btn active-full" id="mode-full-1" onclick="setPaymentMode(1, 'full')">ซื้อราคาเต็มจำนวน</button>
+                        <button type="button" class="mode-btn" id="mode-inst-1" onclick="setPaymentMode(1, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
+                    </div>
+
                     <div class="selection-row">
                         <select class="zone-select" id="zone-1">
-                            <option value="VIP" data-price="5500">โซน VIP - 5,500 บาท</option>
-                            <option value="A" data-price="4500">โซน A - 4,500 บาท</option>
-                            <option value="B" data-price="3500">โซน B - 3,500 บาท</option>
-                            <option value="C" data-price="2500">โซน C - 2,500 บาท</option>
+                            <option value="VIP" data-price="2300">โซน VIP - 2,300 บาท</option>
+                            <option value="A" data-price="1950">โซน A - 1,950 บาท</option>
+                            <option value="B" data-price="1700">โซน B - 1,700 บาท</option>
+                            <option value="C" data-price="1500">โซน C - 1,500 บาท</option>
                         </select>
                         <div class="qty-stepper">
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-1', -1)" aria-label="ลดจำนวนบัตร">-</button>
@@ -505,21 +642,42 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-1', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-                    <button class="book-btn" onclick="openConfirmModal('NEON WORLD TOUR IN BANGKOK', 'zone-1', 'qty-1')">จองบัตร</button>
+
+                    <div class="installment-box" id="inst-box-1">
+                        <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
+                        <select class="installment-select" id="periods-1">
+                            <option value="2">2 ช่วง (จ่ายงวดละ 50%)</option>
+                            <option value="3">3 ช่วง (จ่ายงวดละ ~33.3%)</option>
+                            <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
+                        </select>
+                    </div>
+
+                    <button class="book-btn full-mode" id="submit-btn-1" onclick="openConfirmModal(1, 'คอนเสิร์ต Saran')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
 
-            <!-- คอนเสิร์ตที่ 2 -->
+            <!-- 1.2 คอนเสิร์ต pun -->
             <div class="concert-card">
-                <div class="card-banner banner-2">STARLIGHT FEST</div>
+                <div class="card-banner banner-2">
+                    <img class="banner-img" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80" alt="คอนเสิร์ต pun" onerror="this.style.display='none'">
+                    <div class="banner-overlay"></div>
+                    <span class="banner-tag">INDIE POP LIVE</span>
+                    <div class="banner-title">คอนเสิร์ต pun</div>
+                </div>
                 <div class="card-body">
-                    <div class="concert-name">STARLIGHT MUSIC FEST</div>
+                    <div class="concert-name">คอนเสิร์ต pun - PUN LIVE SHOW</div>
+
+                    <div class="mode-switch">
+                        <button type="button" class="mode-btn active-full" id="mode-full-2" onclick="setPaymentMode(2, 'full')">ซื้อราคาเต็มจำนวน</button>
+                        <button type="button" class="mode-btn" id="mode-inst-2" onclick="setPaymentMode(2, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
+                    </div>
+
                     <div class="selection-row">
                         <select class="zone-select" id="zone-2">
-                            <option value="VIP" data-price="6000">โซน VIP - 6,000 บาท</option>
-                            <option value="A" data-price="4800">โซน A - 4,800 บาท</option>
-                            <option value="B" data-price="3600">โซน B - 3,600 บาท</option>
-                            <option value="C" data-price="2400">โซน C - 2,400 บาท</option>
+                            <option value="VIP" data-price="2500">โซน VIP - 2,500 บาท</option>
+                            <option value="A" data-price="2000">โซน A - 2,000 บาท</option>
+                            <option value="B" data-price="1750">โซน B - 1,750 บาท</option>
+                            <option value="C" data-price="1500">โซน C - 1,500 บาท</option>
                         </select>
                         <div class="qty-stepper">
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-2', -1)" aria-label="ลดจำนวนบัตร">-</button>
@@ -527,21 +685,42 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-2', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-                    <button class="book-btn" onclick="openConfirmModal('STARLIGHT MUSIC FEST', 'zone-2', 'qty-2')">จองบัตร</button>
+
+                    <div class="installment-box" id="inst-box-2">
+                        <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
+                        <select class="installment-select" id="periods-2">
+                            <option value="2">2 ช่วง (จ่ายงวดละ 50%)</option>
+                            <option value="3">3 ช่วง (จ่ายงวดละ ~33.3%)</option>
+                            <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
+                        </select>
+                    </div>
+
+                    <button class="book-btn full-mode" id="submit-btn-2" onclick="openConfirmModal(2, 'คอนเสิร์ต pun')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
 
-            <!-- คอนเสิร์ตที่ 3 -->
+            <!-- 1.3 คอนเสิร์ตก้องห้วยไร่ -->
             <div class="concert-card">
-                <div class="card-banner banner-3">CYBERPUNK LIVE</div>
+                <div class="card-banner banner-3">
+                    <img class="banner-img" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80" alt="คอนเสิร์ตก้องห้วยไร่" onerror="this.style.display='none'">
+                    <div class="banner-overlay"></div>
+                    <span class="banner-tag">THAI FOLK & LIVE</span>
+                    <div class="banner-title">คอนเสิร์ตก้องห้วยไร่</div>
+                </div>
                 <div class="card-body">
-                    <div class="concert-name">CYBERPUNK LIVE CONCERT 2026</div>
+                    <div class="concert-name">คอนเสิร์ตก้องห้วยไร่ - ม่วนซื่นเต็มเวที</div>
+
+                    <div class="mode-switch">
+                        <button type="button" class="mode-btn active-full" id="mode-full-3" onclick="setPaymentMode(3, 'full')">ซื้อราคาเต็มจำนวน</button>
+                        <button type="button" class="mode-btn" id="mode-inst-3" onclick="setPaymentMode(3, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
+                    </div>
+
                     <div class="selection-row">
                         <select class="zone-select" id="zone-3">
-                            <option value="VIP" data-price="5000">โซน VIP - 5,000 บาท</option>
-                            <option value="A" data-price="4000">โซน A - 4,000 บาท</option>
-                            <option value="B" data-price="3000">โซน B - 3,000 บาท</option>
-                            <option value="C" data-price="2000">โซน C - 2,000 บาท</option>
+                            <option value="VIP" data-price="2200">โซน VIP - 2,200 บาท</option>
+                            <option value="A" data-price="1900">โซน A - 1,900 บาท</option>
+                            <option value="B" data-price="1700">โซน B - 1,700 บาท</option>
+                            <option value="C" data-price="1500">โซน C - 1,500 บาท</option>
                         </select>
                         <div class="qty-stepper">
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-3', -1)" aria-label="ลดจำนวนบัตร">-</button>
@@ -549,21 +728,42 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-3', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-                    <button class="book-btn" onclick="openConfirmModal('CYBERPUNK LIVE CONCERT 2026', 'zone-3', 'qty-3')">จองบัตร</button>
+
+                    <div class="installment-box" id="inst-box-3">
+                        <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
+                        <select class="installment-select" id="periods-3">
+                            <option value="2">2 ช่วง (จ่ายงวดละ 50%)</option>
+                            <option value="3">3 ช่วง (จ่ายงวดละ ~33.3%)</option>
+                            <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
+                        </select>
+                    </div>
+
+                    <button class="book-btn full-mode" id="submit-btn-3" onclick="openConfirmModal(3, 'คอนเสิร์ตก้องห้วยไร่')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
 
-            <!-- คอนเสิร์ตที่ 4 -->
+            <!-- 1.4 คอนเสิร์ตลำไยไหทองคำ -->
             <div class="concert-card">
-                <div class="card-banner banner-4">MIDNIGHT ECHOES</div>
+                <div class="card-banner banner-4">
+                    <img class="banner-img" src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80" alt="คอนเสิร์ตลำไยไหทองคำ" onerror="this.style.display='none'">
+                    <div class="banner-overlay"></div>
+                    <span class="banner-tag">SUPER SHOW LIVE</span>
+                    <div class="banner-title">คอนเสิร์ตลำไยไหทองคำ</div>
+                </div>
                 <div class="card-body">
-                    <div class="concert-name">MIDNIGHT ECHOES FEST</div>
+                    <div class="concert-name">คอนเสิร์ตลำไยไหทองคำ - จัดเต็มแดนซ์สนั่น</div>
+
+                    <div class="mode-switch">
+                        <button type="button" class="mode-btn active-full" id="mode-full-4" onclick="setPaymentMode(4, 'full')">ซื้อราคาเต็มจำนวน</button>
+                        <button type="button" class="mode-btn" id="mode-inst-4" onclick="setPaymentMode(4, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
+                    </div>
+
                     <div class="selection-row">
                         <select class="zone-select" id="zone-4">
-                            <option value="VIP" data-price="4900">โซน VIP - 4,900 บาท</option>
-                            <option value="A" data-price="3900">โซน A - 3,900 บาท</option>
-                            <option value="B" data-price="2900">โซน B - 2,900 บาท</option>
-                            <option value="C" data-price="1900">โซน C - 1,900 บาท</option>
+                            <option value="VIP" data-price="2400">โซน VIP - 2,400 บาท</option>
+                            <option value="A" data-price="1950">โซน A - 1,950 บาท</option>
+                            <option value="B" data-price="1750">โซน B - 1,750 บาท</option>
+                            <option value="C" data-price="1500">โซน C - 1,500 บาท</option>
                         </select>
                         <div class="qty-stepper">
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-4', -1)" aria-label="ลดจำนวนบัตร">-</button>
@@ -571,43 +771,58 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-4', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-                    <button class="book-btn" onclick="openConfirmModal('MIDNIGHT ECHOES FEST', 'zone-4', 'qty-4')">จองบัตร</button>
+
+                    <div class="installment-box" id="inst-box-4">
+                        <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
+                        <select class="installment-select" id="periods-4">
+                            <option value="2">2 ช่วง (จ่ายงวดละ 50%)</option>
+                            <option value="3">3 ช่วง (จ่ายงวดละ ~33.3%)</option>
+                            <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
+                        </select>
+                    </div>
+
+                    <button class="book-btn full-mode" id="submit-btn-4" onclick="openConfirmModal(4, 'คอนเสิร์ตลำไยไหทองคำ')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- หน้าต่างที่ 1: ยืนยันการจอง หรือ ยกเลิก -->
+    <!-- หน้าต่างยืนยัน -->
     <div class="modal-overlay" id="confirmModal">
         <div class="modal-box confirm-box">
             <div class="modal-icon">🎫</div>
-            <div class="modal-title confirm-title">ยืนยันการจองบัตร</div>
+            <div class="modal-title confirm-title" id="confirmModalTitle">ยืนยันการซื้อราคาเต็ม</div>
             <div class="modal-details">
+                <p>รูปแบบ: <span id="confirmModeText">-</span></p>
                 <p>คอนเสิร์ต: <span id="confirmConcert">-</span></p>
                 <p>โซนที่เลือก: <span id="confirmZone">-</span></p>
                 <p>จำนวนบัตร: <span id="confirmQty">-</span></p>
+                <p>ราคาบัตรรวมทั้งหมด: <span id="confirmFullPrice">-</span></p>
+                <p id="confirmInstallmentRow" style="display: none;">แผนการผ่อน: <span id="confirmPlanText">-</span></p>
                 <p>เงินคงเหลือปัจจุบัน: <span id="confirmCurrentBalance">-</span></p>
-                <p class="total-price-row">ยอดชำระรวม: <span id="confirmTotal">-</span></p>
+                <p class="pay-now-row">ยอดที่ต้องจ่ายตอนนี้: <span id="confirmPayNow">-</span></p>
             </div>
             <div class="error-text" id="confirmError"></div>
             <div class="modal-btn-group">
                 <button class="btn-cancel" onclick="closeConfirmModal()">ยกเลิก</button>
-                <button class="btn-confirm" onclick="confirmBooking()">ยืนยันการจอง</button>
+                <button class="btn-confirm" id="confirmActionBtn" onclick="confirmBooking()">ยืนยัน</button>
             </div>
         </div>
     </div>
 
-    <!-- หน้าต่างที่ 2: แจ้งเตือนจองบัตรสำเร็จ -->
+    <!-- หน้าต่างแจ้งเตือนสำเร็จ -->
     <div class="modal-overlay" id="successModal">
         <div class="modal-box">
             <div class="modal-icon">🎉</div>
-            <div class="modal-title">จองบัตรสำเร็จ!</div>
+            <div class="modal-title" id="successModalTitle">ทำรายการสำเร็จ!</div>
             <div class="modal-details">
+                <p>รูปแบบ: <span id="modalMode">-</span></p>
                 <p>คอนเสิร์ต: <span id="modalConcert">-</span></p>
                 <p>โซนที่เลือก: <span id="modalZone">-</span></p>
                 <p>จำนวน: <span id="modalQty">-</span></p>
-                <p class="total-price-row">ชำระเรียบร้อย: <span id="modalTotal">-</span></p>
-                <p class="remain-balance-row">ยอดเงินคงเหลือ: <span id="modalRemainingBalance">-</span></p>
+                <p class="pay-now-row">ชำระรอบนี้: <span id="modalPaidNow">-</span></p>
+                <p id="modalRemainingInstallmentRow" style="display: none;">ยอดทยอยจ่ายคงเหลือ: <span id="modalRemainingInstallment">-</span></p>
+                <p class="remain-balance-row">ยอดเงินคงเหลือในบัญชี: <span id="modalRemainingBalance">-</span></p>
             </div>
             <button class="modal-close-btn" onclick="closeSuccessModal()">ตกลง / ปิดหน้าต่าง</button>
         </div>
@@ -621,9 +836,32 @@
             }
         })();
 
+        const cardModes = { 1: 'full', 2: 'full', 3: 'full', 4: 'full' };
         let pendingBooking = null;
         const MIN_QTY = 1;
         const MAX_QTY = 6;
+
+        function setPaymentMode(cardId, mode) {
+            cardModes[cardId] = mode;
+            const fullBtn = document.getElementById('mode-full-' + cardId);
+            const instBtn = document.getElementById('mode-inst-' + cardId);
+            const instBox = document.getElementById('inst-box-' + cardId);
+            const submitBtn = document.getElementById('submit-btn-' + cardId);
+
+            if (mode === 'full') {
+                fullBtn.className = 'mode-btn active-full';
+                instBtn.className = 'mode-btn';
+                instBox.classList.remove('show');
+                submitBtn.className = 'book-btn full-mode';
+                submitBtn.textContent = 'ซื้อราคาเต็มจำนวน';
+            } else {
+                fullBtn.className = 'mode-btn';
+                instBtn.className = 'mode-btn active-installment';
+                instBox.classList.add('show');
+                submitBtn.className = 'book-btn installment-mode';
+                submitBtn.textContent = 'จองแบบทยอยจ่ายเป็นช่วงๆ';
+            }
+        }
 
         function stepQty(inputId, delta) {
             const input = document.getElementById(inputId);
@@ -659,35 +897,72 @@
             updateNavBalance();
         };
 
-        function openConfirmModal(concertName, zoneSelectId, qtyInputId) {
-            const zoneEl = document.getElementById(zoneSelectId);
+        function openConfirmModal(cardId, concertName) {
+            const mode = cardModes[cardId] || 'full';
+            const zoneEl = document.getElementById('zone-' + cardId);
             const selectedOption = zoneEl.options[zoneEl.selectedIndex];
             const zoneName = selectedOption.value;
             const unitPrice = parseInt(selectedOption.getAttribute('data-price'), 10);
 
-            const qtyInput = document.getElementById(qtyInputId);
+            const qtyInput = document.getElementById('qty-' + cardId);
             sanitizeQtyInput(qtyInput);
             const quantity = parseInt(qtyInput.value, 10);
 
-            const totalPrice = unitPrice * quantity;
+            const totalFullPrice = unitPrice * quantity;
             const currentBalance = getCurrentBalance();
 
+            let totalPeriods = 1;
+            let payNowAmount = totalFullPrice;
+            let remainingInstallmentAmount = 0;
+
+            if (mode === 'installment') {
+                totalPeriods = parseInt(document.getElementById('periods-' + cardId).value, 10) || 2;
+                payNowAmount = Math.ceil(totalFullPrice / totalPeriods);
+                remainingInstallmentAmount = Math.max(0, totalFullPrice - payNowAmount);
+            }
+
             pendingBooking = {
+                mode: mode,
                 concert: concertName,
                 zone: zoneName,
                 unitPrice: unitPrice,
                 quantity: quantity,
-                totalPrice: totalPrice
+                totalFullPrice: totalFullPrice,
+                totalPeriods: totalPeriods,
+                paidPeriods: 1,
+                payNowAmount: payNowAmount,
+                remainingInstallmentAmount: remainingInstallmentAmount
             };
 
+            const isInstallment = mode === 'installment';
+            document.getElementById('confirmModalTitle').textContent = isInstallment
+                ? 'ยืนยันการจองแบบทยอยจ่าย'
+                : 'ยืนยันการซื้อราคาเต็มจำนวน';
+            document.getElementById('confirmModeText').textContent = isInstallment
+                ? `ทยอยจ่ายเป็นช่วงๆ (${totalPeriods} ช่วง)`
+                : 'ซื้อราคาเต็มจำนวน (จ่ายครั้งเดียว)';
             document.getElementById('confirmConcert').textContent = concertName;
             document.getElementById('confirmZone').textContent = 'โซน ' + zoneName + ' (' + unitPrice.toLocaleString() + ' บ.)';
             document.getElementById('confirmQty').textContent = quantity + ' ใบ';
+            document.getElementById('confirmFullPrice').textContent = totalFullPrice.toLocaleString() + ' บาท';
+
+            const instRow = document.getElementById('confirmInstallmentRow');
+            if (isInstallment) {
+                instRow.style.display = 'flex';
+                document.getElementById('confirmPlanText').textContent =
+                    `งวดที่ 1: ${payNowAmount.toLocaleString()} บ. (ค้าง ${remainingInstallmentAmount.toLocaleString()} บ.)`;
+            } else {
+                instRow.style.display = 'none';
+            }
+
             document.getElementById('confirmCurrentBalance').textContent = currentBalance.toLocaleString() + ' บาท';
-            document.getElementById('confirmTotal').textContent = totalPrice.toLocaleString() + ' บาท';
+            document.getElementById('confirmPayNow').textContent = payNowAmount.toLocaleString() + ' บาท';
+            document.getElementById('confirmActionBtn').textContent = isInstallment
+                ? `จ่ายงวดที่ 1 (${payNowAmount.toLocaleString()} บ.)`
+                : `ยืนยันจ่ายเต็ม (${payNowAmount.toLocaleString()} บ.)`;
 
             const errEl = document.getElementById('confirmError');
-            if (currentBalance < totalPrice) {
+            if (currentBalance < payNowAmount) {
                 errEl.textContent = 'ยอดเงินคงเหลือไม่เพียงพอ กรุณาเติมเงินที่หน้าโปรไฟล์ก่อนครับ';
             } else {
                 errEl.textContent = '';
@@ -706,31 +981,55 @@
             if (!pendingBooking) return;
 
             const currentBalance = getCurrentBalance();
-            if (currentBalance < pendingBooking.totalPrice) {
+            if (currentBalance < pendingBooking.payNowAmount) {
                 document.getElementById('confirmError').textContent = 'ยอดเงินคงเหลือไม่เพียงพอ กรุณาเติมเงินที่หน้าโปรไฟล์ก่อนครับ';
                 return;
             }
 
-            const newBalance = currentBalance - pendingBooking.totalPrice;
+            const newBalance = currentBalance - pendingBooking.payNowAmount;
             localStorage.setItem('balance', String(newBalance));
             updateNavBalance();
 
             document.getElementById('confirmModal').classList.remove('active');
 
+            const isInstallment = pendingBooking.mode === 'installment';
             const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-            bookings.push({
+            const newRecord = {
+                ticketCode: '#TKT-' + Date.now().toString().slice(-6),
+                paymentMode: pendingBooking.mode,
+                paymentModeLabel: isInstallment ? `ทยอยจ่าย (${pendingBooking.totalPeriods} ช่วง)` : 'จ่ายราคาเต็มจำนวน',
                 concert: pendingBooking.concert,
-                zone: pendingBooking.zone + ' (' + pendingBooking.quantity + ' ใบ - ' + pendingBooking.totalPrice.toLocaleString() + ' บาท)',
+                zone: pendingBooking.zone,
                 quantity: pendingBooking.quantity,
-                totalPrice: pendingBooking.totalPrice,
+                totalFullPrice: pendingBooking.totalFullPrice,
+                paidAmount: pendingBooking.payNowAmount,
+                remainingAmount: pendingBooking.remainingInstallmentAmount,
+                totalPeriods: pendingBooking.totalPeriods,
+                paidPeriods: 1,
+                isFullyPaid: !isInstallment,
                 date: new Date().toLocaleString('th-TH')
-            });
+            };
+            bookings.push(newRecord);
             localStorage.setItem('bookings', JSON.stringify(bookings));
 
+            document.getElementById('successModalTitle').textContent = isInstallment
+                ? 'จองแบบทยอยจ่ายสำเร็จ!'
+                : 'ซื้อบัตรราคาเต็มสำเร็จ!';
+            document.getElementById('modalMode').textContent = newRecord.paymentModeLabel;
             document.getElementById('modalConcert').textContent = pendingBooking.concert;
             document.getElementById('modalZone').textContent = 'โซน ' + pendingBooking.zone;
             document.getElementById('modalQty').textContent = pendingBooking.quantity + ' ใบ';
-            document.getElementById('modalTotal').textContent = pendingBooking.totalPrice.toLocaleString() + ' บาท';
+            document.getElementById('modalPaidNow').textContent = pendingBooking.payNowAmount.toLocaleString() + ' บาท';
+
+            const remInstRow = document.getElementById('modalRemainingInstallmentRow');
+            if (isInstallment) {
+                remInstRow.style.display = 'flex';
+                document.getElementById('modalRemainingInstallment').textContent =
+                    pendingBooking.remainingInstallmentAmount.toLocaleString() + ' บาท';
+            } else {
+                remInstRow.style.display = 'none';
+            }
+
             document.getElementById('modalRemainingBalance').textContent = newBalance.toLocaleString() + ' บาท';
 
             document.getElementById('successModal').classList.add('active');
