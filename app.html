@@ -78,8 +78,16 @@
             justify-content: center;
             font-weight: 700;
             font-size: 1rem;
+            overflow: hidden;
             box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .profile-icon-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
         }
 
         .profile-icon-btn:hover {
@@ -124,16 +132,16 @@
             border-color: rgba(255, 42, 133, 0.4);
         }
 
-        /* แบนเนอร์รูปภาพคอนเสิร์ต */
+        /* แบนเนอร์รูปภาพศิลปิน เห็นใบหน้าชัดเจน */
         .card-banner {
             position: relative;
-            height: 200px;
+            height: 230px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
             text-align: center;
-            padding: 18px 20px;
+            padding: 14px 18px;
             overflow: hidden;
         }
 
@@ -148,13 +156,13 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
+            object-position: center 18%;
             z-index: 1;
             transition: transform 0.45s ease;
         }
 
         .concert-card:hover .banner-img {
-            transform: scale(1.06);
+            transform: scale(1.05);
         }
 
         .banner-overlay {
@@ -162,17 +170,17 @@
             inset: 0;
             background: linear-gradient(
                 to top,
-                rgba(13, 11, 30, 0.92) 0%,
-                rgba(13, 11, 30, 0.42) 55%,
-                rgba(13, 11, 30, 0.15) 100%
+                rgba(13, 11, 30, 0.9) 0%,
+                rgba(13, 11, 30, 0.22) 45%,
+                rgba(13, 11, 30, 0.0) 100%
             );
             z-index: 2;
         }
 
         .banner-tag {
             position: absolute;
-            top: 14px;
-            left: 14px;
+            top: 12px;
+            left: 12px;
             z-index: 3;
             background: rgba(13, 11, 30, 0.72);
             backdrop-filter: blur(6px);
@@ -188,11 +196,15 @@
         .banner-title {
             position: relative;
             z-index: 3;
-            font-size: 1.55rem;
+            font-size: 1.35rem;
             font-weight: 700;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.5px;
             color: #ffffff;
-            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+            background: rgba(13, 11, 30, 0.65);
+            backdrop-filter: blur(4px);
+            padding: 4px 14px;
+            border-radius: 12px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
         }
 
         .card-body {
@@ -206,7 +218,6 @@
             color: #f3f4f6;
         }
 
-        /* สวิตช์แยกโหมด: จ่ายเต็มจำนวน vs ทยอยจ่ายเป็นช่วงๆ */
         .mode-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -841,6 +852,15 @@
         const MIN_QTY = 1;
         const MAX_QTY = 6;
 
+        function renderNavAvatar() {
+            const activeUser = (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user').trim().toLowerCase();
+            const savedAvatar = localStorage.getItem('avatar_' + activeUser) || localStorage.getItem('profileAvatar');
+            const btn = document.getElementById('profileIconBtn');
+            if (savedAvatar && btn) {
+                btn.innerHTML = `<img src="${savedAvatar}" alt="โปรไฟล์">`;
+            }
+        }
+
         function setPaymentMode(cardId, mode) {
             cardModes[cardId] = mode;
             const fullBtn = document.getElementById('mode-full-' + cardId);
@@ -895,6 +915,7 @@
 
         window.onload = function() {
             updateNavBalance();
+            renderNavAvatar();
         };
 
         function openConfirmModal(cardId, concertName) {
@@ -993,9 +1014,11 @@
             document.getElementById('confirmModal').classList.remove('active');
 
             const isInstallment = pendingBooking.mode === 'installment';
+            const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
             const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
             const newRecord = {
                 ticketCode: '#TKT-' + Date.now().toString().slice(-6),
+                username: activeUser,
                 paymentMode: pendingBooking.mode,
                 paymentModeLabel: isInstallment ? `ทยอยจ่าย (${pendingBooking.totalPeriods} ช่วง)` : 'จ่ายราคาเต็มจำนวน',
                 concert: pendingBooking.concert,
