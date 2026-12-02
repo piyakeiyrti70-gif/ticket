@@ -102,7 +102,6 @@
             object-position: center 20%;
         }
 
-        /* ปุ่มดินสออันเดียวสำหรับแก้ไขโปรไฟล์ */
         .pencil-edit-btn {
             position: absolute;
             right: -2px;
@@ -138,7 +137,6 @@
             margin-bottom: 24px;
         }
 
-        /* กล่องแก้ไขรวม: เลือกรูปจากคลัง + เบอร์โทร + อีเมล */
         .profile-edit-panel {
             display: none;
             max-width: 440px;
@@ -1083,6 +1081,13 @@
             return Number(raw);
         }
 
+        function setCurrentBalance(amount) {
+            const safeAmount = Math.max(0, Math.round(Number(amount)));
+            localStorage.setItem('balance', String(safeAmount));
+            updateBalanceDisplay();
+            return safeAmount;
+        }
+
         function updateBalanceDisplay() {
             document.getElementById('balanceAmount').textContent = getCurrentBalance().toLocaleString() + ' ฿';
         }
@@ -1205,9 +1210,7 @@
                 pendingTopup.verified = true;
 
                 const addedAmount = Number(pendingTopup.amount);
-                const newBalance = getCurrentBalance() + addedAmount;
-                localStorage.setItem('balance', String(newBalance));
-                updateBalanceDisplay();
+                setCurrentBalance(getCurrentBalance() + addedAmount);
 
                 clearInterval(qrTimerInterval);
                 statusBox.style.color = '#00e676';
@@ -1252,7 +1255,7 @@
             }
 
             const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
-            localStorage.setItem('balance', String(balance - payNow));
+            setCurrentBalance(balance - payNow);
             item.paidAmount = (Number(item.paidAmount) || 0) + payNow;
             item.remainingAmount = Math.max(0, (Number(item.remainingAmount) || 0) - payNow);
             item.paidPeriods = Math.min(totalPeriods, (Number(item.paidPeriods) || 1) + 1);
@@ -1387,6 +1390,11 @@
             }).join('');
         }
 
+        window.addEventListener('storage', () => renderBookings(true));
+        window.addEventListener('pageshow', () => renderBookings(true));
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) renderBookings(true);
+        });
         window.onload = function() {
             renderBookings(false);
         };
