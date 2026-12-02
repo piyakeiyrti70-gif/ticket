@@ -132,7 +132,6 @@
             border-color: rgba(255, 42, 133, 0.4);
         }
 
-        /* แบนเนอร์รูปภาพศิลปิน มุมซ้ายบนเป็นชื่อศิลปิน ตรงกลางโล่ง */
         .card-banner {
             position: relative;
             height: 235px;
@@ -787,6 +786,7 @@
                 <p id="confirmInstallmentRow" style="display: none;">แผนการผ่อน: <span id="confirmPlanText">-</span></p>
                 <p>เงินคงเหลือปัจจุบัน: <span id="confirmCurrentBalance">-</span></p>
                 <p class="pay-now-row">ยอดที่ต้องจ่ายตอนนี้: <span id="confirmPayNow">-</span></p>
+                <p class="remain-balance-row">ยอดเงินคงเหลือหลังหัก: <span id="confirmAfterBalance">-</span></p>
             </div>
             <div class="error-text" id="confirmError"></div>
             <div class="modal-btn-group">
@@ -806,9 +806,9 @@
                 <p>ศิลปิน: <span id="modalConcert">-</span></p>
                 <p>โซนที่เลือก: <span id="modalZone">-</span></p>
                 <p>จำนวน: <span id="modalQty">-</span></p>
-                <p class="pay-now-row">ชำระรอบนี้: <span id="modalPaidNow">-</span></p>
+                <p class="pay-now-row">หักเงินรอบนี้: <span id="modalPaidNow">-</span></p>
                 <p id="modalRemainingInstallmentRow" style="display: none;">ยอดทยอยจ่ายคงเหลือ: <span id="modalRemainingInstallment">-</span></p>
-                <p class="remain-balance-row">ยอดเงินคงเหลือในบัญชี: <span id="modalRemainingBalance">-</span></p>
+                <p class="remain-balance-row">ยอดเงินคงเหลือในระบบ: <span id="modalRemainingBalance">-</span></p>
             </div>
             <button class="modal-close-btn" onclick="closeSuccessModal()">ตกลง / ปิดหน้าต่าง</button>
         </div>
@@ -884,14 +884,28 @@
             return Number(raw);
         }
 
+        function setCurrentBalance(amount) {
+            const safeAmount = Math.max(0, Math.round(Number(amount)));
+            localStorage.setItem('balance', String(safeAmount));
+            updateNavBalance();
+            return safeAmount;
+        }
+
         function updateNavBalance() {
             document.getElementById('navBalance').textContent = 'คงเหลือ: ' + getCurrentBalance().toLocaleString() + ' ฿';
         }
 
-        window.onload = function() {
+        function syncAppState() {
             updateNavBalance();
             renderNavAvatar();
-        };
+        }
+
+        window.addEventListener('storage', syncAppState);
+        window.addEventListener('pageshow', syncAppState);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) syncAppState();
+        });
+        window.onload = syncAppState;
 
         function openConfirmModal(cardId, artistName) {
             const mode = cardModes[cardId] || 'full';
@@ -916,6 +930,8 @@
                 payNowAmount = Math.ceil(totalFullPrice / totalPeriods);
                 remainingInstallmentAmount = Math.max(0, totalFullPrice - payNowAmount);
             }
+
+            const afterBalance = Math.max(0, currentBalance - payNowAmount);
 
             pendingBooking = {
                 mode: mode,
@@ -954,6 +970,7 @@
 
             document.getElementById('confirmCurrentBalance').textContent = currentBalance.toLocaleString() + ' บาท';
             document.getElementById('confirmPayNow').textContent = payNowAmount.toLocaleString() + ' บาท';
+            document.getElementById('confirmAfterBalance').textContent = afterBalance.toLocaleString() + ' บาท';
             document.getElementById('confirmActionBtn').textContent = isInstallment
                 ? `จ่ายงวดที่ 1 (${payNowAmount.toLocaleString()} บ.)`
                 : `ยืนยันจ่ายเต็ม (${payNowAmount.toLocaleString()} บ.)`;
@@ -983,9 +1000,7 @@
                 return;
             }
 
-            const newBalance = currentBalance - pendingBooking.payNowAmount;
-            localStorage.setItem('balance', String(newBalance));
-            updateNavBalance();
+            const newBalance = setCurrentBalance(currentBalance - pendingBooking.payNowAmount);
 
             document.getElementById('confirmModal').classList.remove('active');
 
