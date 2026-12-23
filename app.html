@@ -602,7 +602,7 @@ body {
     <button type="button" class="notice-close-btn" id="closeNoticeBtn" onclick="dismissBookingNotice()" title="ปิดกล่องข้อความ" aria-label="ปิดกล่องข้อความ">&times;</button>
     <div class="notice-heading">รายละเอียดการจองบัตร</div>
     <p class="notice-text">
-      รายละเอียดหรือข้อกำหนดในการซื้อหรือจองบัตรของทางเว็บไซต์เรา เมื่อท่านซื้อบัตรหรือทยอยจ่ายล่วงหน้าสำเร็จสามารถดูการทำรายการของท่านได้ที่หน้าโปรไฟล์ ข้อควรระวังเมื่อท่านทยอยจ่ายไม่ตรงตามวันที่กำหนดจะถือว่าสละสิทธิ์การจองบัตร และทางเราจะไม่คืนเงินทุกกรณี
+      โปรดอ่านรายละเอียดหรือข้อกำหนดในการซื้อหรือจองบัตรของทางเว็บไซต์เราด้วยครับ เมื่อท่านซื้อบัตรหรือทยอยจ่ายล่วงหน้าสำเร็จสามารถดูการทำรายการของท่านได้ที่หน้าโปรไฟล์ ข้อควรระวังเมื่อท่านทยอยจ่ายไม่ตรงตามวันที่กำหนดจะถือว่าสละสิทธิ์การจองบัตร และทางเราจะไม่คืนเงินทุกกรณี
     </p>
   </div>
 
@@ -801,7 +801,7 @@ body {
       <p id="modalRemainingInstallmentRow" style="display: none;">ยอดทยอยจ่ายคงเหลือ: <span id="modalRemainingInstallment">-</span></p>
       <p class="remain-balance-row">ยอดเงินคงเหลือในระบบ: <span id="modalRemainingBalance">-</span></p>
     </div>
-    <button class="modal-close-btn" onclick="closeSuccessModal()">ตกลง / ปิดหน้าต่าง</button>
+    <button class="modal-close-btn" onclick="closeSuccessModal()">ปิดหน้าต่าง</button>
   </div>
 </div>
 
@@ -1097,9 +1097,7 @@ function openConfirmModal(cardId, artistName) {
   document.getElementById('confirmCurrentBalance').textContent = formatExactAmount(currentBalanceBig) + ' บาท';
   document.getElementById('confirmPayNow').textContent = payNowAmount.toLocaleString() + ' บาท';
   document.getElementById('confirmAfterBalance').textContent = formatExactAmount(afterBalanceBig) + ' บาท';
-  document.getElementById('confirmActionBtn').textContent = isInstallment
-    ? `จ่ายงวดที่ 1 (${payNowAmount.toLocaleString()} บ.)`
-    : `ยืนยันจ่ายเต็ม (${payNowAmount.toLocaleString()} บ.)`;
+  document.getElementById('confirmActionBtn').textContent = 'ยืนยัน';
 
   const errEl = document.getElementById('confirmError');
   errEl.textContent = currentBalanceBig < payNowBig
