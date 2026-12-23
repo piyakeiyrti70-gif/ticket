@@ -98,6 +98,16 @@ body {
   border-color: #00e5ff;
   box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
 }
+.field-input.error {
+  border-color: #ff4d6d;
+  box-shadow: 0 0 0 2px rgba(255, 77, 109, 0.18);
+}
+.field-error {
+  margin-top: 6px;
+  min-height: 18px;
+  font-size: 0.82rem;
+  color: #ff4d6d;
+}
 .password-wrapper {
   position: relative;
   display: flex;
@@ -228,7 +238,8 @@ body {
     </div>
     <div class="field-group">
       <label class="field-label" for="regEmail">อีเมล</label>
-      <input type="email" class="field-input" id="regEmail" placeholder="กรอกอีเมล" autocomplete="email" required>
+      <input type="email" class="field-input" id="regEmail" placeholder="กรอกอีเมล" autocomplete="email" oninput="clearEmailError()" required>
+      <div class="field-error" id="regEmailError"></div>
     </div>
     <button type="submit" class="submit-btn">ยืนยันการสมัครสมาชิก</button>
     <div class="auth-msg" id="registerMsg"></div>
@@ -236,6 +247,13 @@ body {
 </div>
 
 <script>
+function clearEmailError() {
+  const emailInput = document.getElementById('regEmail');
+  const emailError = document.getElementById('regEmailError');
+  if (emailInput) emailInput.classList.remove('error');
+  if (emailError) emailError.textContent = '';
+}
+
 function switchTab(tab) {
   const isLogin = tab === 'login';
   document.getElementById('tabLogin').classList.toggle('active', isLogin);
@@ -244,6 +262,7 @@ function switchTab(tab) {
   document.getElementById('registerForm').classList.toggle('active', !isLogin);
   document.getElementById('loginMsg').textContent = '';
   document.getElementById('registerMsg').textContent = '';
+  clearEmailError();
 }
 
 function togglePasswordVisibility(inputId, btnEl) {
@@ -314,6 +333,8 @@ function handleRegister(event) {
   event.preventDefault();
   const msgEl = document.getElementById('registerMsg');
   msgEl.classList.remove('success');
+  msgEl.textContent = '';
+  clearEmailError();
 
   const username = document.getElementById('regUsername').value.trim();
   const password = document.getElementById('regPassword').value;
@@ -334,7 +355,10 @@ function handleRegister(event) {
   }
 
   if (isEmailAlreadyRegistered(email, username)) {
-    msgEl.textContent = 'อีเมลนี้ถูกใช้งานไปแล้ว กรุณาใช้อีเมลอื่นครับ';
+    const emailInput = document.getElementById('regEmail');
+    const emailError = document.getElementById('regEmailError');
+    if (emailInput) emailInput.classList.add('error');
+    if (emailError) emailError.textContent = 'อีเมลนี้ถูกใช้งานไปแล้ว';
     return;
   }
 
