@@ -295,6 +295,10 @@
     <script>
         let latestRegisteredUsername = '';
 
+        function normalizeUserKey(username) {
+            return (username || '').trim().toLowerCase();
+        }
+
         function switchTab(mode) {
             const isLogin = mode === 'login';
             document.getElementById('loginTab').classList.toggle('active', isLogin);
@@ -310,29 +314,46 @@
         }
 
         function resetWalletToZeroForNewUser(username) {
-            const key = (username || '').trim().toLowerCase();
+            const key = normalizeUserKey(username);
             if (!key) return;
             localStorage.setItem('balance_' + key, '0');
             localStorage.setItem('hasToppedUp_' + key, 'false');
             localStorage.setItem('balance', '0');
         }
 
-        function initZeroWalletForUser(username) {
-            const key = (username || '').trim().toLowerCase();
-            if (!key) return;
-            if (localStorage.getItem('balance_' + key) === null) {
+        // คงยอดเงินเดิมของบัญชีที่มีอยู่แล้ว และตั้งเป็น 0 เฉพาะบัญชีที่ยังไม่เคยมีข้อมูลยอดเงิน
+        function restoreExistingWalletForUser(username) {
+            const key = normalizeUserKey(username);
+            if (!key) return 0;
+
+            const savedBal = localStorage.getItem('balance_' + key);
+            if (savedBal === null) {
                 localStorage.setItem('balance_' + key, '0');
+                localStorage.setItem('balance', '0');
+                return 0;
             }
-            if (localStorage.getItem('hasToppedUp_' + key) === null) {
-                localStorage.setItem('hasToppedUp_' + key, 'false');
-            }
-            const hasToppedUp = localStorage.getItem('hasToppedUp_' + key) === 'true';
-            const currentBal = localStorage.getItem('balance_' + key) || '0';
-            localStorage.setItem('balance', hasToppedUp ? currentBal : '0');
+
+            const numericBal = Math.max(0, Number(savedBal) || 0);
+            localStorage.setItem('balance_' + key, String(numericBal));
+            localStorage.setItem('balance', String(numericBal));
+            return numericBal;
+        }
+
+        // เรียกใช้จากหน้าเติมเงินเฉพาะตอนที่ฝั่งเซิร์ฟเวอร์ยืนยันว่าเงินเข้าบัญชีเจ้าของ QR จริงแล้ว
+        function syncVerifiedBalanceFromServer(username, verifiedAmount) {
+            const key = normalizeUserKey(username);
+            const amount = Number(verifiedAmount);
+            if (!key || !Number.isFinite(amount) || amount <= 0) return;
+
+            const current = Math.max(0, Number(localStorage.getItem('balance_' + key) || '0'));
+            const nextBalance = current + amount;
+            localStorage.setItem('balance_' + key, String(nextBalance));
+            localStorage.setItem('hasToppedUp_' + key, 'true');
+            localStorage.setItem('balance', String(nextBalance));
         }
 
         function saveUserContact(username, email, phone) {
-            const key = (username || '').trim().toLowerCase();
+            const key = normalizeUserKey(username);
             if (!key) return;
 
             const contactObj = {
@@ -348,7 +369,7 @@
         }
 
         function getUserContact(username) {
-            const key = (username || '').trim().toLowerCase();
+            const key = normalizeUserKey(username);
             const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
             if (map[key] && (map[key].email !== '-' || map[key].phone !== '-')) {
                 return map[key];
@@ -360,7 +381,7 @@
             }
 
             const users = getAllUsers();
-            const matched = users.find(u => (u.username || '').trim().toLowerCase() === key);
+            const matched = users.find(u => normalizeUserKey(u.username) === key);
             if (matched) {
                 return {
                     username: matched.username,
@@ -381,7 +402,7 @@
             const finalEmail = (userObj.email && userObj.email !== '-') ? userObj.email : contact.email;
             const finalPhone = (userObj.phone && userObj.phone !== '-') ? userObj.phone : contact.phone;
 
-            initZeroWalletForUser(userObj.username);
+            restoreExistingWalletForUser(userObj.username);
             localStorage.setItem('authUser', userObj.username);
             localStorage.setItem('currentUser', userObj.username);
             localStorage.setItem('username', userObj.username);
@@ -398,19 +419,19 @@
 
             const users = getAllUsers();
             const matchedUser = users.find(
-                u => (u.username || '').trim().toLowerCase() === username.toLowerCase() && u.password === password
+                u => normalizeUserKey(u.username) === normalizeUserKey(username) && u.password === password
             );
 
-            if (users.length > 0 && !matchedUser) {
+            if (!matchedUser) {
                 errorEl.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่หรือสมัครสมาชิกครับ';
                 return;
             }
 
-            const contact = getUserContact(username);
+            const contact = getUserContact(matchedUser.username);
             setActiveSession({
-                username: matchedUser ? matchedUser.username : username,
-                phone: (matchedUser && matchedUser.phone) || contact.phone || '-',
-                email: (matchedUser && matchedUser.email) || contact.email || '-'
+                username: matchedUser.username,
+                phone: matchedUser.phone || contact.phone || '-',
+                email: matchedUser.email || contact.email || '-'
             });
             window.location.replace('app.html');
         }
@@ -425,7 +446,7 @@
 
             const users = getAllUsers();
             const existingIndex = users.findIndex(
-                u => (u.username || '').trim().toLowerCase() === username.toLowerCase()
+                u => normalizeUserKey(u.username) === normalizeUserKey(username)
             );
 
             if (existingIndex !== -1) {
@@ -437,10 +458,9 @@
             users.push(newUser);
             localStorage.setItem('registeredUsers', JSON.stringify(users));
 
-            // ตั้งยอดเงินเริ่มต้นของบัญชีใหม่เป็น 0 และยังไม่ถือว่าเติมเงินผ่าน QR Code
+            // บัญชีใหม่เริ่มที่ยอดเงิน 0 เสมอ
             resetWalletToZeroForNewUser(username);
 
-            // บันทึกอีเมลและเบอร์โทรของบัญชีนี้ไว้ใช้ตอนเข้าสู่ระบบครั้งถัดไป
             saveUserContact(username, email, phone);
             localStorage.setItem('userPhone', phone || '-');
             localStorage.setItem('userEmail', email || '-');
