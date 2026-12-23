@@ -36,8 +36,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(139, 92, 246, 0.16));
-  border: 1px solid rgba(0, 229, 255, 0.35);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(139, 92, 246, 0.26));
+  border: 1px solid rgba(0, 229, 255, 0.45);
   color: #00e5ff;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
@@ -47,7 +47,7 @@ body {
   color: #ffffff;
   border-color: #00e5ff;
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(0, 229, 255, 0.32);
+  box-shadow: 0 10px 26px rgba(0, 229, 255, 0.35);
 }
 .back-link svg {
   transition: transform 0.25s ease;
@@ -57,7 +57,7 @@ body {
 }
 .profile-card {
   background: linear-gradient(145deg, #1b1736, #120f26);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 24px;
   padding: 36px 24px;
   text-align: center;
@@ -74,8 +74,8 @@ body {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(135deg, #00c6ff, #0072ff);
-  border: 3px solid rgba(0, 229, 255, 0.45);
+  background: linear-gradient(135deg, #00f5d4, #00bbf9, #8b5cf6);
+  border: 3px solid rgba(0, 229, 255, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,18 +98,18 @@ body {
   height: 34px;
   border-radius: 50%;
   border: 2px solid #120f26;
-  background: linear-gradient(135deg, #00e5ff, #8b5cf6);
-  color: #ffffff;
+  background: linear-gradient(135deg, #ff2a85, #ffbe0b);
+  color: #120f26;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 12px rgba(255, 42, 133, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .pencil-edit-btn:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 16px rgba(0, 229, 255, 0.5);
+  box-shadow: 0 6px 16px rgba(255, 190, 11, 0.55);
 }
 .profile-name {
   font-size: 1.75rem;
@@ -125,7 +125,7 @@ body {
   display: none;
   max-width: 440px;
   margin: 0 auto 22px;
-  background: rgba(13, 11, 30, 0.9);
+  background: rgba(13, 11, 30, 0.92);
   border: 1px solid rgba(0, 229, 255, 0.35);
   border-radius: 18px;
   padding: 18px;
@@ -153,9 +153,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(139, 92, 246, 0.22);
-  border: 1px solid rgba(139, 92, 246, 0.5);
-  color: #f3e8ff;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  border: none;
+  color: #ffffff;
   padding: 8px 14px;
   border-radius: 10px;
   font-size: 0.88rem;
@@ -164,7 +164,7 @@ body {
   transition: 0.2s;
 }
 .gallery-pick-btn:hover {
-  background: rgba(139, 92, 246, 0.36);
+  filter: brightness(1.08);
 }
 .gallery-file-status {
   font-size: 0.82rem;
@@ -202,15 +202,15 @@ body {
   padding: 8px 18px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(90deg, #00b09b, #00e676);
-  color: #0b0918;
+  background: linear-gradient(135deg, #00f5d4, #00bbf9);
+  color: #07111f;
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
 }
 .cancel-contact-btn {
   padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
   background: transparent;
   color: #cbd5e1;
@@ -220,7 +220,7 @@ body {
 .balance-box {
   display: inline-block;
   background: rgba(13, 11, 30, 0.92);
-  border: 1px solid rgba(0, 230, 118, 0.35);
+  border: 1px solid rgba(0, 245, 212, 0.45);
   border-radius: 18px;
   padding: 16px 38px;
   max-width: 100%;
@@ -233,7 +233,7 @@ body {
 .balance-amount {
   font-size: 2rem;
   font-weight: 700;
-  color: #00e676;
+  color: #00f5d4;
   word-break: break-all;
 }
 .section-header {
@@ -243,8 +243,8 @@ body {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 14px;
-  background: rgba(24, 20, 48, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(24, 20, 48, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   padding: 14px 20px;
 }
@@ -262,29 +262,31 @@ body {
   gap: 8px;
 }
 .ticket-count-badge {
-  background: linear-gradient(90deg, #ff2a85, #9c27b0);
+  background: linear-gradient(135deg, #ff2a85, #ffbe0b);
+  color: #120f26;
   padding: 4px 13px;
   border-radius: 50px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 .toggle-history-btn {
-  background: rgba(0, 229, 255, 0.12);
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  color: #00e5ff;
+  background: linear-gradient(135deg, #00e5ff, #7c3aed);
+  border: none;
+  color: #ffffff;
   padding: 8px 16px;
   border-radius: 12px;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
   transition: 0.25s;
 }
 .toggle-history-btn:hover {
-  background: rgba(0, 229, 255, 0.22);
   transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 .chevron-icon {
   display: inline-block;
@@ -295,7 +297,7 @@ body {
 }
 .collapsible-wrapper {
   overflow: hidden;
-  max-height: 4000px;
+  max-height: 5000px;
   opacity: 1;
   transition: max-height 0.45s ease, opacity 0.3s ease, margin-bottom 0.35s ease;
   margin-bottom: 28px;
@@ -316,18 +318,18 @@ body {
   background: #181430;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
   position: relative;
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 .e-ticket:hover {
   transform: translateY(-3px);
-  border-color: rgba(0, 229, 255, 0.45);
+  border-color: rgba(0, 229, 255, 0.5);
 }
 .ticket-strip {
   width: 12px;
-  background: linear-gradient(180deg, #ff2a85, #00e5ff);
+  background: linear-gradient(180deg, #ff2a85, #ffbe0b, #00e5ff);
   flex-shrink: 0;
 }
 .ticket-main {
@@ -347,28 +349,26 @@ body {
 .ticket-code {
   font-size: 0.8rem;
   color: #00e5ff;
-  background: rgba(0, 229, 255, 0.1);
+  background: rgba(0, 229, 255, 0.14);
   padding: 3px 10px;
   border-radius: 8px;
   font-weight: 600;
 }
 .mode-tag-full {
   font-size: 0.78rem;
-  color: #00e676;
-  background: rgba(0, 230, 118, 0.14);
-  border: 1px solid rgba(0, 230, 118, 0.35);
+  color: #07111f;
+  background: linear-gradient(135deg, #00f5d4, #00bbf9);
   padding: 3px 10px;
   border-radius: 8px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .mode-tag-inst {
   font-size: 0.78rem;
-  color: #f0abfc;
-  background: rgba(139, 92, 246, 0.2);
-  border: 1px solid rgba(217, 70, 239, 0.4);
+  color: #16091f;
+  background: linear-gradient(135deg, #ffbe0b, #ff2a85);
   padding: 3px 10px;
   border-radius: 8px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .ticket-concert {
   font-size: 1.2rem;
@@ -384,13 +384,13 @@ body {
 }
 .badge-item {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 4px 12px;
   border-radius: 10px;
   font-size: 0.88rem;
   color: #e5e7eb;
 }
-.badge-item strong { color: #ff7ae6; }
+.badge-item strong { color: #ffbe0b; }
 .installment-progress-text {
   font-size: 0.88rem;
   color: #fde68a;
@@ -398,21 +398,38 @@ body {
   font-weight: 500;
 }
 .ticket-date { font-size: 0.82rem; color: #9ca3af; }
-.pay-next-btn {
+.schedule-box {
   margin-top: 10px;
-  padding: 8px 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.schedule-title {
+  color: #38bdf8;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.schedule-paid { color: #34d399; }
+.schedule-due { color: #fde047; font-weight: 600; }
+.pay-next-btn {
+  margin-top: 12px;
+  padding: 9px 16px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(90deg, #ff2a85, #8b5cf6);
+  background: linear-gradient(135deg, #ff2a85, #8338ec, #3a86ff);
   color: #ffffff;
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(131, 56, 236, 0.35);
   transition: 0.2s;
 }
 .pay-next-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 15px rgba(255, 42, 133, 0.35);
+  filter: brightness(1.08);
 }
 .ticket-side {
   min-width: 185px;
@@ -437,7 +454,7 @@ body {
 }
 .panel-card {
   background: #181430;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
@@ -460,33 +477,34 @@ body {
   min-width: 185px;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background: #100d24;
   color: #ffffff;
   font-size: 1rem;
   outline: none;
 }
-.topup-input:focus { border-color: #00e676; }
+.topup-input:focus { border-color: #00f5d4; }
 .topup-btn {
   padding: 12px 24px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(90deg, #00b09b, #00e676);
-  color: #0b0918;
+  background: linear-gradient(135deg, #00f5d4, #00bbf9);
+  color: #07111f;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 187, 249, 0.35);
   transition: 0.2s;
 }
 .topup-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
+  filter: brightness(1.06);
 }
 .status-msg {
   margin-top: 12px;
   font-size: 0.92rem;
   min-height: 20px;
-  color: #00e676;
+  color: #00f5d4;
 }
 .bottom-logout-wrap {
   margin-top: 26px;
@@ -495,23 +513,21 @@ body {
   align-items: center;
 }
 .logout-btn {
-  background: rgba(255, 42, 133, 0.16);
-  color: #ff6b9d;
-  border: 1px solid rgba(255, 42, 133, 0.45);
+  background: linear-gradient(135deg, #ff2a85, #ff7b00);
+  color: #ffffff;
+  border: none;
   padding: 11px 28px;
   min-width: 165px;
   border-radius: 14px;
   font-size: 0.98rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
   transition: 0.25s ease;
 }
 .logout-btn:hover {
-  background: linear-gradient(90deg, #ff2a85, #e11d48);
-  color: #ffffff;
-  border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
+  filter: brightness(1.08);
 }
 .modal-overlay {
   position: fixed;
@@ -549,14 +565,14 @@ body {
   position: absolute;
   inset: -2px;
   border-radius: 26px;
-  background: linear-gradient(135deg, #00e5ff, #00e676, #8b5cf6, #ff2a85);
+  background: linear-gradient(135deg, #00e5ff, #00f5d4, #ffbe0b, #ff2a85);
   z-index: -1;
 }
 .qr-title {
   width: 100%;
   font-size: 1.4rem;
   font-weight: 700;
-  background: linear-gradient(90deg, #00e5ff, #00e676);
+  background: linear-gradient(90deg, #00e5ff, #ffbe0b);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 6px;
@@ -575,8 +591,8 @@ body {
   align-items: center;
   justify-content: center;
   margin: 0 auto 14px;
-  background: rgba(255, 234, 0, 0.1);
-  border: 1px solid rgba(255, 234, 0, 0.4);
+  background: rgba(255, 234, 0, 0.12);
+  border: 1px solid rgba(255, 234, 0, 0.45);
   border-radius: 16px;
   padding: 8px 24px;
 }
@@ -629,7 +645,7 @@ body {
 .verify-status {
   width: 100%;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   padding: 10px 12px;
   font-size: 0.88rem;
@@ -652,33 +668,26 @@ body {
   min-width: 85px;
   padding: 11px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 65, 108, 0.15);
-  color: #ff6b8b;
+  border: none;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #ffffff;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
-}
-.btn-qr-cancel:hover {
-  background: rgba(255, 65, 108, 0.3);
-  color: #fff;
 }
 .btn-qr-demo {
   flex: 1.2;
   min-width: 115px;
   padding: 11px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 229, 255, 0.45);
-  background: rgba(0, 229, 255, 0.16);
-  color: #00e5ff;
+  border: none;
+  background: linear-gradient(135deg, #ffbe0b, #ff006e);
+  color: #ffffff;
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
-}
-.btn-qr-demo:hover:not(:disabled) {
-  background: rgba(0, 229, 255, 0.28);
 }
 .btn-qr-demo:disabled {
   opacity: 0.6;
@@ -690,12 +699,12 @@ body {
   padding: 11px;
   border-radius: 12px;
   border: none;
-  background: linear-gradient(90deg, #00b09b, #00e676);
-  color: #0b0918;
+  background: linear-gradient(135deg, #00f5d4, #00bbf9);
+  color: #07111f;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 230, 118, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 187, 249, 0.35);
   transition: 0.2s;
 }
 .btn-qr-verify:disabled {
@@ -837,6 +846,7 @@ const BACKEND_URL = 'https://ticket-backend-2y2h.onrender.com';
 const CHECK_PAYMENT_API = `${BACKEND_URL}/api/check-payment`;
 const DEMO_CONFIRM_API = `${BACKEND_URL}/api/demo/confirm-topup`;
 const QR_IMAGE_SRC = 'qr.jpg';
+const INSTALLMENT_GRACE_DAYS = 4; // กรอบผ่อนผันล่าช้า 3-5 วัน
 
 let isHistoryOpen = false;
 let pendingTopup = null;
@@ -864,8 +874,7 @@ function parseSafeBigInt(raw, fallbackStr = '0') {
 }
 
 function formatExactAmount(bigVal) {
-  const str = BigInt(bigVal).toString();
-  return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return BigInt(bigVal).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 function getCurrentBalanceBigInt() {
@@ -1247,9 +1256,69 @@ function closeQrModal() {
   document.getElementById('qrModal').classList.remove('active');
 }
 
+function normalizePeriods(raw) {
+  return Number(raw) === 4 ? 4 : 2;
+}
+
+function addMonthsClamped(baseDate, monthsToAdd) {
+  const y = baseDate.getFullYear();
+  const m = baseDate.getMonth() + monthsToAdd;
+  const d = baseDate.getDate();
+  const lastDay = new Date(y, m + 1, 0).getDate();
+  return new Date(y, m, Math.min(d, lastDay), 23, 59, 59);
+}
+
+function addDays(dateObj, days) {
+  const copy = new Date(dateObj.getTime());
+  copy.setDate(copy.getDate() + days);
+  return copy;
+}
+
+function formatThaiDate(dateObj) {
+  return dateObj.toLocaleDateString('th-TH', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function getInstallmentSchedule(item) {
+  const periods = normalizePeriods(item.totalPeriods);
+  const paidPeriods = Math.min(periods, Math.max(1, Number(item.paidPeriods || 1)));
+  const graceDays = Number(item.graceDays) >= 3 && Number(item.graceDays) <= 5
+    ? Number(item.graceDays)
+    : INSTALLMENT_GRACE_DAYS;
+
+  if (Array.isArray(item.installmentSchedule) && item.installmentSchedule.length === periods) {
+    return item.installmentSchedule.map((row, idx) => ({
+      ...row,
+      period: idx + 1,
+      graceDays,
+      paid: idx < paidPeriods
+    }));
+  }
+
+  const parsedBase = item.bookedAt ? new Date(item.bookedAt) : new Date();
+  const baseDate = Number.isNaN(parsedBase.getTime()) ? new Date() : parsedBase;
+
+  return Array.from({ length: periods }, (_, i) => {
+    const dueDate = i === 0 ? new Date(baseDate.getTime()) : addMonthsClamped(baseDate, i);
+    const graceUntil = addDays(dueDate, graceDays);
+    return {
+      period: i + 1,
+      dueDate: dueDate.toISOString(),
+      dueDateText: formatThaiDate(dueDate),
+      graceDays,
+      graceUntil: graceUntil.toISOString(),
+      graceUntilText: formatThaiDate(graceUntil),
+      paid: i < paidPeriods
+    };
+  });
+}
+
 function getInstallmentStepAmount(item) {
   const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
-  const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
+  const totalPeriods = normalizePeriods(item.totalPeriods);
   const baseStep = Number(item.installmentAmount) || Math.ceil(fullPrice / totalPeriods);
   const remaining = Number(item.remainingAmount || 0);
   return Math.min(baseStep, remaining);
@@ -1269,10 +1338,13 @@ function payNextInstallment(bookingIndex) {
   }
 
   setCurrentBalanceBigInt(balanceBig - payNowBig);
-  const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
+  const totalPeriods = normalizePeriods(item.totalPeriods);
+  item.totalPeriods = totalPeriods;
+  item.quantity = 1;
   item.paidAmount = (Number(item.paidAmount) || 0) + payNow;
   item.remainingAmount = Math.max(0, (Number(item.remainingAmount) || 0) - payNow);
   item.paidPeriods = Math.min(totalPeriods, (Number(item.paidPeriods) || 1) + 1);
+  item.installmentSchedule = getInstallmentSchedule(item);
   if (item.remainingAmount === 0) {
     item.isFullyPaid = true;
   }
@@ -1335,11 +1407,12 @@ function renderBookings(keepOpenState = false) {
     const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
     const paidAmount = Number(item.paidAmount || fullPrice);
     const remainingAmount = isInstallment ? Number(item.remainingAmount || 0) : 0;
-    const totalPeriods = Math.max(1, Number(item.totalPeriods || 1));
+    const totalPeriods = isInstallment ? normalizePeriods(item.totalPeriods) : 1;
     const paidPeriods = Math.min(totalPeriods, Math.max(1, Number(item.paidPeriods || 1)));
     const leftPeriods = Math.max(0, totalPeriods - paidPeriods);
     const isDone = !isInstallment || remainingAmount <= 0 || item.isFullyPaid;
-    const nextStepAmount = getInstallmentStepAmount({ ...item, remainingAmount });
+    const nextStepAmount = getInstallmentStepAmount({ ...item, totalPeriods, remainingAmount });
+    const qtyDisplay = isInstallment ? 1 : (item.quantity || 1);
 
     const modeBadgeClass = isInstallment ? 'mode-tag-inst' : 'mode-tag-full';
     const modeBadgeText = isInstallment
@@ -1348,6 +1421,26 @@ function renderBookings(keepOpenState = false) {
 
     const installmentInfoHtml = isInstallment
       ? `<div class="installment-progress-text">จ่ายไปแล้ว ${paidPeriods} งวด | คงเหลือ ${leftPeriods} งวด (ยอดค้าง ${remainingAmount.toLocaleString()} บาท)</div>`
+      : '';
+
+    const scheduleHtml = isInstallment
+      ? (() => {
+          const schedule = getInstallmentSchedule({ ...item, totalPeriods, paidPeriods });
+          const graceDays = schedule[0]?.graceDays || INSTALLMENT_GRACE_DAYS;
+          const rows = schedule.map((row) => {
+            const cls = row.paid ? 'schedule-paid' : 'schedule-due';
+            const statusText = row.paid
+              ? 'ชำระแล้ว'
+              : `ครบกำหนด ${row.dueDateText} (ผ่อนผันสายสุด ${row.graceUntilText})`;
+            return `<div class="${cls}">• งวดที่ ${row.period}: ${statusText}</div>`;
+          }).join('');
+          return `
+            <div class="schedule-box">
+              <div class="schedule-title">ตารางงวดรายเดือน (${totalPeriods} เดือน) • จ่ายล่าช้าได้ ${graceDays} วัน/งวด</div>
+              ${rows}
+            </div>
+          `;
+        })()
       : '';
 
     const nextPayBtnHtml = (isInstallment && !isDone)
@@ -1365,11 +1458,12 @@ function renderBookings(keepOpenState = false) {
           <div class="ticket-concert">${item.concert || 'CONCERT TICKET'}</div>
           <div class="ticket-badges">
             <span class="badge-item">โซน: <strong>${item.zone || '-'}</strong></span>
-            <span class="badge-item">จำนวน: <strong>${item.quantity || 1} ใบ</strong></span>
+            <span class="badge-item">จำนวน: <strong>${qtyDisplay} ใบ</strong></span>
             <span class="badge-item">จ่ายแล้ว: <strong>${paidAmount.toLocaleString()} บ.</strong></span>
           </div>
           ${installmentInfoHtml}
           <div class="ticket-date">ทำรายการเมื่อ: ${item.date || '-'}</div>
+          ${scheduleHtml}
           ${nextPayBtnHtml}
         </div>
         <div class="ticket-side">
