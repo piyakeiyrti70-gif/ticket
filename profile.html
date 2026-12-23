@@ -327,10 +327,17 @@ body {
   transform: translateY(-3px);
   border-color: rgba(0, 229, 255, 0.5);
 }
+.e-ticket.is-forfeited {
+  border-color: rgba(244, 63, 94, 0.45);
+  opacity: 0.9;
+}
 .ticket-strip {
   width: 12px;
   background: linear-gradient(180deg, #ff2a85, #ffbe0b, #00e5ff);
   flex-shrink: 0;
+}
+.e-ticket.is-forfeited .ticket-strip {
+  background: linear-gradient(180deg, #ef4444, #991b1b);
 }
 .ticket-main {
   flex: 1;
@@ -366,6 +373,15 @@ body {
   font-size: 0.78rem;
   color: #16091f;
   background: linear-gradient(135deg, #ffbe0b, #ff2a85);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.mode-tag-forfeited {
+  font-size: 0.78rem;
+  color: #fecdd3;
+  background: rgba(225, 29, 72, 0.25);
+  border: 1px solid rgba(244, 63, 94, 0.55);
   padding: 3px 10px;
   border-radius: 8px;
   font-weight: 700;
@@ -414,6 +430,13 @@ body {
 }
 .schedule-paid { color: #34d399; }
 .schedule-due { color: #fde047; font-weight: 600; }
+.schedule-overdue { color: #fb7185; font-weight: 700; }
+.forfeit-note-red {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #ff4d6d;
+  font-weight: 700;
+}
 .pay-next-btn {
   margin-top: 12px;
   padding: 9px 16px;
@@ -1316,6 +1339,38 @@ function getInstallmentSchedule(item) {
   });
 }
 
+function syncForfeitedBookings(bookings) {
+  const now = Date.now();
+  let changed = false;
+
+  const updated = bookings.map((item) => {
+    if (!item || item.paymentMode !== 'installment' || item.isFullyPaid || item.isForfeited) {
+      return item;
+    }
+    const schedule = getInstallmentSchedule(item);
+    const paidPeriods = Math.min(schedule.length, Math.max(1, Number(item.paidPeriods || 1)));
+    const nextRow = schedule[paidPeriods];
+    if (!nextRow) return item;
+
+    const graceEndMs = new Date(nextRow.graceUntil).getTime();
+    if (!Number.isNaN(graceEndMs) && now > graceEndMs) {
+      changed = true;
+      return {
+        ...item,
+        installmentSchedule: schedule,
+        isForfeited: true,
+        forfeitedAt: new Date().toISOString()
+      };
+    }
+    return item;
+  });
+
+  if (changed) {
+    localStorage.setItem('bookings', JSON.stringify(updated));
+  }
+  return updated;
+}
+
 function getInstallmentStepAmount(item) {
   const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
   const totalPeriods = normalizePeriods(item.totalPeriods);
@@ -1325,9 +1380,27 @@ function getInstallmentStepAmount(item) {
 }
 
 function payNextInstallment(bookingIndex) {
-  const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+  const bookings = syncForfeitedBookings(JSON.parse(localStorage.getItem('bookings') || '[]'));
   const item = bookings[bookingIndex];
-  if (!item || item.isFullyPaid || (item.remainingAmount || 0) <= 0) return;
+  if (!item || item.isFullyPaid || item.isForfeited || (item.remainingAmount || 0) <= 0) return;
+
+  const schedule = getInstallmentSchedule(item);
+  const paidPeriods = Math.min(schedule.length, Math.max(1, Number(item.paidPeriods || 1)));
+  const nextRow = schedule[paidPeriods];
+  const now = Date.now();
+  const dueMs = nextRow ? new Date(nextRow.dueDate).getTime() : 0;
+  const graceMs = nextRow ? new Date(nextRow.graceUntil).getTime() : 0;
+
+  if (!nextRow || now < dueMs) {
+    alert('ยังไม่ถึงกำหนดชำระงวดถัดไปครับ');
+    return;
+  }
+  if (now > graceMs) {
+    item.isForfeited = true;
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+    renderBookings(true);
+    return;
+  }
 
   const payNow = getInstallmentStepAmount(item);
   const payNowBig = BigInt(payNow);
@@ -1343,7 +1416,7 @@ function payNextInstallment(bookingIndex) {
   item.quantity = 1;
   item.paidAmount = (Number(item.paidAmount) || 0) + payNow;
   item.remainingAmount = Math.max(0, (Number(item.remainingAmount) || 0) - payNow);
-  item.paidPeriods = Math.min(totalPeriods, (Number(item.paidPeriods) || 1) + 1);
+  item.paidPeriods = Math.min(totalPeriods, paidPeriods + 1);
   item.installmentSchedule = getInstallmentSchedule(item);
   if (item.remainingAmount === 0) {
     item.isFullyPaid = true;
@@ -1391,7 +1464,8 @@ function renderBookings(keepOpenState = false) {
   document.getElementById('profileMeta').textContent = 'อีเมล: ' + contact.email + ' | เบอร์โทร: ' + contact.phone;
   updateBalanceDisplay();
 
-  const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+  const rawBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+  const bookings = syncForfeitedBookings(rawBookings);
   const listEl = document.getElementById('ticketList');
   const badgeEl = document.getElementById('ticketCountBadge');
   badgeEl.textContent = bookings.length + ' รายการ';
@@ -1401,9 +1475,11 @@ function renderBookings(keepOpenState = false) {
     return;
   }
 
+  const now = Date.now();
   const indexedBookings = bookings.map((item, idx) => ({ ...item, realIndex: idx })).reverse();
   listEl.innerHTML = indexedBookings.map((item) => {
     const isInstallment = item.paymentMode === 'installment';
+    const isForfeited = Boolean(item.isForfeited);
     const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
     const paidAmount = Number(item.paidAmount || fullPrice);
     const remainingAmount = isInstallment ? Number(item.remainingAmount || 0) : 0;
@@ -1414,10 +1490,20 @@ function renderBookings(keepOpenState = false) {
     const nextStepAmount = getInstallmentStepAmount({ ...item, totalPeriods, remainingAmount });
     const qtyDisplay = isInstallment ? 1 : (item.quantity || 1);
 
-    const modeBadgeClass = isInstallment ? 'mode-tag-inst' : 'mode-tag-full';
-    const modeBadgeText = isInstallment
-      ? (isDone ? `ทยอยจ่ายครบ (${totalPeriods}/${totalPeriods} งวด)` : `ทยอยจ่าย (${paidPeriods}/${totalPeriods} งวด)`)
-      : 'ซื้อราคาเต็มจำนวน';
+    const schedule = isInstallment ? getInstallmentSchedule({ ...item, totalPeriods, paidPeriods }) : [];
+    const nextRow = isInstallment && !isDone ? schedule[paidPeriods] : null;
+    const dueMs = nextRow ? new Date(nextRow.dueDate).getTime() : 0;
+    const graceMs = nextRow ? new Date(nextRow.graceUntil).getTime() : 0;
+    const canPayNextNow = isInstallment && !isDone && !isForfeited && nextRow && now >= dueMs && now <= graceMs;
+
+    const modeBadgeClass = isForfeited
+      ? 'mode-tag-forfeited'
+      : (isInstallment ? 'mode-tag-inst' : 'mode-tag-full');
+    const modeBadgeText = isForfeited
+      ? 'สละสิทธิ์การจองบัตร'
+      : (isInstallment
+          ? (isDone ? `ทยอยจ่ายครบ (${totalPeriods}/${totalPeriods} งวด)` : `ทยอยจ่าย (${paidPeriods}/${totalPeriods} งวด)`)
+          : 'ซื้อราคาเต็มจำนวน');
 
     const installmentInfoHtml = isInstallment
       ? `<div class="installment-progress-text">จ่ายไปแล้ว ${paidPeriods} งวด | คงเหลือ ${leftPeriods} งวด (ยอดค้าง ${remainingAmount.toLocaleString()} บาท)</div>`
@@ -1425,13 +1511,17 @@ function renderBookings(keepOpenState = false) {
 
     const scheduleHtml = isInstallment
       ? (() => {
-          const schedule = getInstallmentSchedule({ ...item, totalPeriods, paidPeriods });
           const graceDays = schedule[0]?.graceDays || INSTALLMENT_GRACE_DAYS;
-          const rows = schedule.map((row) => {
-            const cls = row.paid ? 'schedule-paid' : 'schedule-due';
+          const rows = schedule.map((row, idx) => {
+            const isCurrentUnpaid = !row.paid && idx === paidPeriods;
+            const cls = row.paid
+              ? 'schedule-paid'
+              : (isForfeited && isCurrentUnpaid ? 'schedule-overdue' : 'schedule-due');
             const statusText = row.paid
               ? 'ชำระแล้ว'
-              : `ครบกำหนด ${row.dueDateText} (ผ่อนผันสายสุด ${row.graceUntilText})`;
+              : (isForfeited && isCurrentUnpaid
+                  ? `เลยกำหนด (${row.graceUntilText})`
+                  : `ครบกำหนด ${row.dueDateText} (สายสุด ${row.graceUntilText})`);
             return `<div class="${cls}">• งวดที่ ${row.period}: ${statusText}</div>`;
           }).join('');
           return `
@@ -1443,12 +1533,16 @@ function renderBookings(keepOpenState = false) {
         })()
       : '';
 
-    const nextPayBtnHtml = (isInstallment && !isDone)
-      ? `<button type="button" class="pay-next-btn" onclick="payNextInstallment(${item.realIndex})">จ่ายงวดถัดไป ${nextStepAmount.toLocaleString()} บาท (คงเหลือ ${leftPeriods} งวด)</button>`
+    const forfeitNoteHtml = isForfeited
+      ? '<div class="forfeit-note-red">สละสิทธิ์การจองบัตร</div>'
+      : '';
+
+    const nextPayBtnHtml = canPayNextNow
+      ? `<button type="button" class="pay-next-btn" onclick="payNextInstallment(${item.realIndex})">จ่ายงวดถัดไป ${nextStepAmount.toLocaleString()} บาท</button>`
       : '';
 
     return `
-      <div class="e-ticket">
+      <div class="e-ticket ${isForfeited ? 'is-forfeited' : ''}">
         <div class="ticket-strip"></div>
         <div class="ticket-main">
           <div class="ticket-top-row">
@@ -1464,12 +1558,13 @@ function renderBookings(keepOpenState = false) {
           ${installmentInfoHtml}
           <div class="ticket-date">ทำรายการเมื่อ: ${item.date || '-'}</div>
           ${scheduleHtml}
+          ${forfeitNoteHtml}
           ${nextPayBtnHtml}
         </div>
         <div class="ticket-side">
           <div class="side-label">ราคาเต็มทั้งหมด</div>
           <div class="side-price">${fullPrice.toLocaleString()} บาท</div>
-          <div class="side-sub">${isInstallment ? `จ่ายไปแล้ว ${paidPeriods} งวด<br>คงเหลือ ${leftPeriods} งวด` : 'ชำระเต็มจำนวนแล้ว'}</div>
+          <div class="side-sub">${isForfeited ? 'สละสิทธิ์การจองบัตร' : (isInstallment ? `จ่ายไปแล้ว ${paidPeriods} งวด<br>คงเหลือ ${leftPeriods} งวด` : 'ชำระเต็มจำนวนแล้ว')}</div>
         </div>
       </div>
     `;
