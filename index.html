@@ -1,486 +1,412 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONCERT PASS - เข้าสู่ระบบ / สมัครสมาชิก</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Kanit', sans-serif;
-        }
-
-        body {
-            background: radial-gradient(circle at top, #1f1942 0%, #0d0b1e 100%);
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .auth-card {
-            background: rgba(24, 20, 52, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 22px;
-            padding: 32px 28px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        .brand {
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            background: linear-gradient(90deg, #ff2a85, #8b5cf6, #00e5ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .tab-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.05);
-            color: #cbd5e1;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(90deg, #ff2a85, #8b5cf6);
-            color: #ffffff;
-            border-color: transparent;
-        }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.88rem;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: #110e26;
-            color: #ffffff;
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        .form-control:focus {
-            border-color: #ff2a85;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(90deg, #8b5cf6, #ec4899);
-            color: #ffffff;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .submit-btn:hover {
-            opacity: 0.92;
-            transform: translateY(-1px);
-        }
-
-        .error-msg {
-            color: #ff6b9d;
-            font-size: 0.88rem;
-            margin-top: 10px;
-            text-align: center;
-            min-height: 20px;
-        }
-
-        .form-panel {
-            display: none;
-        }
-
-        .form-panel.active {
-            display: block;
-        }
-
-        /* กล่องข้อความแจ้งเตือนสมัครสมาชิกสำเร็จแบบมีสีสัน */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 7, 20, 0.82);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .modal-box {
-            background: linear-gradient(145deg, #241f47, #15122e);
-            position: relative;
-            border-radius: 24px;
-            padding: 32px 26px;
-            max-width: 390px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.35);
-            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .modal-box::before {
-            content: "";
-            position: absolute;
-            inset: -2px;
-            border-radius: 26px;
-            background: linear-gradient(135deg, #ff2a85, #00e5ff, #ffea00, #8b5cf6);
-            z-index: -1;
-        }
-
-        .modal-icon {
-            font-size: 3.2rem;
-            margin-bottom: 10px;
-            display: inline-block;
-            animation: bounce 1s infinite alternate;
-        }
-
-        .modal-title {
-            font-size: 1.55rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, #00e5ff, #ff2a85, #ffea00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
-        }
-
-        .modal-desc {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 22px;
-            color: #e5e7eb;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .modal-desc strong {
-            color: #00e5ff;
-        }
-
-        .modal-ok-btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(90deg, #00c6ff, #8b5cf6, #ff2a85);
-            color: #ffffff;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
-            transition: 0.2s;
-        }
-
-        .modal-ok-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes popUp {
-            from { transform: scale(0.82); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        @keyframes bounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-6px); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONCERT PASS - เข้าสู่ระบบ / สมัครสมาชิก</title>
+<link href="https://fonts.googleapis.com/css?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Kanit', sans-serif;
+}
+body {
+  background: radial-gradient(circle at top, #201a42 0%, #0d0b1e 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(145deg, #1d183b, #131029);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  padding: 34px 28px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+}
+.brand-title {
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  background: linear-gradient(90deg, #ff2a85, #8b5cf6, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 22px;
+}
+.tab-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.tab-btn {
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #171330;
+  color: #cbd5e1;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+.tab-btn.active {
+  border-color: transparent;
+  background: linear-gradient(90deg, #ff2a85, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(255, 42, 133, 0.32);
+}
+.form-panel {
+  display: none;
+}
+.form-panel.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+.field-group {
+  margin-bottom: 16px;
+}
+.field-label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  margin-bottom: 7px;
+}
+.field-input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #15122b;
+  color: #ffffff;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field-input::placeholder {
+  color: #7c829d;
+}
+.field-input:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
+}
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrapper .field-input {
+  padding-right: 48px;
+}
+.toggle-password-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.toggle-password-btn:hover {
+  color: #00e5ff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #8b5cf6, #ff2a85);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+.submit-btn:hover {
+  filter: brightness(1.08);
+}
+.submit-btn:active {
+  transform: scale(0.98);
+}
+.auth-msg {
+  margin-top: 14px;
+  min-height: 22px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: #ff6b9d;
+}
+.auth-msg.success {
+  color: #00e676;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
 </head>
 <body>
+<div class="auth-card">
+  <div class="brand-title">CONCERT PASS</div>
 
-    <div class="auth-card">
-        <div class="brand">🎟️ CONCERT PASS</div>
+  <div class="tab-switch">
+    <button type="button" class="tab-btn active" id="tabLogin" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+    <button type="button" class="tab-btn" id="tabRegister" onclick="switchTab('register')">สมัครสมาชิก</button>
+  </div>
 
-        <div class="tab-group">
-            <button type="button" class="tab-btn active" id="loginTab" onclick="switchTab('login')">เข้าสู่ระบบ</button>
-            <button type="button" class="tab-btn" id="registerTab" onclick="switchTab('register')">สมัครสมาชิก</button>
-        </div>
-
-        <!-- ฟอร์มเข้าสู่ระบบ -->
-        <form id="loginForm" class="form-panel active" onsubmit="handleLogin(event)">
-            <div class="form-group">
-                <label for="loginUser">ชื่อผู้ใช้</label>
-                <input type="text" id="loginUser" class="form-control" placeholder="กรอกชื่อผู้ใช้" required>
-            </div>
-            <div class="form-group">
-                <label for="loginPass">รหัสผ่าน</label>
-                <input type="password" id="loginPass" class="form-control" placeholder="กรอกรหัสผ่าน" required>
-            </div>
-            <button type="submit" class="submit-btn">เข้าสู่ระบบ</button>
-            <div class="error-msg" id="loginError"></div>
-        </form>
-
-        <!-- ฟอร์มสมัครสมาชิก -->
-        <form id="registerForm" class="form-panel" onsubmit="handleRegister(event)">
-            <div class="form-group">
-                <label for="regUser">ชื่อผู้ใช้</label>
-                <input type="text" id="regUser" class="form-control" placeholder="ตั้งชื่อผู้ใช้" required>
-            </div>
-            <div class="form-group">
-                <label for="regPass">รหัสผ่าน</label>
-                <input type="password" id="regPass" class="form-control" placeholder="ตั้งรหัสผ่าน" required>
-            </div>
-            <div class="form-group">
-                <label for="regPhone">เบอร์โทรศัพท์</label>
-                <input type="tel" id="regPhone" class="form-control" placeholder="กรอกเบอร์โทรศัพท์" required>
-            </div>
-            <div class="form-group">
-                <label for="regEmail">อีเมล</label>
-                <input type="email" id="regEmail" class="form-control" placeholder="กรอกอีเมล" required>
-            </div>
-            <button type="submit" class="submit-btn">ยืนยันการสมัครสมาชิก</button>
-            <div class="error-msg" id="registerError"></div>
-        </form>
+  <!-- เข้าสู่ระบบ -->
+  <form class="form-panel active" id="loginForm" onsubmit="handleLogin(event)">
+    <div class="field-group">
+      <label class="field-label" for="loginUsername">ชื่อผู้ใช้</label>
+      <input type="text" class="field-input" id="loginUsername" placeholder="กรอกชื่อผู้ใช้" autocomplete="username" required>
     </div>
-
-    <!-- กล่องแจ้งเตือนสมัครสมาชิกสำเร็จแบบมีสีสัน -->
-    <div class="modal-overlay" id="registerSuccessModal">
-        <div class="modal-box">
-            <div class="modal-icon">✨🎉</div>
-            <div class="modal-title">สมัครสมาชิกสำเร็จ!</div>
-            <div class="modal-desc">
-                ยินดีต้อนรับคุณ <strong id="registeredUserName">-</strong><br>
-                กรุณากดปุ่มด้านล่างเพื่อไปหน้าเข้าสู่ระบบครับ
-            </div>
-            <button type="button" class="modal-ok-btn" onclick="goToLoginTab()">ไปหน้าเข้าสู่ระบบ</button>
-        </div>
+    <div class="field-group">
+      <label class="field-label" for="loginPassword">รหัสผ่าน</label>
+      <div class="password-wrapper">
+        <input type="password" class="field-input" id="loginPassword" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required>
+        <button type="button" class="toggle-password-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน" title="แสดงหรือซ่อนรหัสผ่าน" onclick="togglePasswordVisibility('loginPassword', this)">
+          <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <svg class="eye-closed" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+    <button type="submit" class="submit-btn">เข้าสู่ระบบ</button>
+    <div class="auth-msg" id="loginMsg"></div>
+  </form>
 
-    <script>
-        let latestRegisteredUsername = '';
+  <!-- สมัครสมาชิก -->
+  <form class="form-panel" id="registerForm" onsubmit="handleRegister(event)">
+    <div class="field-group">
+      <label class="field-label" for="regUsername">ชื่อผู้ใช้</label>
+      <input type="text" class="field-input" id="regUsername" placeholder="ตั้งชื่อผู้ใช้" autocomplete="username" required>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="regPassword">รหัสผ่าน</label>
+      <div class="password-wrapper">
+        <input type="password" class="field-input" id="regPassword" placeholder="ตั้งรหัสผ่าน" autocomplete="new-password" required>
+        <button type="button" class="toggle-password-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน" title="แสดงหรือซ่อนรหัสผ่าน" onclick="togglePasswordVisibility('regPassword', this)">
+          <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <svg class="eye-closed" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="regPhone">เบอร์โทรศัพท์</label>
+      <input type="tel" class="field-input" id="regPhone" placeholder="กรอกเบอร์โทรศัพท์" autocomplete="tel" required>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="regEmail">อีเมล</label>
+      <input type="email" class="field-input" id="regEmail" placeholder="กรอกอีเมล" autocomplete="email" required>
+    </div>
+    <button type="submit" class="submit-btn">ยืนยันการสมัครสมาชิก</button>
+    <div class="auth-msg" id="registerMsg"></div>
+  </form>
+</div>
 
-        function normalizeUserKey(username) {
-            return (username || '').trim().toLowerCase();
-        }
+<script>
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  document.getElementById('loginForm').classList.toggle('active', isLogin);
+  document.getElementById('registerForm').classList.toggle('active', !isLogin);
+  document.getElementById('loginMsg').textContent = '';
+  document.getElementById('registerMsg').textContent = '';
+}
 
-        function switchTab(mode) {
-            const isLogin = mode === 'login';
-            document.getElementById('loginTab').classList.toggle('active', isLogin);
-            document.getElementById('registerTab').classList.toggle('active', !isLogin);
-            document.getElementById('loginForm').classList.toggle('active', isLogin);
-            document.getElementById('registerForm').classList.toggle('active', !isLogin);
-            document.getElementById('loginError').textContent = '';
-            document.getElementById('registerError').textContent = '';
-        }
+function togglePasswordVisibility(inputId, btnEl) {
+  const input = document.getElementById(inputId);
+  if (!input || !btnEl) return;
+  const nextIsText = input.type === 'password';
+  input.type = nextIsText ? 'text' : 'password';
 
-        function getAllUsers() {
-            return JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-        }
+  const openIcon = btnEl.querySelector('.eye-open');
+  const closedIcon = btnEl.querySelector('.eye-closed');
+  if (openIcon && closedIcon) {
+    openIcon.style.display = nextIsText ? 'none' : 'block';
+    closedIcon.style.display = nextIsText ? 'block' : 'none';
+  }
+  btnEl.style.color = nextIsText ? '#00e5ff' : '#9ca3af';
+}
 
-        function resetWalletToZeroForNewUser(username) {
-            const key = normalizeUserKey(username);
-            if (!key) return;
-            localStorage.setItem('balance_' + key, '0');
-            localStorage.setItem('hasToppedUp_' + key, 'false');
-            localStorage.setItem('balance', '0');
-        }
+function normalizeEmail(email) {
+  return (email || '').trim().toLowerCase();
+}
 
-        // คงยอดเงินเดิมของบัญชีที่มีอยู่แล้ว และตั้งเป็น 0 เฉพาะบัญชีที่ยังไม่เคยมีข้อมูลยอดเงิน
-        function restoreExistingWalletForUser(username) {
-            const key = normalizeUserKey(username);
-            if (!key) return 0;
+function getRegisteredUsers() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
 
-            const savedBal = localStorage.getItem('balance_' + key);
-            if (savedBal === null) {
-                localStorage.setItem('balance_' + key, '0');
-                localStorage.setItem('balance', '0');
-                return 0;
-            }
+function isEmailAlreadyRegistered(email, excludeUsername = '') {
+  const targetEmail = normalizeEmail(email);
+  const excludeKey = (excludeUsername || '').trim().toLowerCase();
+  if (!targetEmail) return false;
 
-            const numericBal = Math.max(0, Number(savedBal) || 0);
-            localStorage.setItem('balance_' + key, String(numericBal));
-            localStorage.setItem('balance', String(numericBal));
-            return numericBal;
-        }
+  const users = getRegisteredUsers();
+  const hitInUsers = users.some((u) => {
+    const uKey = (u.username || '').trim().toLowerCase();
+    if (excludeKey && uKey === excludeKey) return false;
+    return normalizeEmail(u.email) === targetEmail;
+  });
+  if (hitInUsers) return true;
 
-        // เรียกใช้จากหน้าเติมเงินเฉพาะตอนที่ฝั่งเซิร์ฟเวอร์ยืนยันว่าเงินเข้าบัญชีเจ้าของ QR จริงแล้ว
-        function syncVerifiedBalanceFromServer(username, verifiedAmount) {
-            const key = normalizeUserKey(username);
-            const amount = Number(verifiedAmount);
-            if (!key || !Number.isFinite(amount) || amount <= 0) return;
+  try {
+    const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+    const hitInMap = Object.entries(map).some(([k, v]) => {
+      if (excludeKey && String(k).trim().toLowerCase() === excludeKey) return false;
+      return v && normalizeEmail(v.email) === targetEmail;
+    });
+    if (hitInMap) return true;
+  } catch (e) {}
 
-            const current = Math.max(0, Number(localStorage.getItem('balance_' + key) || '0'));
-            const nextBalance = current + amount;
-            localStorage.setItem('balance_' + key, String(nextBalance));
-            localStorage.setItem('hasToppedUp_' + key, 'true');
-            localStorage.setItem('balance', String(nextBalance));
-        }
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith('profile_')) continue;
+    const ownerKey = key.replace('profile_', '').trim().toLowerCase();
+    if (excludeKey && ownerKey === excludeKey) continue;
+    try {
+      const prof = JSON.parse(localStorage.getItem(key) || 'null');
+      if (prof && normalizeEmail(prof.email) === targetEmail) return true;
+    } catch (e) {}
+  }
 
-        function saveUserContact(username, email, phone) {
-            const key = normalizeUserKey(username);
-            if (!key) return;
+  return false;
+}
 
-            const contactObj = {
-                username: username.trim(),
-                email: (email || '').trim() || '-',
-                phone: (phone || '').trim() || '-'
-            };
+function handleRegister(event) {
+  event.preventDefault();
+  const msgEl = document.getElementById('registerMsg');
+  msgEl.classList.remove('success');
 
-            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
-            map[key] = contactObj;
-            localStorage.setItem('userContactsMap', JSON.stringify(map));
-            localStorage.setItem('profile_' + key, JSON.stringify(contactObj));
-        }
+  const username = document.getElementById('regUsername').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const phone = document.getElementById('regPhone').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
 
-        function getUserContact(username) {
-            const key = normalizeUserKey(username);
-            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
-            if (map[key] && (map[key].email !== '-' || map[key].phone !== '-')) {
-                return map[key];
-            }
+  if (!username || !password || !phone || !email) {
+    msgEl.textContent = 'กรุณากรอกข้อมูลให้ครบทุกช่องครับ';
+    return;
+  }
 
-            const savedProfile = JSON.parse(localStorage.getItem('profile_' + key) || 'null');
-            if (savedProfile && (savedProfile.email !== '-' || savedProfile.phone !== '-')) {
-                return savedProfile;
-            }
+  const users = getRegisteredUsers();
+  const usernameKey = username.toLowerCase();
+  const existsUsername = users.some((u) => (u.username || '').trim().toLowerCase() === usernameKey);
+  if (existsUsername) {
+    msgEl.textContent = 'ชื่อผู้ใช้นี้ถูกใช้งานไปแล้ว กรุณาใช้ชื่ออื่นครับ';
+    return;
+  }
 
-            const users = getAllUsers();
-            const matched = users.find(u => normalizeUserKey(u.username) === key);
-            if (matched) {
-                return {
-                    username: matched.username,
-                    email: (matched.email || '').trim() || '-',
-                    phone: (matched.phone || '').trim() || '-'
-                };
-            }
+  if (isEmailAlreadyRegistered(email, username)) {
+    msgEl.textContent = 'อีเมลนี้ถูกใช้งานไปแล้ว กรุณาใช้อีเมลอื่นครับ';
+    return;
+  }
 
-            return {
-                username: username,
-                email: localStorage.getItem('userEmail') || '-',
-                phone: localStorage.getItem('userPhone') || '-'
-            };
-        }
+  const newUser = { username, password, phone, email };
+  users.push(newUser);
+  localStorage.setItem('registeredUsers', JSON.stringify(users));
 
-        function setActiveSession(userObj) {
-            const contact = getUserContact(userObj.username);
-            const finalEmail = (userObj.email && userObj.email !== '-') ? userObj.email : contact.email;
-            const finalPhone = (userObj.phone && userObj.phone !== '-') ? userObj.phone : contact.phone;
+  const contactsMap = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+  contactsMap[usernameKey] = { username, email, phone };
+  localStorage.setItem('userContactsMap', JSON.stringify(contactsMap));
+  localStorage.setItem('profile_' + usernameKey, JSON.stringify({ username, email, phone }));
 
-            restoreExistingWalletForUser(userObj.username);
-            localStorage.setItem('authUser', userObj.username);
-            localStorage.setItem('currentUser', userObj.username);
-            localStorage.setItem('username', userObj.username);
-            localStorage.setItem('userPhone', finalPhone || '-');
-            localStorage.setItem('userEmail', finalEmail || '-');
-            saveUserContact(userObj.username, finalEmail, finalPhone);
-        }
+  localStorage.setItem('authUser', username);
+  localStorage.setItem('currentUser', username);
+  localStorage.setItem('userEmail', email);
+  localStorage.setItem('userPhone', phone);
 
-        function handleLogin(event) {
-            event.preventDefault();
-            const username = document.getElementById('loginUser').value.trim();
-            const password = document.getElementById('loginPass').value;
-            const errorEl = document.getElementById('loginError');
+  if (localStorage.getItem('balance_' + usernameKey) === null) {
+    localStorage.setItem('balance_' + usernameKey, '0');
+  }
+  localStorage.setItem('balance', localStorage.getItem('balance_' + usernameKey) || '0');
 
-            const users = getAllUsers();
-            const matchedUser = users.find(
-                u => normalizeUserKey(u.username) === normalizeUserKey(username) && u.password === password
-            );
+  msgEl.classList.add('success');
+  msgEl.textContent = 'สมัครสมาชิกสำเร็จ กำลังเข้าสู่ระบบ...';
+  setTimeout(() => {
+    window.location.replace('app.html');
+  }, 500);
+}
 
-            if (!matchedUser) {
-                errorEl.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่หรือสมัครสมาชิกครับ';
-                return;
-            }
+function handleLogin(event) {
+  event.preventDefault();
+  const msgEl = document.getElementById('loginMsg');
+  msgEl.classList.remove('success');
 
-            const contact = getUserContact(matchedUser.username);
-            setActiveSession({
-                username: matchedUser.username,
-                phone: matchedUser.phone || contact.phone || '-',
-                email: matchedUser.email || contact.email || '-'
-            });
-            window.location.replace('app.html');
-        }
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const users = getRegisteredUsers();
 
-        function handleRegister(event) {
-            event.preventDefault();
-            const username = document.getElementById('regUser').value.trim();
-            const password = document.getElementById('regPass').value;
-            const phone = document.getElementById('regPhone').value.trim();
-            const email = document.getElementById('regEmail').value.trim();
-            const errorEl = document.getElementById('registerError');
+  const found = users.find(
+    (u) => (u.username || '').trim().toLowerCase() === username.toLowerCase() && u.password === password
+  );
 
-            const users = getAllUsers();
-            const existingIndex = users.findIndex(
-                u => normalizeUserKey(u.username) === normalizeUserKey(username)
-            );
+  if (!found) {
+    msgEl.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้องครับ';
+    return;
+  }
 
-            if (existingIndex !== -1) {
-                errorEl.textContent = 'ชื่อผู้ใช้นี้มีคนใช้แล้ว กรุณาตั้งชื่ออื่นครับ';
-                return;
-            }
+  const key = found.username.trim().toLowerCase();
+  localStorage.setItem('authUser', found.username);
+  localStorage.setItem('currentUser', found.username);
+  localStorage.setItem('userEmail', found.email || '-');
+  localStorage.setItem('userPhone', found.phone || '-');
 
-            const newUser = { username, password, phone, email };
-            users.push(newUser);
-            localStorage.setItem('registeredUsers', JSON.stringify(users));
+  const contactsMap = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+  contactsMap[key] = {
+    username: found.username,
+    email: found.email || '-',
+    phone: found.phone || '-'
+  };
+  localStorage.setItem('userContactsMap', JSON.stringify(contactsMap));
 
-            // บัญชีใหม่เริ่มที่ยอดเงิน 0 เสมอ
-            resetWalletToZeroForNewUser(username);
+  if (localStorage.getItem('balance_' + key) === null) {
+    localStorage.setItem('balance_' + key, '0');
+  }
+  localStorage.setItem('balance', localStorage.getItem('balance_' + key) || '0');
 
-            saveUserContact(username, email, phone);
-            localStorage.setItem('userPhone', phone || '-');
-            localStorage.setItem('userEmail', email || '-');
-            latestRegisteredUsername = username;
-
-            document.getElementById('registeredUserName').textContent = username;
-            document.getElementById('registerSuccessModal').classList.add('active');
-        }
-
-        function goToLoginTab() {
-            document.getElementById('registerSuccessModal').classList.remove('active');
-            switchTab('login');
-            if (latestRegisteredUsername) {
-                document.getElementById('loginUser').value = latestRegisteredUsername;
-                document.getElementById('loginPass').value = '';
-                document.getElementById('loginPass').focus();
-            }
-            document.getElementById('registerForm').reset();
-        }
-    </script>
-
+  msgEl.classList.add('success');
+  msgEl.textContent = 'เข้าสู่ระบบสำเร็จ กำลังพาไปหน้าจองบัตร...';
+  setTimeout(() => {
+    window.location.replace('app.html');
+  }, 400);
+}
+</script>
 </body>
 </html>
