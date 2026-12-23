@@ -533,7 +533,7 @@ body {
   position: relative;
   border-radius: 24px;
   padding: 28px 24px;
-  max-width: 420px;
+  max-width: 430px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -634,7 +634,7 @@ body {
   padding: 10px 12px;
   font-size: 0.88rem;
   color: #00e5ff;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   min-height: 42px;
   display: flex;
   align-items: center;
@@ -644,16 +644,18 @@ body {
 .qr-btn-group {
   width: 100%;
   display: flex;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .btn-qr-cancel {
   flex: 1;
+  min-width: 85px;
   padding: 11px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 65, 108, 0.15);
   color: #ff6b8b;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
@@ -662,14 +664,35 @@ body {
   background: rgba(255, 65, 108, 0.3);
   color: #fff;
 }
+.btn-qr-demo {
+  flex: 1.2;
+  min-width: 115px;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  background: rgba(0, 229, 255, 0.16);
+  color: #00e5ff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-qr-demo:hover:not(:disabled) {
+  background: rgba(0, 229, 255, 0.28);
+}
+.btn-qr-demo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .btn-qr-verify {
-  flex: 1.5;
+  flex: 1.3;
+  min-width: 120px;
   padding: 11px;
   border-radius: 12px;
   border: none;
   background: linear-gradient(90deg, #00b09b, #00e676);
   color: #0b0918;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 230, 118, 0.35);
@@ -788,7 +811,7 @@ body {
 <div class="modal-overlay" id="qrModal">
   <div class="qr-modal-box">
     <div class="qr-title">สแกน QR Code เพื่อเติมเงิน</div>
-    <div class="qr-subtitle">สแกนผ่านแอปธนาคารหรือ PromptPay (กรุณาตรวจสอบยอดก่อนโอน)</div>
+    <div class="qr-subtitle">โหมดสาธิตโปรเจกต์: สแกนหรือกดจำลองโอนสำเร็จได้เลย</div>
     <div class="qr-amount-box">
       <div class="qr-amount-label">ยอดเงินที่ต้องชำระ</div>
       <div class="qr-amount-badge" id="qrAmountDisplay">0 บาท</div>
@@ -799,11 +822,12 @@ body {
     <div class="qr-ref" id="qrRefCode">รหัสอ้างอิง: -</div>
     <div class="qr-timer" id="qrCountdown">กรุณาชำระภายใน 05:00 นาที</div>
     <div class="verify-status" id="verifyStatusBox">
-      รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง
+      รอการชำระเงิน... ระบบกำลังเช็กสถานะอัตโนมัติ
     </div>
     <div class="qr-btn-group">
       <button type="button" class="btn-qr-cancel" onclick="closeQrModal()">ยกเลิก</button>
-      <button type="button" class="btn-qr-verify" id="verifyPayBtn" onclick="verifyTopupPayment()">ตรวจสอบยอดเงินเข้า</button>
+      <button type="button" class="btn-qr-demo" id="demoPayBtn" onclick="simulateDemoPayment()">จำลองโอนสำเร็จ</button>
+      <button type="button" class="btn-qr-verify" id="verifyPayBtn" onclick="verifyTopupPayment(false)">ตรวจสอบยอดเงินเข้า</button>
     </div>
   </div>
 </div>
@@ -811,12 +835,15 @@ body {
 <script>
 const BACKEND_URL = 'https://ticket-backend-2y2h.onrender.com';
 const CHECK_PAYMENT_API = `${BACKEND_URL}/api/check-payment`;
+const DEMO_CONFIRM_API = `${BACKEND_URL}/api/demo/confirm-topup`;
 const QR_IMAGE_SRC = 'qr.jpg';
 
 let isHistoryOpen = false;
 let pendingTopup = null;
 let qrTimerInterval = null;
+let pollTimerInterval = null;
 let isVerifying = false;
+let isSimulating = false;
 let pendingAvatarDataUrl = null;
 
 function getActiveUserKey() {
@@ -997,6 +1024,21 @@ function openQrFromInput() {
   openQrModal(amount);
 }
 
+function stopPolling() {
+  clearInterval(pollTimerInterval);
+  pollTimerInterval = null;
+}
+
+function startPolling() {
+  stopPolling();
+  pollTimerInterval = setInterval(() => {
+    if (!pendingTopup || pendingTopup.expired || pendingTopup.verified || isVerifying || isSimulating) {
+      return;
+    }
+    verifyTopupPayment(true);
+  }, 4000);
+}
+
 async function openQrModal(amount) {
   const msgEl = document.getElementById('topupMsg');
   if (!amount || amount <= 0 || !Number.isFinite(amount)) {
@@ -1026,8 +1068,11 @@ async function openQrModal(amount) {
   statusBox.textContent = 'กำลังลงทะเบียนรายการรอชำระกับระบบ...';
 
   const verifyBtn = document.getElementById('verifyPayBtn');
+  const demoBtn = document.getElementById('demoPayBtn');
   verifyBtn.disabled = false;
   verifyBtn.textContent = 'ตรวจสอบยอดเงินเข้า';
+  demoBtn.disabled = false;
+  demoBtn.textContent = 'จำลองโอนสำเร็จ';
 
   startQrTimer(300);
   document.getElementById('qrModal').classList.add('active');
@@ -1039,10 +1084,11 @@ async function openQrModal(amount) {
       body: JSON.stringify({ ref: refCode, user: activeUser, amount })
     });
     if (!res.ok) throw new Error('create-topup failed');
-    statusBox.textContent = 'รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง';
+    statusBox.textContent = 'รอการชำระเงิน... กด "จำลองโอนสำเร็จ" ได้เลย (หรือเช็กอัตโนมัติทุก 4 วิ)';
+    startPolling();
   } catch (err) {
     statusBox.style.color = '#ffea00';
-    statusBox.textContent = 'ลงทะเบียนรายการช้า/ขัดข้อง (เซิร์ฟเวอร์อาจกำลังตื่น) ลองกดตรวจสอบอีกครั้งครับ';
+    statusBox.textContent = 'เซิร์ฟเวอร์กำลังตื่น/ตอบสนองช้า ลองกด "จำลองโอนสำเร็จ" อีกครั้งครับ';
   }
 }
 
@@ -1062,9 +1108,11 @@ function startQrTimer(seconds) {
     remaining--;
     if (remaining <= 0) {
       clearInterval(qrTimerInterval);
+      stopPolling();
       timerEl.textContent = 'QR Code หมดอายุแล้ว กรุณากดสร้างใหม่';
       if (pendingTopup) pendingTopup.expired = true;
       document.getElementById('verifyPayBtn').disabled = true;
+      document.getElementById('demoPayBtn').disabled = true;
       const statusBox = document.getElementById('verifyStatusBox');
       statusBox.style.color = '#ff6b9d';
       statusBox.textContent = 'ไม่พบการชำระเงินภายในเวลาที่กำหนด';
@@ -1074,29 +1122,74 @@ function startQrTimer(seconds) {
   }, 1000);
 }
 
-async function verifyTopupPayment() {
+async function simulateDemoPayment() {
+  if (!pendingTopup || isSimulating || pendingTopup.expired || pendingTopup.verified) return;
+  const statusBox = document.getElementById('verifyStatusBox');
+  const demoBtn = document.getElementById('demoPayBtn');
+
+  isSimulating = true;
+  demoBtn.disabled = true;
+  demoBtn.textContent = 'กำลังจำลอง...';
+  statusBox.style.color = '#ffea00';
+  statusBox.textContent = 'กำลังส่งสัญญาณจำลองโอนเงินสำเร็จไปยังเซิร์ฟเวอร์...';
+
+  try {
+    const res = await fetch(DEMO_CONFIRM_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ref: pendingTopup.refCode,
+        amount: pendingTopup.amount,
+        user: pendingTopup.user,
+        status: 'PAID'
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error('demo confirm failed');
+    }
+
+    await verifyTopupPayment(false);
+  } catch (err) {
+    statusBox.style.color = '#ff6b9d';
+    statusBox.textContent = 'จำลองไม่สำเร็จ ตรวจว่าเพิ่ม /api/demo/confirm-topup บน Render หรือยังครับ';
+    demoBtn.disabled = false;
+    demoBtn.textContent = 'จำลองโอนสำเร็จ';
+  } finally {
+    isSimulating = false;
+  }
+}
+
+async function verifyTopupPayment(isSilentPoll = false) {
   if (!pendingTopup || isVerifying) return;
   const statusBox = document.getElementById('verifyStatusBox');
   const verifyBtn = document.getElementById('verifyPayBtn');
 
   if (pendingTopup.expired) {
-    statusBox.style.color = '#ff6b9d';
-    statusBox.textContent = 'QR Code หมดอายุแล้ว กรุณาปิดและสร้างรายการใหม่ครับ';
+    if (!isSilentPoll) {
+      statusBox.style.color = '#ff6b9d';
+      statusBox.textContent = 'QR Code หมดอายุแล้ว กรุณาปิดและสร้างรายการใหม่ครับ';
+    }
     return;
   }
 
   const completedRefs = JSON.parse(localStorage.getItem('completedTopupRefs') || '[]');
   if (completedRefs.includes(pendingTopup.refCode) || pendingTopup.verified) {
-    statusBox.style.color = '#ff6b9d';
-    statusBox.textContent = 'รายการนี้ถูกตรวจสอบและเติมเงินเข้าระบบไปแล้วครับ';
+    stopPolling();
+    if (!isSilentPoll) {
+      statusBox.style.color = '#ff6b9d';
+      statusBox.textContent = 'รายการนี้ถูกตรวจสอบและเติมเงินเข้าระบบไปแล้วครับ';
+    }
     return;
   }
 
   isVerifying = true;
-  verifyBtn.disabled = true;
-  verifyBtn.textContent = 'กำลังตรวจสอบ...';
-  statusBox.style.color = '#ffea00';
-  statusBox.textContent = `กำลังตรวจสอบยอดเงินเข้า ${pendingTopup.amount.toLocaleString()} บาท (${pendingTopup.refCode})...`;
+  if (!isSilentPoll) {
+    verifyBtn.disabled = true;
+    verifyBtn.textContent = 'กำลังตรวจสอบ...';
+    statusBox.style.color = '#ffea00';
+    statusBox.textContent = `กำลังตรวจสอบยอดเงินเข้า ${pendingTopup.amount.toLocaleString()} บาท (${pendingTopup.refCode})...`;
+  }
 
   try {
     const url = `${CHECK_PAYMENT_API}?ref=${encodeURIComponent(pendingTopup.refCode)}&amount=${pendingTopup.amount}&user=${encodeURIComponent(pendingTopup.user)}`;
@@ -1113,6 +1206,7 @@ async function verifyTopupPayment() {
       localStorage.setItem('hasToppedUp_' + getActiveUserKey(), 'true');
 
       clearInterval(qrTimerInterval);
+      stopPolling();
       statusBox.style.color = '#00e676';
       statusBox.textContent = `ยืนยันเงินเข้าจริงแล้ว +${addedAmount.toLocaleString()} บาท`;
 
@@ -1123,26 +1217,32 @@ async function verifyTopupPayment() {
         const msgEl = document.getElementById('topupMsg');
         msgEl.style.color = '#00e676';
         msgEl.textContent = `ยืนยันยอดเงินเข้าจริง +${addedAmount.toLocaleString()} บาท เรียบร้อยแล้ว!`;
-      }, 1000);
-    } else {
+      }, 900);
+    } else if (!isSilentPoll) {
       isVerifying = false;
       verifyBtn.disabled = false;
       verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
       statusBox.style.color = '#ff6b9d';
-      statusBox.textContent = 'ยังไม่พบยอดเงินเข้าบัญชีเจ้าของ QR กรุณาลองใหม่';
+      statusBox.textContent = 'ยังไม่พบยอดเงินเข้า กด "จำลองโอนสำเร็จ" หรือลองใหม่อีกครั้ง';
+    } else {
+      isVerifying = false;
     }
   } catch (err) {
     isVerifying = false;
-    verifyBtn.disabled = false;
-    verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
-    statusBox.style.color = '#ff6b9d';
-    statusBox.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ตรวจสอบยอดเงินไม่สำเร็จ';
+    if (!isSilentPoll) {
+      verifyBtn.disabled = false;
+      verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
+      statusBox.style.color = '#ff6b9d';
+      statusBox.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ตรวจสอบยอดเงินไม่สำเร็จ';
+    }
   }
 }
 
 function closeQrModal() {
   clearInterval(qrTimerInterval);
+  stopPolling();
   isVerifying = false;
+  isSimulating = false;
   pendingTopup = null;
   document.getElementById('qrModal').classList.remove('active');
 }
