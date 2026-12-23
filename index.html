@@ -309,6 +309,28 @@
             return JSON.parse(localStorage.getItem('registeredUsers') || '[]');
         }
 
+        function resetWalletToZeroForNewUser(username) {
+            const key = (username || '').trim().toLowerCase();
+            if (!key) return;
+            localStorage.setItem('balance_' + key, '0');
+            localStorage.setItem('hasToppedUp_' + key, 'false');
+            localStorage.setItem('balance', '0');
+        }
+
+        function initZeroWalletForUser(username) {
+            const key = (username || '').trim().toLowerCase();
+            if (!key) return;
+            if (localStorage.getItem('balance_' + key) === null) {
+                localStorage.setItem('balance_' + key, '0');
+            }
+            if (localStorage.getItem('hasToppedUp_' + key) === null) {
+                localStorage.setItem('hasToppedUp_' + key, 'false');
+            }
+            const hasToppedUp = localStorage.getItem('hasToppedUp_' + key) === 'true';
+            const currentBal = localStorage.getItem('balance_' + key) || '0';
+            localStorage.setItem('balance', hasToppedUp ? currentBal : '0');
+        }
+
         function saveUserContact(username, email, phone) {
             const key = (username || '').trim().toLowerCase();
             if (!key) return;
@@ -359,6 +381,7 @@
             const finalEmail = (userObj.email && userObj.email !== '-') ? userObj.email : contact.email;
             const finalPhone = (userObj.phone && userObj.phone !== '-') ? userObj.phone : contact.phone;
 
+            initZeroWalletForUser(userObj.username);
             localStorage.setItem('authUser', userObj.username);
             localStorage.setItem('currentUser', userObj.username);
             localStorage.setItem('username', userObj.username);
@@ -413,6 +436,9 @@
             const newUser = { username, password, phone, email };
             users.push(newUser);
             localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+            // ตั้งยอดเงินเริ่มต้นของบัญชีใหม่เป็น 0 และยังไม่ถือว่าเติมเงินผ่าน QR Code
+            resetWalletToZeroForNewUser(username);
 
             // บันทึกอีเมลและเบอร์โทรของบัญชีนี้ไว้ใช้ตอนเข้าสู่ระบบครั้งถัดไป
             saveUserContact(username, email, phone);
