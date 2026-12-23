@@ -533,7 +533,7 @@ body {
   position: relative;
   border-radius: 24px;
   padding: 28px 24px;
-  max-width: 400px;
+  max-width: 420px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -594,19 +594,22 @@ body {
 }
 .qr-frame {
   background: #ffffff;
-  padding: 14px;
+  padding: 12px;
   border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 14px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  max-width: 100%;
 }
 .qr-frame img {
-  width: 190px;
-  height: 190px;
+  width: 100%;
+  max-width: 310px;
+  height: auto;
   display: block;
   margin: 0 auto;
+  border-radius: 8px;
 }
 .qr-ref {
   width: 100%;
@@ -785,13 +788,13 @@ body {
 <div class="modal-overlay" id="qrModal">
   <div class="qr-modal-box">
     <div class="qr-title">สแกน QR Code เพื่อเติมเงิน</div>
-    <div class="qr-subtitle">สแกนผ่านแอปธนาคารหรือ PromptPay</div>
+    <div class="qr-subtitle">สแกนผ่านแอปธนาคารหรือ PromptPay (กรุณาตรวจสอบยอดก่อนโอน)</div>
     <div class="qr-amount-box">
       <div class="qr-amount-label">ยอดเงินที่ต้องชำระ</div>
       <div class="qr-amount-badge" id="qrAmountDisplay">0 บาท</div>
     </div>
     <div class="qr-frame">
-      <img id="qrImage" src="" alt="QR Code เติมเงิน">
+      <img id="qrImage" src="qr.jpg" alt="QR Code เติมเงิน">
     </div>
     <div class="qr-ref" id="qrRefCode">รหัสอ้างอิง: -</div>
     <div class="qr-timer" id="qrCountdown">กรุณาชำระภายใน 05:00 นาที</div>
@@ -808,6 +811,7 @@ body {
 <script>
 const BACKEND_URL = 'https://ticket-backend-2y2h.onrender.com';
 const CHECK_PAYMENT_API = `${BACKEND_URL}/api/check-payment`;
+const QR_IMAGE_SRC = 'qr.jpg';
 
 let isHistoryOpen = false;
 let pendingTopup = null;
@@ -1013,8 +1017,7 @@ async function openQrModal(amount) {
     expired: false
   };
 
-  const qrPayload = encodeURIComponent(`LIVE-TICKET|REF:${refCode}|USER:${activeUser}|AMOUNT:${amount}`);
-  document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrPayload}`;
+  document.getElementById('qrImage').src = QR_IMAGE_SRC;
   document.getElementById('qrAmountDisplay').textContent = amount.toLocaleString() + ' บาท';
   document.getElementById('qrRefCode').textContent = 'รหัสอ้างอิง: ' + refCode;
 
