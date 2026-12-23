@@ -12,14 +12,12 @@
             padding: 0;
             font-family: 'Kanit', sans-serif;
         }
-
         body {
             background: radial-gradient(circle at top, #1b1738 0%, #0d0b1e 100%);
             color: #ffffff;
             min-height: 100vh;
             padding-bottom: 50px;
         }
-
         .navbar {
             display: flex;
             justify-content: space-between;
@@ -32,7 +30,6 @@
             top: 0;
             z-index: 100;
         }
-
         .logo {
             font-size: 1.4rem;
             font-weight: 700;
@@ -44,13 +41,11 @@
             align-items: center;
             gap: 8px;
         }
-
         .nav-right {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-
         .nav-balance {
             background: rgba(0, 230, 118, 0.12);
             border: 1px solid rgba(0, 230, 118, 0.35);
@@ -64,7 +59,6 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-
         .profile-icon-btn {
             width: 42px;
             height: 42px;
@@ -82,26 +76,22 @@
             box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
-
         .profile-icon-btn img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center 20%;
         }
-
         .profile-icon-btn:hover {
             transform: scale(1.07);
             border-color: #00e5ff;
             box-shadow: 0 8px 24px rgba(0, 229, 255, 0.45);
         }
-
         .container {
             max-width: 1100px;
             margin: 40px auto;
             padding: 0 20px;
         }
-
         .section-title {
             font-size: 1.6rem;
             font-weight: 700;
@@ -110,13 +100,11 @@
             align-items: center;
             gap: 10px;
         }
-
         .concert-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 28px;
         }
-
         .concert-card {
             background: #1a1832;
             border-radius: 20px;
@@ -125,24 +113,20 @@
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-
         .concert-card:hover {
             transform: translateY(-6px);
             box-shadow: 0 20px 40px rgba(255, 42, 133, 0.2);
             border-color: rgba(255, 42, 133, 0.4);
         }
-
         .card-banner {
             position: relative;
             height: 235px;
             overflow: hidden;
         }
-
         .banner-1 { background: linear-gradient(135deg, #d81b60, #6a1b9a); }
         .banner-2 { background: linear-gradient(135deg, #00838f, #1565c0); }
         .banner-3 { background: linear-gradient(135deg, #ff6f00, #d84315); }
         .banner-4 { background: linear-gradient(135deg, #00b09b, #2e7d32); }
-
         .banner-img {
             position: absolute;
             inset: 0;
@@ -153,11 +137,9 @@
             z-index: 1;
             transition: transform 0.45s ease;
         }
-
         .concert-card:hover .banner-img {
             transform: scale(1.05);
         }
-
         .banner-overlay {
             position: absolute;
             inset: 0;
@@ -168,7 +150,6 @@
             );
             z-index: 2;
         }
-
         .artist-corner-name {
             position: absolute;
             top: 14px;
@@ -185,18 +166,15 @@
             border-radius: 12px;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
         }
-
         .card-body {
             padding: 22px;
         }
-
         .concert-name {
             font-size: 1.15rem;
             font-weight: 600;
             margin-bottom: 14px;
             color: #f3f4f6;
         }
-
         .mode-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -207,7 +185,6 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             margin-bottom: 14px;
         }
-
         .mode-btn {
             padding: 8px 10px;
             border: none;
@@ -219,26 +196,22 @@
             cursor: pointer;
             transition: 0.22s;
         }
-
         .mode-btn.active-full {
             background: linear-gradient(90deg, #00b09b, #00e676);
             color: #0b0918;
             box-shadow: 0 4px 14px rgba(0, 230, 118, 0.28);
         }
-
         .mode-btn.active-installment {
             background: linear-gradient(90deg, #ff2a85, #8b5cf6);
             color: #ffffff;
             box-shadow: 0 4px 14px rgba(255, 42, 133, 0.32);
         }
-
         .selection-row {
             display: flex;
             gap: 10px;
             margin-bottom: 12px;
             align-items: stretch;
         }
-
         .zone-select {
             flex: 1.8;
             padding: 11px 13px;
@@ -251,11 +224,9 @@
             cursor: pointer;
             transition: 0.2s;
         }
-
         .zone-select:focus {
             border-color: #ff2a85;
         }
-
         .qty-stepper {
             flex: 1.1;
             min-width: 126px;
@@ -268,12 +239,10 @@
             padding: 4px;
             transition: 0.2s;
         }
-
         .qty-stepper:focus-within {
             border-color: #00e5ff;
             box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
         }
-
         .qty-step-btn {
             width: 34px;
             height: 36px;
@@ -291,12 +260,10 @@
             transition: 0.2s;
             user-select: none;
         }
-
         .qty-step-btn:hover {
             background: linear-gradient(135deg, #ff2a85, #8b5cf6);
             color: #ffffff;
         }
-
         .qty-input {
             width: 48px;
             background: transparent;
@@ -308,13 +275,11 @@
             outline: none;
             -moz-appearance: textfield;
         }
-
         .qty-input::-webkit-outer-spin-button,
         .qty-input::-webkit-inner-spin-button {
             -webkit-appearance: none;
             margin: 0;
         }
-
         .installment-box {
             display: none;
             background: rgba(139, 92, 246, 0.1);
@@ -326,17 +291,14 @@
             justify-content: space-between;
             gap: 10px;
         }
-
         .installment-box.show {
             display: flex;
         }
-
         .installment-label {
             font-size: 0.88rem;
             color: #e9d5ff;
             font-weight: 500;
         }
-
         .installment-select {
             padding: 7px 12px;
             border-radius: 10px;
@@ -348,7 +310,6 @@
             outline: none;
             cursor: pointer;
         }
-
         .book-btn {
             width: 100%;
             padding: 12px;
@@ -360,26 +321,21 @@
             cursor: pointer;
             transition: opacity 0.3s, transform 0.1s;
         }
-
         .book-btn.full-mode {
             background: linear-gradient(90deg, #009688, #00c853);
             color: #08121c;
             font-weight: 700;
         }
-
         .book-btn.installment-mode {
             background: linear-gradient(90deg, #ff2a85, #8b5cf6);
             color: #ffffff;
         }
-
         .book-btn:hover {
             opacity: 0.92;
         }
-
         .book-btn:active {
             transform: scale(0.98);
         }
-
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -391,12 +347,10 @@
             z-index: 999;
             padding: 20px;
         }
-
         .modal-overlay.active {
             display: flex;
             animation: fadeIn 0.25s ease;
         }
-
         .modal-box {
             background: linear-gradient(145deg, #241f47, #161330);
             border: 2px solid transparent;
@@ -410,7 +364,6 @@
             box-shadow: 0 20px 50px rgba(255, 42, 133, 0.35);
             animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-
         .modal-box::before {
             content: "";
             position: absolute;
@@ -419,18 +372,15 @@
             background: linear-gradient(135deg, #ff2a85, #00e5ff, #ffea00);
             z-index: -1;
         }
-
         .confirm-box::before {
             background: linear-gradient(135deg, #ff9800, #ff2a85, #8b5cf6);
         }
-
         .modal-icon {
             font-size: 3.2rem;
             margin-bottom: 10px;
             display: inline-block;
             animation: bounce 1s infinite alternate;
         }
-
         .modal-title {
             font-size: 1.5rem;
             font-weight: 700;
@@ -439,13 +389,11 @@
             -webkit-text-fill-color: transparent;
             margin-bottom: 16px;
         }
-
         .confirm-title {
             background: linear-gradient(90deg, #ffea00, #ff7a00);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
         .modal-details {
             background: rgba(255, 255, 255, 0.06);
             border-radius: 14px;
@@ -454,7 +402,6 @@
             text-align: left;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-
         .modal-details p {
             margin: 8px 0;
             font-size: 0.95rem;
@@ -463,14 +410,12 @@
             justify-content: space-between;
             gap: 10px;
         }
-
         .modal-details span {
             color: #00e5ff;
             font-weight: 600;
             text-align: right;
             word-break: break-all;
         }
-
         .pay-now-row {
             margin-top: 12px !important;
             padding-top: 10px;
@@ -478,28 +423,23 @@
             font-size: 1.08rem !important;
             font-weight: 700;
         }
-
         .pay-now-row span {
             color: #ffea00 !important;
             font-size: 1.18rem;
         }
-
         .remain-balance-row span {
             color: #00e676 !important;
         }
-
         .error-text {
             color: #ff6b9d;
             font-size: 0.9rem;
             margin-bottom: 14px;
             min-height: 20px;
         }
-
         .modal-btn-group {
             display: flex;
             gap: 12px;
         }
-
         .btn-cancel {
             flex: 1;
             padding: 12px;
@@ -512,12 +452,10 @@
             cursor: pointer;
             transition: 0.2s;
         }
-
         .btn-cancel:hover {
             background: rgba(255, 65, 108, 0.3);
             color: #fff;
         }
-
         .btn-confirm {
             flex: 1.3;
             padding: 12px;
@@ -531,12 +469,10 @@
             box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
             transition: 0.2s;
         }
-
         .btn-confirm:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(0, 230, 118, 0.55);
         }
-
         .modal-close-btn {
             width: 100%;
             padding: 12px;
@@ -550,27 +486,22 @@
             box-shadow: 0 6px 20px rgba(0, 114, 255, 0.4);
             transition: 0.2s;
         }
-
         .modal-close-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(0, 198, 255, 0.6);
         }
-
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-
         @keyframes popUp {
             from { transform: scale(0.8); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
-
         @keyframes bounce {
             from { transform: translateY(0); }
             to { transform: translateY(-6px); }
         }
-
         @media (max-width: 500px) {
             .concert-grid {
                 grid-template-columns: 1fr;
@@ -585,11 +516,10 @@
     </style>
 </head>
 <body>
-
     <nav class="navbar">
         <a href="app.html" class="logo">⚡ LIVE TICKET</a>
         <div class="nav-right">
-            <div class="nav-balance" id="navBalance">คงเหลือ: 10,501 ฿</div>
+            <div class="nav-balance" id="navBalance">คงเหลือ: 0 ฿</div>
             <a href="profile.html" class="profile-icon-btn" id="profileIconBtn" title="โปรไฟล์ของฉัน" aria-label="โปรไฟล์ของฉัน">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -598,10 +528,8 @@
             </a>
         </div>
     </nav>
-
     <div class="container">
         <h2 class="section-title">🔥 คอนเสิร์ตที่เปิดให้กดบัตรขณะนี้</h2>
-
         <div class="concert-grid">
             <!-- 1.1 Saran -->
             <div class="concert-card">
@@ -612,12 +540,10 @@
                 </div>
                 <div class="card-body">
                     <div class="concert-name">Saran - LIVE IN BANGKOK</div>
-
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-1" onclick="setPaymentMode(1, 'full')">ซื้อราคาเต็มจำนวน</button>
                         <button type="button" class="mode-btn" id="mode-inst-1" onclick="setPaymentMode(1, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
                     </div>
-
                     <div class="selection-row">
                         <select class="zone-select" id="zone-1">
                             <option value="VIP" data-price="2300">โซน VIP - 2,300 บาท</option>
@@ -631,7 +557,6 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-1', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-
                     <div class="installment-box" id="inst-box-1">
                         <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
                         <select class="installment-select" id="periods-1">
@@ -640,11 +565,9 @@
                             <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
                         </select>
                     </div>
-
                     <button class="book-btn full-mode" id="submit-btn-1" onclick="openConfirmModal(1, 'Saran')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
-
             <!-- 1.2 pun -->
             <div class="concert-card">
                 <div class="card-banner banner-2">
@@ -654,12 +577,10 @@
                 </div>
                 <div class="card-body">
                     <div class="concert-name">pun - LIVE SHOW</div>
-
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-2" onclick="setPaymentMode(2, 'full')">ซื้อราคาเต็มจำนวน</button>
                         <button type="button" class="mode-btn" id="mode-inst-2" onclick="setPaymentMode(2, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
                     </div>
-
                     <div class="selection-row">
                         <select class="zone-select" id="zone-2">
                             <option value="VIP" data-price="2500">โซน VIP - 2,500 บาท</option>
@@ -673,7 +594,6 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-2', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-
                     <div class="installment-box" id="inst-box-2">
                         <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
                         <select class="installment-select" id="periods-2">
@@ -682,11 +602,9 @@
                             <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
                         </select>
                     </div>
-
                     <button class="book-btn full-mode" id="submit-btn-2" onclick="openConfirmModal(2, 'pun')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
-
             <!-- 1.3 ก้องห้วยไร่ -->
             <div class="concert-card">
                 <div class="card-banner banner-3">
@@ -696,12 +614,10 @@
                 </div>
                 <div class="card-body">
                     <div class="concert-name">ก้องห้วยไร่ - ม่วนซื่นเต็มเวที</div>
-
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-3" onclick="setPaymentMode(3, 'full')">ซื้อราคาเต็มจำนวน</button>
                         <button type="button" class="mode-btn" id="mode-inst-3" onclick="setPaymentMode(3, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
                     </div>
-
                     <div class="selection-row">
                         <select class="zone-select" id="zone-3">
                             <option value="VIP" data-price="2200">โซน VIP - 2,200 บาท</option>
@@ -715,7 +631,6 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-3', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-
                     <div class="installment-box" id="inst-box-3">
                         <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
                         <select class="installment-select" id="periods-3">
@@ -724,11 +639,9 @@
                             <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
                         </select>
                     </div>
-
                     <button class="book-btn full-mode" id="submit-btn-3" onclick="openConfirmModal(3, 'ก้องห้วยไร่')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
-
             <!-- 1.4 ลำไยไหทองคำ -->
             <div class="concert-card">
                 <div class="card-banner banner-4">
@@ -738,12 +651,10 @@
                 </div>
                 <div class="card-body">
                     <div class="concert-name">ลำไยไหทองคำ - จัดเต็มแดนซ์สนั่น</div>
-
                     <div class="mode-switch">
                         <button type="button" class="mode-btn active-full" id="mode-full-4" onclick="setPaymentMode(4, 'full')">ซื้อราคาเต็มจำนวน</button>
                         <button type="button" class="mode-btn" id="mode-inst-4" onclick="setPaymentMode(4, 'installment')">ทยอยจ่ายเป็นช่วงๆ</button>
                     </div>
-
                     <div class="selection-row">
                         <select class="zone-select" id="zone-4">
                             <option value="VIP" data-price="2400">โซน VIP - 2,400 บาท</option>
@@ -757,7 +668,6 @@
                             <button type="button" class="qty-step-btn" onclick="stepQty('qty-4', 1)" aria-label="เพิ่มจำนวนบัตร">+</button>
                         </div>
                     </div>
-
                     <div class="installment-box" id="inst-box-4">
                         <span class="installment-label">แบ่งจ่ายเป็นช่วงๆ:</span>
                         <select class="installment-select" id="periods-4">
@@ -766,13 +676,11 @@
                             <option value="4">4 ช่วง (จ่ายงวดละ 25%)</option>
                         </select>
                     </div>
-
                     <button class="book-btn full-mode" id="submit-btn-4" onclick="openConfirmModal(4, 'ลำไยไหทองคำ')">ซื้อราคาเต็มจำนวน</button>
                 </div>
             </div>
         </div>
     </div>
-
     <!-- หน้าต่างยืนยัน -->
     <div class="modal-overlay" id="confirmModal">
         <div class="modal-box confirm-box">
@@ -796,7 +704,6 @@
             </div>
         </div>
     </div>
-
     <!-- หน้าต่างแจ้งเตือนสำเร็จ -->
     <div class="modal-overlay" id="successModal">
         <div class="modal-box">
@@ -814,7 +721,6 @@
             <button class="modal-close-btn" onclick="closeSuccessModal()">ตกลง / ปิดหน้าต่าง</button>
         </div>
     </div>
-
     <script>
         (function checkSession() {
             const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser');
@@ -828,7 +734,11 @@
         const MIN_QTY = 1;
         const MAX_QTY = 6;
 
-        function parseSafeBigInt(raw, fallbackStr = '10501') {
+        function getActiveUserKey() {
+            return (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user').trim().toLowerCase();
+        }
+
+        function parseSafeBigInt(raw, fallbackStr = '0') {
             if (raw === null || raw === undefined) return BigInt(fallbackStr);
             const cleaned = String(raw).replace(/[^0-9-]/g, '');
             if (!cleaned || cleaned === '-') return BigInt(fallbackStr);
@@ -844,22 +754,31 @@
             return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         }
 
+        // ดึงยอดเงินคงเหลือแยกตามบัญชีผู้ใช้ (บัญชีใหม่ = 0, บัญชีเดิม = ยอดเดิม)
         function getCurrentBalanceBigInt() {
-            const raw = localStorage.getItem('balance');
+            const userKey = getActiveUserKey();
+            const perUserKey = 'balance_' + userKey;
+            let raw = localStorage.getItem(perUserKey);
+
             if (raw === null) {
-                localStorage.setItem('balance', '10501');
-                return 10501n;
+                localStorage.setItem(perUserKey, '0');
+                localStorage.setItem('balance', '0');
+                return 0n;
             }
-            const val = parseSafeBigInt(raw, '10501');
+
+            const val = parseSafeBigInt(raw, '0');
             const normalized = val < 0n ? 0n : val;
             if (String(raw) !== normalized.toString()) {
-                localStorage.setItem('balance', normalized.toString());
+                localStorage.setItem(perUserKey, normalized.toString());
             }
+            localStorage.setItem('balance', normalized.toString());
             return normalized;
         }
 
         function setCurrentBalanceBigInt(bigAmount) {
+            const userKey = getActiveUserKey();
             const safeBig = BigInt(bigAmount) < 0n ? 0n : BigInt(bigAmount);
+            localStorage.setItem('balance_' + userKey, safeBig.toString());
             localStorage.setItem('balance', safeBig.toString());
             updateNavBalance();
             return safeBig;
@@ -871,7 +790,7 @@
         }
 
         function renderNavAvatar() {
-            const activeUser = (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user').trim().toLowerCase();
+            const activeUser = getActiveUserKey();
             const savedAvatar = localStorage.getItem('avatar_' + activeUser) || localStorage.getItem('profileAvatar');
             const btn = document.getElementById('profileIconBtn');
             if (savedAvatar && btn) {
@@ -885,7 +804,6 @@
             const instBtn = document.getElementById('mode-inst-' + cardId);
             const instBox = document.getElementById('inst-box-' + cardId);
             const submitBtn = document.getElementById('submit-btn-' + cardId);
-
             if (mode === 'full') {
                 fullBtn.className = 'mode-btn active-full';
                 instBtn.className = 'mode-btn';
@@ -936,27 +854,21 @@
             const selectedOption = zoneEl.options[zoneEl.selectedIndex];
             const zoneName = selectedOption.value;
             const unitPrice = parseInt(selectedOption.getAttribute('data-price'), 10);
-
             const qtyInput = document.getElementById('qty-' + cardId);
             sanitizeQtyInput(qtyInput);
             const quantity = parseInt(qtyInput.value, 10);
-
             const totalFullPrice = unitPrice * quantity;
             const currentBalanceBig = getCurrentBalanceBigInt();
-
             let totalPeriods = 1;
             let payNowAmount = totalFullPrice;
             let remainingInstallmentAmount = 0;
-
             if (mode === 'installment') {
                 totalPeriods = parseInt(document.getElementById('periods-' + cardId).value, 10) || 2;
                 payNowAmount = Math.ceil(totalFullPrice / totalPeriods);
                 remainingInstallmentAmount = Math.max(0, totalFullPrice - payNowAmount);
             }
-
             const payNowBig = BigInt(payNowAmount);
             const afterBalanceBig = currentBalanceBig >= payNowBig ? (currentBalanceBig - payNowBig) : 0n;
-
             pendingBooking = {
                 mode: mode,
                 concert: artistName,
@@ -970,7 +882,6 @@
                 payNowAmount: payNowAmount,
                 remainingInstallmentAmount: remainingInstallmentAmount
             };
-
             const isInstallment = mode === 'installment';
             document.getElementById('confirmModalTitle').textContent = isInstallment
                 ? 'ยืนยันการจองแบบทยอยจ่าย'
@@ -982,7 +893,6 @@
             document.getElementById('confirmZone').textContent = 'โซน ' + zoneName + ' (' + unitPrice.toLocaleString() + ' บ.)';
             document.getElementById('confirmQty').textContent = quantity + ' ใบ';
             document.getElementById('confirmFullPrice').textContent = totalFullPrice.toLocaleString() + ' บาท';
-
             const instRow = document.getElementById('confirmInstallmentRow');
             if (isInstallment) {
                 instRow.style.display = 'flex';
@@ -991,21 +901,18 @@
             } else {
                 instRow.style.display = 'none';
             }
-
             document.getElementById('confirmCurrentBalance').textContent = formatExactAmount(currentBalanceBig) + ' บาท';
             document.getElementById('confirmPayNow').textContent = payNowAmount.toLocaleString() + ' บาท';
             document.getElementById('confirmAfterBalance').textContent = formatExactAmount(afterBalanceBig) + ' บาท';
             document.getElementById('confirmActionBtn').textContent = isInstallment
                 ? `จ่ายงวดที่ 1 (${payNowAmount.toLocaleString()} บ.)`
                 : `ยืนยันจ่ายเต็ม (${payNowAmount.toLocaleString()} บ.)`;
-
             const errEl = document.getElementById('confirmError');
             if (currentBalanceBig < payNowBig) {
                 errEl.textContent = 'ยอดเงินคงเหลือไม่เพียงพอ กรุณาเติมเงินที่หน้าโปรไฟล์ก่อนครับ';
             } else {
                 errEl.textContent = '';
             }
-
             document.getElementById('confirmModal').classList.add('active');
         }
 
@@ -1017,20 +924,15 @@
 
         function confirmBooking() {
             if (!pendingBooking) return;
-
             const currentBalanceBig = getCurrentBalanceBigInt();
             const payNowBig = BigInt(pendingBooking.payNowAmount);
-
             if (currentBalanceBig < payNowBig) {
                 document.getElementById('confirmError').textContent = 'ยอดเงินคงเหลือไม่เพียงพอ กรุณาเติมเงินที่หน้าโปรไฟล์ก่อนครับ';
                 return;
             }
-
-            // หักเงินในระบบทันทีและอัปเดตยอดคงเหลือตามเลขจริงเป๊ะ
+            // หักเงินในระบบทันทีและอัปเดตยอดคงเหลือตามบัญชีผู้ใช้จริง
             const newBalanceBig = setCurrentBalanceBigInt(currentBalanceBig - payNowBig);
-
             document.getElementById('confirmModal').classList.remove('active');
-
             const isInstallment = pendingBooking.mode === 'installment';
             const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
             const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
@@ -1053,7 +955,6 @@
             };
             bookings.push(newRecord);
             localStorage.setItem('bookings', JSON.stringify(bookings));
-
             document.getElementById('successModalTitle').textContent = isInstallment
                 ? 'จองและหักเงินงวดที่ 1 สำเร็จ!'
                 : 'ซื้อบัตรราคาเต็มสำเร็จ!';
@@ -1062,7 +963,6 @@
             document.getElementById('modalZone').textContent = 'โซน ' + pendingBooking.zone;
             document.getElementById('modalQty').textContent = pendingBooking.quantity + ' ใบ';
             document.getElementById('modalPaidNow').textContent = pendingBooking.payNowAmount.toLocaleString() + ' บาท';
-
             const remInstRow = document.getElementById('modalRemainingInstallmentRow');
             if (isInstallment) {
                 remInstRow.style.display = 'flex';
@@ -1071,9 +971,7 @@
             } else {
                 remInstRow.style.display = 'none';
             }
-
             document.getElementById('modalRemainingBalance').textContent = formatExactAmount(newBalanceBig) + ' บาท';
-
             document.getElementById('successModal').classList.add('active');
             pendingBooking = null;
         }
@@ -1082,6 +980,5 @@
             document.getElementById('successModal').classList.remove('active');
         }
     </script>
-
 </body>
 </html>
