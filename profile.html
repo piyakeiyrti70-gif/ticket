@@ -1,1264 +1,1292 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>โปรไฟล์ของฉัน - CONCERT TICKET</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Kanit', sans-serif;
-        }
-        body {
-            background: radial-gradient(circle at top, #1d183b 0%, #0b0918 100%);
-            color: #ffffff;
-            min-height: 100vh;
-            padding-bottom: 60px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-        .back-link {
-            width: 44px;
-            height: 44px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(139, 92, 246, 0.16));
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            color: #00e5ff;
-            text-decoration: none;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-        }
-        .back-link:hover {
-            color: #ffffff;
-            border-color: #00e5ff;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(0, 229, 255, 0.32);
-        }
-        .back-link svg {
-            transition: transform 0.25s ease;
-        }
-        .back-link:hover svg {
-            transform: translateX(-3px);
-        }
-        .profile-card {
-            background: linear-gradient(145deg, #1b1736, #120f26);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 36px 24px;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-            margin-bottom: 28px;
-        }
-        .avatar-wrapper {
-            position: relative;
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 16px;
-        }
-        .profile-avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00c6ff, #0072ff);
-            border: 3px solid rgba(0, 229, 255, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.4rem;
-            font-weight: 700;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0, 198, 255, 0.35);
-        }
-        .profile-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-        }
-        .pencil-edit-btn {
-            position: absolute;
-            right: -2px;
-            bottom: -2px;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 2px solid #120f26;
-            background: linear-gradient(135deg, #00e5ff, #8b5cf6);
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .pencil-edit-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 6px 16px rgba(0, 229, 255, 0.5);
-        }
-        .profile-name {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .profile-meta {
-            color: #cbd5e1;
-            font-size: 0.96rem;
-            margin-bottom: 24px;
-        }
-        .profile-edit-panel {
-            display: none;
-            max-width: 440px;
-            margin: 0 auto 22px;
-            background: rgba(13, 11, 30, 0.9);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            border-radius: 18px;
-            padding: 18px;
-            text-align: left;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-        }
-        .profile-edit-panel.show {
-            display: block;
-            animation: fadeIn 0.2s ease;
-        }
-        .edit-panel-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #00e5ff;
-            margin-bottom: 12px;
-        }
-        .gallery-pick-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-        .gallery-pick-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(139, 92, 246, 0.22);
-            border: 1px solid rgba(139, 92, 246, 0.5);
-            color: #f3e8ff;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .gallery-pick-btn:hover {
-            background: rgba(139, 92, 246, 0.36);
-        }
-        .gallery-file-status {
-            font-size: 0.82rem;
-            color: #00e676;
-        }
-        .contact-edit-field {
-            margin-bottom: 10px;
-        }
-        .contact-edit-field label {
-            display: block;
-            font-size: 0.82rem;
-            color: #9ca3af;
-            margin-bottom: 4px;
-        }
-        .contact-edit-input {
-            width: 100%;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: #181430;
-            color: #ffffff;
-            font-size: 0.92rem;
-            outline: none;
-        }
-        .contact-edit-input:focus {
-            border-color: #00e5ff;
-        }
-        .contact-edit-btns {
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-            margin-top: 12px;
-        }
-        .save-contact-btn {
-            padding: 8px 18px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #00b09b, #00e676);
-            color: #0b0918;
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .cancel-contact-btn {
-            padding: 8px 14px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            background: transparent;
-            color: #cbd5e1;
-            font-size: 0.88rem;
-            cursor: pointer;
-        }
-        .balance-box {
-            display: inline-block;
-            background: rgba(13, 11, 30, 0.92);
-            border: 1px solid rgba(0, 230, 118, 0.35);
-            border-radius: 18px;
-            padding: 16px 38px;
-            max-width: 100%;
-        }
-        .balance-label {
-            font-size: 0.85rem;
-            color: #9ca3af;
-            margin-bottom: 4px;
-        }
-        .balance-amount {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #00e676;
-            word-break: break-all;
-        }
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 14px;
-            background: rgba(24, 20, 48, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 18px;
-            padding: 14px 20px;
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .section-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .ticket-count-badge {
-            background: linear-gradient(90deg, #ff2a85, #9c27b0);
-            padding: 4px 13px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-        .toggle-history-btn {
-            background: rgba(0, 229, 255, 0.12);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            color: #00e5ff;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.25s;
-        }
-        .toggle-history-btn:hover {
-            background: rgba(0, 229, 255, 0.22);
-            transform: translateY(-1px);
-        }
-        .chevron-icon {
-            display: inline-block;
-            transition: transform 0.3s ease;
-        }
-        .chevron-icon.rotated {
-            transform: rotate(180deg);
-        }
-        .collapsible-wrapper {
-            overflow: hidden;
-            max-height: 4000px;
-            opacity: 1;
-            transition: max-height 0.45s ease, opacity 0.3s ease, margin-bottom 0.35s ease;
-            margin-bottom: 28px;
-        }
-        .collapsible-wrapper.collapsed {
-            max-height: 0;
-            opacity: 0;
-            margin-bottom: 20px;
-            pointer-events: none;
-        }
-        .ticket-list {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-        .e-ticket {
-            display: flex;
-            background: #181430;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-            position: relative;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-        .e-ticket:hover {
-            transform: translateY(-3px);
-            border-color: rgba(0, 229, 255, 0.45);
-        }
-        .ticket-strip {
-            width: 12px;
-            background: linear-gradient(180deg, #ff2a85, #00e5ff);
-            flex-shrink: 0;
-        }
-        .ticket-main {
-            flex: 1;
-            padding: 20px 24px;
-            border-right: 2px dashed rgba(255, 255, 255, 0.16);
-            position: relative;
-        }
-        .ticket-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-        .ticket-code {
-            font-size: 0.8rem;
-            color: #00e5ff;
-            background: rgba(0, 229, 255, 0.1);
-            padding: 3px 10px;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-        .mode-tag-full {
-            font-size: 0.78rem;
-            color: #00e676;
-            background: rgba(0, 230, 118, 0.14);
-            border: 1px solid rgba(0, 230, 118, 0.35);
-            padding: 3px 10px;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-        .mode-tag-inst {
-            font-size: 0.78rem;
-            color: #f0abfc;
-            background: rgba(139, 92, 246, 0.2);
-            border: 1px solid rgba(217, 70, 239, 0.4);
-            padding: 3px 10px;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-        .ticket-concert {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 10px;
-        }
-        .ticket-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .badge-item {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 4px 12px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            color: #e5e7eb;
-        }
-        .badge-item strong { color: #ff7ae6; }
-        .installment-progress-text {
-            font-size: 0.88rem;
-            color: #fde68a;
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-        .ticket-date { font-size: 0.82rem; color: #9ca3af; }
-        .pay-next-btn {
-            margin-top: 10px;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #ff2a85, #8b5cf6);
-            color: #ffffff;
-            font-size: 0.86rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .pay-next-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(255, 42, 133, 0.35);
-        }
-        .ticket-side {
-            min-width: 185px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: rgba(255, 255, 255, 0.02);
-        }
-        .side-label { font-size: 0.78rem; color: #9ca3af; margin-bottom: 2px; }
-        .side-price { font-size: 1.25rem; font-weight: 700; color: #ffea00; margin-bottom: 6px; }
-        .side-sub { font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; }
-        .empty-state {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px dashed rgba(255, 255, 255, 0.15);
-            border-radius: 18px;
-            padding: 40px 20px;
-            text-align: center;
-            color: #9ca3af;
-        }
-        .panel-card {
-            background: #181430;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-        }
-        .panel-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .topup-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .topup-input {
-            flex: 1;
-            min-width: 185px;
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: #100d24;
-            color: #ffffff;
-            font-size: 1rem;
-            outline: none;
-        }
-        .topup-input:focus { border-color: #00e676; }
-        .topup-btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(90deg, #00b09b, #00e676);
-            color: #0b0918;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .topup-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
-        }
-        .status-msg {
-            margin-top: 12px;
-            font-size: 0.92rem;
-            min-height: 20px;
-            color: #00e676;
-        }
-        .bottom-logout-wrap {
-            margin-top: 26px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .logout-btn {
-            background: rgba(255, 42, 133, 0.16);
-            color: #ff6b9d;
-            border: 1px solid rgba(255, 42, 133, 0.45);
-            padding: 11px 28px;
-            min-width: 165px;
-            border-radius: 14px;
-            font-size: 0.98rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.25s ease;
-        }
-        .logout-btn:hover {
-            background: linear-gradient(90deg, #ff2a85, #e11d48);
-            color: #ffffff;
-            border-color: transparent;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
-        }
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 7, 20, 0.85);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-            padding: 20px;
-        }
-        .modal-overlay.active {
-            display: flex;
-            animation: fadeIn 0.25s ease;
-        }
-        .qr-modal-box {
-            background: linear-gradient(145deg, #231e46, #14112b);
-            position: relative;
-            border-radius: 24px;
-            padding: 28px 24px;
-            max-width: 400px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            margin: 0 auto;
-            box-shadow: 0 20px 50px rgba(0, 229, 255, 0.3);
-            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .qr-modal-box::before {
-            content: "";
-            position: absolute;
-            inset: -2px;
-            border-radius: 26px;
-            background: linear-gradient(135deg, #00e5ff, #00e676, #8b5cf6, #ff2a85);
-            z-index: -1;
-        }
-        .qr-title {
-            width: 100%;
-            font-size: 1.4rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, #00e5ff, #00e676);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 6px;
-            text-align: center;
-        }
-        .qr-subtitle {
-            width: 100%;
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            margin-bottom: 14px;
-            text-align: center;
-        }
-        .qr-amount-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-            background: rgba(255, 234, 0, 0.1);
-            border: 1px solid rgba(255, 234, 0, 0.4);
-            border-radius: 16px;
-            padding: 8px 24px;
-        }
-        .qr-amount-label {
-            font-size: 0.78rem;
-            color: #fde68a;
-            margin-bottom: 2px;
-        }
-        .qr-amount-badge {
-            color: #ffea00;
-            font-size: 1.35rem;
-            font-weight: 700;
-            line-height: 1.2;
-            text-align: center;
-        }
-        .qr-frame {
-            background: #ffffff;
-            padding: 14px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-        .qr-frame img {
-            width: 190px;
-            height: 190px;
-            display: block;
-            margin: 0 auto;
-        }
-        .qr-ref {
-            width: 100%;
-            font-size: 0.82rem;
-            color: #9ca3af;
-            margin-bottom: 6px;
-            text-align: center;
-        }
-        .qr-timer {
-            width: 100%;
-            font-size: 0.92rem;
-            color: #ff7ae6;
-            font-weight: 600;
-            margin-bottom: 14px;
-            text-align: center;
-        }
-        .verify-status {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 0.88rem;
-            color: #00e5ff;
-            margin-bottom: 16px;
-            min-height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .qr-btn-group {
-            width: 100%;
-            display: flex;
-            gap: 10px;
-        }
-        .btn-qr-cancel {
-            flex: 1;
-            padding: 11px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(255, 65, 108, 0.15);
-            color: #ff6b8b;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-qr-cancel:hover {
-            background: rgba(255, 65, 108, 0.3);
-            color: #fff;
-        }
-        .btn-qr-verify {
-            flex: 1.5;
-            padding: 11px;
-            border-radius: 12px;
-            border: none;
-            background: linear-gradient(90deg, #00b09b, #00e676);
-            color: #0b0918;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 230, 118, 0.35);
-            transition: 0.2s;
-        }
-        .btn-qr-verify:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes popUp {
-            from { transform: scale(0.82); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-        @media (max-width: 650px) {
-            .e-ticket { flex-direction: column; }
-            .ticket-strip { width: 100%; height: 8px; }
-            .ticket-main {
-                border-right: none;
-                border-bottom: 2px dashed rgba(255, 255, 255, 0.16);
-            }
-            .ticket-side {
-                flex-direction: row;
-                justify-content: space-between;
-                min-width: auto;
-                padding: 14px 24px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โปรไฟล์ของฉัน - CONCERT TICKET</title>
+<link href="https://fonts.googleapis.com/css?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Kanit', sans-serif;
+}
+body {
+  background: radial-gradient(circle at top, #1d183b 0%, #0b0918 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+.top-bar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.back-link {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(139, 92, 246, 0.16));
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: #00e5ff;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+.back-link:hover {
+  color: #ffffff;
+  border-color: #00e5ff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 229, 255, 0.32);
+}
+.back-link svg {
+  transition: transform 0.25s ease;
+}
+.back-link:hover svg {
+  transform: translateX(-3px);
+}
+.profile-card {
+  background: linear-gradient(145deg, #1b1736, #120f26);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+  margin-bottom: 28px;
+}
+.avatar-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 16px;
+}
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: 3px solid rgba(0, 229, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 198, 255, 0.35);
+}
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.pencil-edit-btn {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #120f26;
+  background: linear-gradient(135deg, #00e5ff, #8b5cf6);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pencil-edit-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 229, 255, 0.5);
+}
+.profile-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.profile-meta {
+  color: #cbd5e1;
+  font-size: 0.96rem;
+  margin-bottom: 24px;
+}
+.profile-edit-panel {
+  display: none;
+  max-width: 440px;
+  margin: 0 auto 22px;
+  background: rgba(13, 11, 30, 0.9);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+.profile-edit-panel.show {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+.edit-panel-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #00e5ff;
+  margin-bottom: 12px;
+}
+.gallery-pick-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.gallery-pick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(139, 92, 246, 0.22);
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  color: #f3e8ff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.gallery-pick-btn:hover {
+  background: rgba(139, 92, 246, 0.36);
+}
+.gallery-file-status {
+  font-size: 0.82rem;
+  color: #00e676;
+}
+.contact-edit-field {
+  margin-bottom: 10px;
+}
+.contact-edit-field label {
+  display: block;
+  font-size: 0.82rem;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+.contact-edit-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #181430;
+  color: #ffffff;
+  font-size: 0.92rem;
+  outline: none;
+}
+.contact-edit-input:focus {
+  border-color: #00e5ff;
+}
+.contact-edit-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.save-contact-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00b09b, #00e676);
+  color: #0b0918;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cancel-contact-btn {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.balance-box {
+  display: inline-block;
+  background: rgba(13, 11, 30, 0.92);
+  border: 1px solid rgba(0, 230, 118, 0.35);
+  border-radius: 18px;
+  padding: 16px 38px;
+  max-width: 100%;
+}
+.balance-label {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+.balance-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #00e676;
+  word-break: break-all;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  background: rgba(24, 20, 48, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 14px 20px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ticket-count-badge {
+  background: linear-gradient(90deg, #ff2a85, #9c27b0);
+  padding: 4px 13px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.toggle-history-btn {
+  background: rgba(0, 229, 255, 0.12);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: #00e5ff;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.25s;
+}
+.toggle-history-btn:hover {
+  background: rgba(0, 229, 255, 0.22);
+  transform: translateY(-1px);
+}
+.chevron-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.chevron-icon.rotated {
+  transform: rotate(180deg);
+}
+.collapsible-wrapper {
+  overflow: hidden;
+  max-height: 4000px;
+  opacity: 1;
+  transition: max-height 0.45s ease, opacity 0.3s ease, margin-bottom 0.35s ease;
+  margin-bottom: 28px;
+}
+.collapsible-wrapper.collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 20px;
+  pointer-events: none;
+}
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.e-ticket {
+  display: flex;
+  background: #181430;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.e-ticket:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 229, 255, 0.45);
+}
+.ticket-strip {
+  width: 12px;
+  background: linear-gradient(180deg, #ff2a85, #00e5ff);
+  flex-shrink: 0;
+}
+.ticket-main {
+  flex: 1;
+  padding: 20px 24px;
+  border-right: 2px dashed rgba(255, 255, 255, 0.16);
+  position: relative;
+}
+.ticket-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.ticket-code {
+  font-size: 0.8rem;
+  color: #00e5ff;
+  background: rgba(0, 229, 255, 0.1);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.mode-tag-full {
+  font-size: 0.78rem;
+  color: #00e676;
+  background: rgba(0, 230, 118, 0.14);
+  border: 1px solid rgba(0, 230, 118, 0.35);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.mode-tag-inst {
+  font-size: 0.78rem;
+  color: #f0abfc;
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(217, 70, 239, 0.4);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.ticket-concert {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+.ticket-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.badge-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: #e5e7eb;
+}
+.badge-item strong { color: #ff7ae6; }
+.installment-progress-text {
+  font-size: 0.88rem;
+  color: #fde68a;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.ticket-date { font-size: 0.82rem; color: #9ca3af; }
+.pay-next-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff2a85, #8b5cf6);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.pay-next-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(255, 42, 133, 0.35);
+}
+.ticket-side {
+  min-width: 185px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+}
+.side-label { font-size: 0.78rem; color: #9ca3af; margin-bottom: 2px; }
+.side-price { font-size: 1.25rem; font-weight: 700; color: #ffea00; margin-bottom: 6px; }
+.side-sub { font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; }
+.empty-state {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #9ca3af;
+}
+.panel-card {
+  background: #181430;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.panel-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topup-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topup-input {
+  flex: 1;
+  min-width: 185px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #100d24;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+}
+.topup-input:focus { border-color: #00e676; }
+.topup-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #00b09b, #00e676);
+  color: #0b0918;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.topup-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
+}
+.status-msg {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  min-height: 20px;
+  color: #00e676;
+}
+.bottom-logout-wrap {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.logout-btn {
+  background: rgba(255, 42, 133, 0.16);
+  color: #ff6b9d;
+  border: 1px solid rgba(255, 42, 133, 0.45);
+  padding: 11px 28px;
+  min-width: 165px;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+.logout-btn:hover {
+  background: linear-gradient(90deg, #ff2a85, #e11d48);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 7, 20, 0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+.modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+.qr-modal-box {
+  background: linear-gradient(145deg, #231e46, #14112b);
+  position: relative;
+  border-radius: 24px;
+  padding: 28px 24px;
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto;
+  box-shadow: 0 20px 50px rgba(0, 229, 255, 0.3);
+  animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.qr-modal-box::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #00e5ff, #00e676, #8b5cf6, #ff2a85);
+  z-index: -1;
+}
+.qr-title {
+  width: 100%;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00e5ff, #00e676);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+  text-align: center;
+}
+.qr-subtitle {
+  width: 100%;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.qr-amount-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  background: rgba(255, 234, 0, 0.1);
+  border: 1px solid rgba(255, 234, 0, 0.4);
+  border-radius: 16px;
+  padding: 8px 24px;
+}
+.qr-amount-label {
+  font-size: 0.78rem;
+  color: #fde68a;
+  margin-bottom: 2px;
+}
+.qr-amount-badge {
+  color: #ffea00;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.qr-frame {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+.qr-frame img {
+  width: 190px;
+  height: 190px;
+  display: block;
+  margin: 0 auto;
+}
+.qr-ref {
+  width: 100%;
+  font-size: 0.82rem;
+  color: #9ca3af;
+  margin-bottom: 6px;
+  text-align: center;
+}
+.qr-timer {
+  width: 100%;
+  font-size: 0.92rem;
+  color: #ff7ae6;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.verify-status {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  color: #00e5ff;
+  margin-bottom: 16px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.qr-btn-group {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+.btn-qr-cancel {
+  flex: 1;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 65, 108, 0.15);
+  color: #ff6b8b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-qr-cancel:hover {
+  background: rgba(255, 65, 108, 0.3);
+  color: #fff;
+}
+.btn-qr-verify {
+  flex: 1.5;
+  padding: 11px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #00b09b, #00e676);
+  color: #0b0918;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 230, 118, 0.35);
+  transition: 0.2s;
+}
+.btn-qr-verify:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popUp {
+  from { transform: scale(0.82); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (max-width: 650px) {
+  .e-ticket { flex-direction: column; }
+  .ticket-strip { width: 100%; height: 8px; }
+  .ticket-main {
+    border-right: none;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.16);
+  }
+  .ticket-side {
+    flex-direction: row;
+    justify-content: space-between;
+    min-width: auto;
+    padding: 14px 24px;
+  }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="top-bar">
-            <a href="app.html" class="back-link" title="ย้อนกลับ" aria-label="ย้อนกลับ">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-            </a>
-        </div>
-        <div class="profile-card">
-            <div class="avatar-wrapper">
-                <div class="profile-avatar" id="profileAvatar">U</div>
-                <button type="button" class="pencil-edit-btn" title="แก้ไขโปรไฟล์" aria-label="แก้ไขโปรไฟล์" onclick="toggleProfileEdit()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 20h9"></path>
-                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="profile-name" id="profileName">ผู้ใช้งาน</div>
-            <div class="profile-meta" id="profileMeta">อีเมล: - | เบอร์โทร: -</div>
-            <div class="profile-edit-panel" id="profileEditPanel">
-                <div class="edit-panel-title">แก้ไขข้อมูลโปรไฟล์</div>
-                <div class="gallery-pick-row">
-                    <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="handleGalleryChange(event)">
-                    <button type="button" class="gallery-pick-btn" onclick="document.getElementById('galleryInput').click()">
-                        เลือกรูปภาพจากคลัง
-                    </button>
-                    <span class="gallery-file-status" id="galleryFileStatus"></span>
-                </div>
-                <div class="contact-edit-field">
-                    <label for="editPhoneInput">เบอร์โทรศัพท์</label>
-                    <input type="tel" id="editPhoneInput" class="contact-edit-input" placeholder="กรอกเบอร์โทรศัพท์">
-                </div>
-                <div class="contact-edit-field">
-                    <label for="editEmailInput">อีเมล</label>
-                    <input type="email" id="editEmailInput" class="contact-edit-input" placeholder="กรอกอีเมล">
-                </div>
-                <div class="contact-edit-btns">
-                    <button type="button" class="cancel-contact-btn" onclick="toggleProfileEdit(false)">ยกเลิก</button>
-                    <button type="button" class="save-contact-btn" onclick="saveProfileEdit()">บันทึก</button>
-                </div>
-            </div>
-            <div class="balance-box">
-                <div class="balance-label">จำนวนเงินคงเหลือ</div>
-                <div class="balance-amount" id="balanceAmount">0 ฿</div>
-            </div>
-        </div>
+<div class="container">
+  <div class="top-bar">
+    <a href="app.html" class="back-link" title="ย้อนกลับ" aria-label="ย้อนกลับ">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </a>
+  </div>
 
-        <div class="section-header">
-            <div class="header-left">
-                <h2 class="section-title">ประวัติการจองบัตร (E-Ticket)</h2>
-                <span class="ticket-count-badge" id="ticketCountBadge">0 รายการ</span>
-            </div>
-            <button type="button" class="toggle-history-btn" id="toggleHistoryBtn" onclick="toggleHistory()">
-                <span id="toggleHistoryText">ดูรายการ</span>
-                <span class="chevron-icon rotated" id="toggleChevron">▲</span>
-            </button>
-        </div>
-        <div class="collapsible-wrapper collapsed" id="historyWrapper">
-            <div class="ticket-list" id="ticketList"></div>
-        </div>
+  <div class="profile-card">
+    <div class="avatar-wrapper">
+      <div class="profile-avatar" id="profileAvatar">U</div>
+      <button type="button" class="pencil-edit-btn" title="แก้ไขโปรไฟล์" aria-label="แก้ไขโปรไฟล์" onclick="toggleProfileEdit()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="profile-name" id="profileName">ผู้ใช้งาน</div>
+    <div class="profile-meta" id="profileMeta">อีเมล: - | เบอร์โทร: -</div>
 
-        <div class="panel-card">
-            <div class="panel-title">💳 ระบบเติมเงินผ่าน QR Code</div>
-            <div class="topup-row">
-                <input type="number" id="topupAmount" class="topup-input" placeholder="ระบุจำนวนเงินที่ต้องการเติม (บาท)" min="1" step="1">
-                <button type="button" class="topup-btn" onclick="openQrFromInput()">สร้าง QR Code เติมเงิน</button>
-            </div>
-            <div class="status-msg" id="topupMsg"></div>
-        </div>
-
-        <div class="bottom-logout-wrap">
-            <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
-        </div>
+    <div class="profile-edit-panel" id="profileEditPanel">
+      <div class="edit-panel-title">แก้ไขข้อมูลโปรไฟล์</div>
+      <div class="gallery-pick-row">
+        <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="handleGalleryChange(event)">
+        <button type="button" class="gallery-pick-btn" onclick="document.getElementById('galleryInput').click()">
+          เลือกรูปภาพจากคลัง
+        </button>
+        <span class="gallery-file-status" id="galleryFileStatus"></span>
+      </div>
+      <div class="contact-edit-field">
+        <label for="editPhoneInput">เบอร์โทรศัพท์</label>
+        <input type="tel" id="editPhoneInput" class="contact-edit-input" placeholder="กรอกเบอร์โทรศัพท์">
+      </div>
+      <div class="contact-edit-field">
+        <label for="editEmailInput">อีเมล</label>
+        <input type="email" id="editEmailInput" class="contact-edit-input" placeholder="กรอกอีเมล">
+      </div>
+      <div class="contact-edit-btns">
+        <button type="button" class="cancel-contact-btn" onclick="toggleProfileEdit(false)">ยกเลิก</button>
+        <button type="button" class="save-contact-btn" onclick="saveProfileEdit()">บันทึก</button>
+      </div>
     </div>
 
-    <div class="modal-overlay" id="qrModal">
-        <div class="qr-modal-box">
-            <div class="qr-title">สแกน QR Code เพื่อเติมเงิน</div>
-            <div class="qr-subtitle">สแกนผ่านแอปธนาคารหรือ PromptPay</div>
-            <div class="qr-amount-box">
-                <div class="qr-amount-label">ยอดเงินที่ต้องชำระ</div>
-                <div class="qr-amount-badge" id="qrAmountDisplay">0 บาท</div>
-            </div>
-            <div class="qr-frame">
-                <img id="qrImage" src="" alt="QR Code เติมเงิน">
-            </div>
-            <div class="qr-ref" id="qrRefCode">รหัสอ้างอิง: -</div>
-            <div class="qr-timer" id="qrCountdown">กรุณาชำระภายใน 05:00 นาที</div>
-            <div class="verify-status" id="verifyStatusBox">
-                รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง
-            </div>
-            <div class="qr-btn-group">
-                <button type="button" class="btn-qr-cancel" onclick="closeQrModal()">ยกเลิก</button>
-                <button type="button" class="btn-qr-verify" id="verifyPayBtn" onclick="verifyTopupPayment()">ตรวจสอบยอดเงินเข้า</button>
-            </div>
-        </div>
+    <div class="balance-box">
+      <div class="balance-label">จำนวนเงินคงเหลือ</div>
+      <div class="balance-amount" id="balanceAmount">0 บาท</div>
     </div>
+  </div>
 
-    <script>
-        // ใส่ URL Backend จริงของคุณเมื่อเชื่อม Webhook/ระบบตรวจเงินเข้าบัญชีแล้ว
-        const CHECK_PAYMENT_API = '';
+  <div class="section-header">
+    <div class="header-left">
+      <h2 class="section-title">ประวัติการจองบัตร (E-Ticket)</h2>
+      <span class="ticket-count-badge" id="ticketCountBadge">0 รายการ</span>
+    </div>
+    <button type="button" class="toggle-history-btn" id="toggleHistoryBtn" onclick="toggleHistory()">
+      <span id="toggleHistoryText">ดูรายการ</span>
+      <span class="chevron-icon rotated" id="toggleChevron">▲</span>
+    </button>
+  </div>
 
-        let isHistoryOpen = false;
-        let pendingTopup = null;
-        let qrTimerInterval = null;
-        let isVerifying = false;
-        let pendingAvatarDataUrl = null;
+  <div class="collapsible-wrapper collapsed" id="historyWrapper">
+    <div class="ticket-list" id="ticketList"></div>
+  </div>
 
-        function getActiveUserKey() {
-            return (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user').trim().toLowerCase();
-        }
+  <div class="panel-card">
+    <div class="panel-title">ระบบเติมเงินผ่าน QR Code</div>
+    <div class="topup-row">
+      <input type="number" id="topupAmount" class="topup-input" placeholder="ระบุจำนวนเงินที่ต้องการเติม (บาท)" min="1" step="1">
+      <button type="button" class="topup-btn" onclick="openQrFromInput()">สร้าง QR Code เติมเงิน</button>
+    </div>
+    <div class="status-msg" id="topupMsg"></div>
+  </div>
 
-        function parseSafeBigInt(raw, fallbackStr = '0') {
-            if (raw === null || raw === undefined) return BigInt(fallbackStr);
-            const cleaned = String(raw).replace(/[^0-9-]/g, '');
-            if (!cleaned || cleaned === '-') return BigInt(fallbackStr);
-            try {
-                return BigInt(cleaned);
-            } catch (e) {
-                return BigInt(fallbackStr);
-            }
-        }
+  <div class="bottom-logout-wrap">
+    <button type="button" class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+  </div>
+</div>
 
-        function formatExactAmount(bigVal) {
-            const str = BigInt(bigVal).toString();
-            return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        }
+<div class="modal-overlay" id="qrModal">
+  <div class="qr-modal-box">
+    <div class="qr-title">สแกน QR Code เพื่อเติมเงิน</div>
+    <div class="qr-subtitle">สแกนผ่านแอปธนาคารหรือ PromptPay</div>
+    <div class="qr-amount-box">
+      <div class="qr-amount-label">ยอดเงินที่ต้องชำระ</div>
+      <div class="qr-amount-badge" id="qrAmountDisplay">0 บาท</div>
+    </div>
+    <div class="qr-frame">
+      <img id="qrImage" src="" alt="QR Code เติมเงิน">
+    </div>
+    <div class="qr-ref" id="qrRefCode">รหัสอ้างอิง: -</div>
+    <div class="qr-timer" id="qrCountdown">กรุณาชำระภายใน 05:00 นาที</div>
+    <div class="verify-status" id="verifyStatusBox">
+      รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง
+    </div>
+    <div class="qr-btn-group">
+      <button type="button" class="btn-qr-cancel" onclick="closeQrModal()">ยกเลิก</button>
+      <button type="button" class="btn-qr-verify" id="verifyPayBtn" onclick="verifyTopupPayment()">ตรวจสอบยอดเงินเข้า</button>
+    </div>
+  </div>
+</div>
 
-        function getCurrentBalanceBigInt() {
-            const userKey = getActiveUserKey();
-            const perUserKey = 'balance_' + userKey;
-            const raw = localStorage.getItem(perUserKey);
-            if (raw === null) {
-                localStorage.setItem(perUserKey, '0');
-                localStorage.setItem('balance', '0');
-                return 0n;
-            }
-            const val = parseSafeBigInt(raw, '0');
-            const normalized = val < 0n ? 0n : val;
-            localStorage.setItem(perUserKey, normalized.toString());
-            localStorage.setItem('balance', normalized.toString());
-            return normalized;
-        }
+<script>
+const BACKEND_URL = 'https://ticket-backend-2y2h.onrender.com';
+const CHECK_PAYMENT_API = `${BACKEND_URL}/api/check-payment`;
 
-        function setCurrentBalanceBigInt(bigAmount) {
-            const userKey = getActiveUserKey();
-            const safeBig = BigInt(bigAmount) < 0n ? 0n : BigInt(bigAmount);
-            localStorage.setItem('balance_' + userKey, safeBig.toString());
-            localStorage.setItem('balance', safeBig.toString());
-            updateBalanceDisplay();
-            return safeBig;
-        }
+let isHistoryOpen = false;
+let pendingTopup = null;
+let qrTimerInterval = null;
+let isVerifying = false;
+let pendingAvatarDataUrl = null;
 
-        function updateBalanceDisplay() {
-            const bal = getCurrentBalanceBigInt();
-            document.getElementById('balanceAmount').textContent = formatExactAmount(bal) + ' ฿';
-        }
+function getActiveUserKey() {
+  return (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user')
+    .trim()
+    .toLowerCase();
+}
 
-        function requireAuth() {
-            const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser');
-            if (!activeUser) {
-                window.location.replace('index.html');
-                return false;
-            }
-            return true;
-        }
+function parseSafeBigInt(raw, fallbackStr = '0') {
+  if (raw === null || raw === undefined) return BigInt(fallbackStr);
+  const cleaned = String(raw).replace(/[^0-9-]/g, '');
+  if (!cleaned || cleaned === '-') return BigInt(fallbackStr);
+  try {
+    return BigInt(cleaned);
+  } catch (e) {
+    return BigInt(fallbackStr);
+  }
+}
 
-        function logout() {
-            localStorage.removeItem('authUser');
-            localStorage.removeItem('currentUser');
-            localStorage.removeItem('username');
-            sessionStorage.clear();
-            window.location.replace('index.html');
-        }
+function formatExactAmount(bigVal) {
+  const str = BigInt(bigVal).toString();
+  return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
 
-        function getAvatarKey(username) {
-            return 'avatar_' + (username || 'user').trim().toLowerCase();
-        }
+function getCurrentBalanceBigInt() {
+  const userKey = getActiveUserKey();
+  const perUserKey = 'balance_' + userKey;
+  const raw = localStorage.getItem(perUserKey);
+  if (raw === null) {
+    localStorage.setItem(perUserKey, '0');
+    localStorage.setItem('balance', '0');
+    return 0n;
+  }
+  const val = parseSafeBigInt(raw, '0');
+  const normalized = val < 0n ? 0n : val;
+  localStorage.setItem(perUserKey, normalized.toString());
+  localStorage.setItem('balance', normalized.toString());
+  return normalized;
+}
 
-        function renderAvatarDisplay(username) {
-            const avatarEl = document.getElementById('profileAvatar');
-            const savedDataUrl = pendingAvatarDataUrl ||
-                localStorage.getItem(getAvatarKey(username)) ||
-                localStorage.getItem('profileAvatar');
-            if (savedDataUrl) {
-                avatarEl.innerHTML = `<img src="${savedDataUrl}" alt="รูปโปรไฟล์">`;
-            } else {
-                avatarEl.textContent = (username || 'U').charAt(0).toUpperCase();
-            }
-        }
+function setCurrentBalanceBigInt(bigAmount) {
+  const userKey = getActiveUserKey();
+  const safeBig = BigInt(bigAmount) < 0n ? 0n : BigInt(bigAmount);
+  localStorage.setItem('balance_' + userKey, safeBig.toString());
+  localStorage.setItem('balance', safeBig.toString());
+  updateBalanceDisplay();
+  return safeBig;
+}
 
-        function handleGalleryChange(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                alert('กรุณาเลือกไฟล์รูปภาพเท่านั้นครับ');
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                pendingAvatarDataUrl = e.target.result;
-                document.getElementById('galleryFileStatus').textContent = '✓ เลือกรูปแล้ว (' + file.name + ')';
-                const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
-                renderAvatarDisplay(savedUser);
-            };
-            reader.readAsDataURL(file);
-        }
+function updateBalanceDisplay() {
+  const bal = getCurrentBalanceBigInt();
+  document.getElementById('balanceAmount').textContent = formatExactAmount(bal) + ' บาท';
+}
 
-        function toggleProfileEdit(forceState) {
-            const panel = document.getElementById('profileEditPanel');
-            const nextState = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('show');
-            const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
-            if (nextState) {
-                const contact = findUserContact(savedUser);
-                document.getElementById('editPhoneInput').value = contact.phone !== '-' ? contact.phone : '';
-                document.getElementById('editEmailInput').value = contact.email !== '-' ? contact.email : '';
-                document.getElementById('galleryFileStatus').textContent = '';
-                pendingAvatarDataUrl = null;
-                panel.classList.add('show');
-            } else {
-                pendingAvatarDataUrl = null;
-                renderAvatarDisplay(savedUser);
-                panel.classList.remove('show');
-            }
-        }
+function requireAuth() {
+  const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser');
+  if (!activeUser) {
+    window.location.replace('index.html');
+    return false;
+  }
+  return true;
+}
 
-        function saveProfileEdit() {
-            const savedUser = (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน').trim();
-            const key = savedUser.toLowerCase();
-            const phone = (document.getElementById('editPhoneInput').value || '').trim() || '-';
-            const email = (document.getElementById('editEmailInput').value || '').trim() || '-';
-            if (pendingAvatarDataUrl) {
-                localStorage.setItem(getAvatarKey(savedUser), pendingAvatarDataUrl);
-                localStorage.setItem('profileAvatar', pendingAvatarDataUrl);
-                pendingAvatarDataUrl = null;
-            }
-            const contactObj = { username: savedUser, email, phone };
-            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
-            map[key] = contactObj;
-            localStorage.setItem('userContactsMap', JSON.stringify(map));
-            localStorage.setItem('profile_' + key, JSON.stringify(contactObj));
-            localStorage.setItem('userEmail', email);
-            localStorage.setItem('userPhone', phone);
+function logout() {
+  localStorage.removeItem('authUser');
+  localStorage.removeItem('currentUser');
+  localStorage.removeItem('username');
+  sessionStorage.clear();
+  window.location.replace('index.html');
+}
 
-            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-            const idx = users.findIndex(u => (u.username || '').trim().toLowerCase() === key);
-            if (idx !== -1) {
-                users[idx].email = email;
-                users[idx].phone = phone;
-                localStorage.setItem('registeredUsers', JSON.stringify(users));
-            }
-            document.getElementById('profileEditPanel').classList.remove('show');
-            renderBookings(true);
-        }
+function getAvatarKey(username) {
+  return 'avatar_' + (username || 'user').trim().toLowerCase();
+}
 
-        function applyHistoryCollapseState() {
-            const wrapper = document.getElementById('historyWrapper');
-            const textEl = document.getElementById('toggleHistoryText');
-            const chevronEl = document.getElementById('toggleChevron');
-            if (isHistoryOpen) {
-                wrapper.classList.remove('collapsed');
-                textEl.textContent = 'ย่อรายการ';
-                chevronEl.classList.remove('rotated');
-            } else {
-                wrapper.classList.add('collapsed');
-                textEl.textContent = 'ดูรายการ';
-                chevronEl.classList.add('rotated');
-            }
-        }
+function renderAvatarDisplay(username) {
+  const avatarEl = document.getElementById('profileAvatar');
+  const savedDataUrl =
+    pendingAvatarDataUrl ||
+    localStorage.getItem(getAvatarKey(username)) ||
+    localStorage.getItem('profileAvatar');
+  if (savedDataUrl) {
+    avatarEl.innerHTML = `<img src="${savedDataUrl}" alt="รูปโปรไฟล์">`;
+  } else {
+    avatarEl.textContent = (username || 'U').charAt(0).toUpperCase();
+  }
+}
 
-        function toggleHistory() {
-            isHistoryOpen = !isHistoryOpen;
-            applyHistoryCollapseState();
-        }
+function handleGalleryChange(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    alert('กรุณาเลือกไฟล์รูปภาพเท่านั้นครับ');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    pendingAvatarDataUrl = e.target.result;
+    document.getElementById('galleryFileStatus').textContent = 'เลือกรูปแล้ว (' + file.name + ')';
+    const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
+    renderAvatarDisplay(savedUser);
+  };
+  reader.readAsDataURL(file);
+}
 
-        function openQrFromInput() {
-            const amount = Math.floor(Number(document.getElementById('topupAmount').value));
-            openQrModal(amount);
-        }
+function toggleProfileEdit(forceState) {
+  const panel = document.getElementById('profileEditPanel');
+  const nextState = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('show');
+  const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
+  if (nextState) {
+    const contact = findUserContact(savedUser);
+    document.getElementById('editPhoneInput').value = contact.phone !== '-' ? contact.phone : '';
+    document.getElementById('editEmailInput').value = contact.email !== '-' ? contact.email : '';
+    document.getElementById('galleryFileStatus').textContent = '';
+    pendingAvatarDataUrl = null;
+    panel.classList.add('show');
+  } else {
+    pendingAvatarDataUrl = null;
+    renderAvatarDisplay(savedUser);
+    panel.classList.remove('show');
+  }
+}
 
-        function openQrModal(amount) {
-            const msgEl = document.getElementById('topupMsg');
-            if (!amount || amount <= 0 || !Number.isFinite(amount)) {
-                msgEl.style.color = '#ff6b9d';
-                msgEl.textContent = 'กรุณาระบุจำนวนเงินที่ต้องการเติมให้ถูกต้องครับ';
-                return;
-            }
-            msgEl.textContent = '';
-            const refCode = 'TOPUP-' + Date.now().toString().slice(-6);
-            const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user';
-            pendingTopup = {
-                refCode,
-                amount,
-                user: activeUser,
-                verified: false,
-                expired: false
-            };
-            const qrPayload = encodeURIComponent(`LIVE-TICKET|REF:${refCode}|USER:${activeUser}|AMOUNT:${amount}`);
-            document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrPayload}`;
-            document.getElementById('qrAmountDisplay').textContent = amount.toLocaleString() + ' บาท';
-            document.getElementById('qrRefCode').textContent = 'รหัสอ้างอิง: ' + refCode;
+function saveProfileEdit() {
+  const savedUser = (localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน').trim();
+  const key = savedUser.toLowerCase();
+  const phone = (document.getElementById('editPhoneInput').value || '').trim() || '-';
+  const email = (document.getElementById('editEmailInput').value || '').trim() || '-';
 
-            const statusBox = document.getElementById('verifyStatusBox');
-            statusBox.style.color = '#00e5ff';
-            statusBox.textContent = 'รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง';
+  if (pendingAvatarDataUrl) {
+    localStorage.setItem(getAvatarKey(savedUser), pendingAvatarDataUrl);
+    localStorage.setItem('profileAvatar', pendingAvatarDataUrl);
+    pendingAvatarDataUrl = null;
+  }
 
-            const verifyBtn = document.getElementById('verifyPayBtn');
-            verifyBtn.disabled = false;
-            verifyBtn.textContent = 'ตรวจสอบยอดเงินเข้า';
+  const contactObj = { username: savedUser, email, phone };
+  const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+  map[key] = contactObj;
+  localStorage.setItem('userContactsMap', JSON.stringify(map));
+  localStorage.setItem('profile_' + key, JSON.stringify(contactObj));
+  localStorage.setItem('userEmail', email);
+  localStorage.setItem('userPhone', phone);
 
-            startQrTimer(300);
-            document.getElementById('qrModal').classList.add('active');
-        }
+  const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+  const idx = users.findIndex(u => (u.username || '').trim().toLowerCase() === key);
+  if (idx !== -1) {
+    users[idx].email = email;
+    users[idx].phone = phone;
+    localStorage.setItem('registeredUsers', JSON.stringify(users));
+  }
 
-        function startQrTimer(seconds) {
-            clearInterval(qrTimerInterval);
-            let remaining = seconds;
-            const timerEl = document.getElementById('qrCountdown');
-            function updateText() {
-                const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
-                const secs = String(remaining % 60).padStart(2, '0');
-                timerEl.textContent = `กรุณาชำระภายใน ${mins}:${secs} นาที`;
-            }
-            updateText();
-            qrTimerInterval = setInterval(() => {
-                remaining--;
-                if (remaining <= 0) {
-                    clearInterval(qrTimerInterval);
-                    timerEl.textContent = 'QR Code หมดอายุแล้ว กรุณากดสร้างใหม่';
-                    if (pendingTopup) pendingTopup.expired = true;
-                    document.getElementById('verifyPayBtn').disabled = true;
-                    const statusBox = document.getElementById('verifyStatusBox');
-                    statusBox.style.color = '#ff6b9d';
-                    statusBox.textContent = 'ไม่พบการชำระเงินภายในเวลาที่กำหนด';
-                    return;
-                }
-                updateText();
-            }, 1000);
-        }
+  document.getElementById('profileEditPanel').classList.remove('show');
+  renderBookings(true);
+}
 
-        async function verifyTopupPayment() {
-            if (!pendingTopup || isVerifying) return;
-            const statusBox = document.getElementById('verifyStatusBox');
-            const verifyBtn = document.getElementById('verifyPayBtn');
+function applyHistoryCollapseState() {
+  const wrapper = document.getElementById('historyWrapper');
+  const textEl = document.getElementById('toggleHistoryText');
+  const chevronEl = document.getElementById('toggleChevron');
+  if (isHistoryOpen) {
+    wrapper.classList.remove('collapsed');
+    textEl.textContent = 'ย่อรายการ';
+    chevronEl.classList.remove('rotated');
+  } else {
+    wrapper.classList.add('collapsed');
+    textEl.textContent = 'ดูรายการ';
+    chevronEl.classList.add('rotated');
+  }
+}
 
-            if (pendingTopup.expired) {
-                statusBox.style.color = '#ff6b9d';
-                statusBox.textContent = 'QR Code หมดอายุแล้ว กรุณาปิดและสร้างรายการใหม่ครับ';
-                return;
-            }
+function toggleHistory() {
+  isHistoryOpen = !isHistoryOpen;
+  applyHistoryCollapseState();
+}
 
-            if (!CHECK_PAYMENT_API) {
-                statusBox.style.color = '#ffea00';
-                statusBox.textContent = 'ยังไม่เชื่อมต่อ Backend ตรวจสอบเงินเข้าจริง ระบบจึงยังไม่บวกยอดเงิน';
-                return;
-            }
+function openQrFromInput() {
+  const amount = Math.floor(Number(document.getElementById('topupAmount').value));
+  openQrModal(amount);
+}
 
-            const completedRefs = JSON.parse(localStorage.getItem('completedTopupRefs') || '[]');
-            if (completedRefs.includes(pendingTopup.refCode) || pendingTopup.verified) {
-                statusBox.style.color = '#ff6b9d';
-                statusBox.textContent = 'รายการนี้ถูกตรวจสอบและเติมเงินเข้าระบบไปแล้วครับ';
-                return;
-            }
+async function openQrModal(amount) {
+  const msgEl = document.getElementById('topupMsg');
+  if (!amount || amount <= 0 || !Number.isFinite(amount)) {
+    msgEl.style.color = '#ff6b9d';
+    msgEl.textContent = 'กรุณาระบุจำนวนเงินที่ต้องการเติมให้ถูกต้องครับ';
+    return;
+  }
+  msgEl.textContent = '';
 
-            isVerifying = true;
-            verifyBtn.disabled = true;
-            verifyBtn.textContent = 'กำลังตรวจสอบ...';
-            statusBox.style.color = '#ffea00';
-            statusBox.textContent = `กำลังตรวจสอบยอดเงินเข้า ${pendingTopup.amount.toLocaleString()} บาท (${pendingTopup.refCode})...`;
+  const refCode = 'TOPUP-' + Date.now().toString().slice(-6);
+  const activeUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'user';
 
-            try {
-                const url = `${CHECK_PAYMENT_API}?ref=${encodeURIComponent(pendingTopup.refCode)}&amount=${pendingTopup.amount}&user=${encodeURIComponent(pendingTopup.user)}`;
-                const res = await fetch(url);
-                const data = await res.json();
+  pendingTopup = {
+    refCode,
+    amount,
+    user: activeUser,
+    verified: false,
+    expired: false
+  };
 
-                if (data && data.paid === true && Number(data.amount) === Number(pendingTopup.amount)) {
-                    completedRefs.push(pendingTopup.refCode);
-                    localStorage.setItem('completedTopupRefs', JSON.stringify(completedRefs));
-                    pendingTopup.verified = true;
+  const qrPayload = encodeURIComponent(`LIVE-TICKET|REF:${refCode}|USER:${activeUser}|AMOUNT:${amount}`);
+  document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrPayload}`;
+  document.getElementById('qrAmountDisplay').textContent = amount.toLocaleString() + ' บาท';
+  document.getElementById('qrRefCode').textContent = 'รหัสอ้างอิง: ' + refCode;
 
-                    const addedAmount = Math.floor(Number(pendingTopup.amount));
-                    setCurrentBalanceBigInt(getCurrentBalanceBigInt() + BigInt(addedAmount));
-                    localStorage.setItem('hasToppedUp_' + getActiveUserKey(), 'true');
+  const statusBox = document.getElementById('verifyStatusBox');
+  statusBox.style.color = '#00e5ff';
+  statusBox.textContent = 'กำลังลงทะเบียนรายการรอชำระกับระบบ...';
 
-                    clearInterval(qrTimerInterval);
-                    statusBox.style.color = '#00e676';
-                    statusBox.textContent = `✓ ยืนยันเงินเข้าจริงแล้ว +${addedAmount.toLocaleString()} บาท`;
+  const verifyBtn = document.getElementById('verifyPayBtn');
+  verifyBtn.disabled = false;
+  verifyBtn.textContent = 'ตรวจสอบยอดเงินเข้า';
 
-                    setTimeout(() => {
-                        isVerifying = false;
-                        closeQrModal();
-                        document.getElementById('topupAmount').value = '';
-                        const msgEl = document.getElementById('topupMsg');
-                        msgEl.style.color = '#00e676';
-                        msgEl.textContent = `ยืนยันยอดเงินเข้าจริง +${addedAmount.toLocaleString()} บาท เรียบร้อยแล้ว!`;
-                    }, 1000);
-                } else {
-                    isVerifying = false;
-                    verifyBtn.disabled = false;
-                    verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
-                    statusBox.style.color = '#ff6b9d';
-                    statusBox.textContent = '✕ ยังไม่พบยอดเงินเข้าบัญชีเจ้าของ QR กรุณาลองใหม่';
-                }
-            } catch (err) {
-                isVerifying = false;
-                verifyBtn.disabled = false;
-                verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
-                statusBox.style.color = '#ff6b9d';
-                statusBox.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ตรวจสอบยอดเงินไม่สำเร็จ';
-            }
-        }
+  startQrTimer(300);
+  document.getElementById('qrModal').classList.add('active');
 
-        function closeQrModal() {
-            clearInterval(qrTimerInterval);
-            isVerifying = false;
-            pendingTopup = null;
-            document.getElementById('qrModal').classList.remove('active');
-        }
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/create-topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: refCode, user: activeUser, amount })
+    });
+    if (!res.ok) throw new Error('create-topup failed');
+    statusBox.textContent = 'รอการชำระเงิน... เมื่อโอนแล้วกดปุ่มตรวจสอบด้านล่าง';
+  } catch (err) {
+    statusBox.style.color = '#ffea00';
+    statusBox.textContent = 'ลงทะเบียนรายการช้า/ขัดข้อง (เซิร์ฟเวอร์อาจกำลังตื่น) ลองกดตรวจสอบอีกครั้งครับ';
+  }
+}
 
-        function getInstallmentStepAmount(item) {
-            const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
-            const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
-            const baseStep = Number(item.installmentAmount) || Math.ceil(fullPrice / totalPeriods);
-            const remaining = Number(item.remainingAmount || 0);
-            return Math.min(baseStep, remaining);
-        }
+function startQrTimer(seconds) {
+  clearInterval(qrTimerInterval);
+  let remaining = seconds;
+  const timerEl = document.getElementById('qrCountdown');
 
-        function payNextInstallment(bookingIndex) {
-            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-            const item = bookings[bookingIndex];
-            if (!item || item.isFullyPaid || (item.remainingAmount || 0) <= 0) return;
-            const payNow = getInstallmentStepAmount(item);
-            const payNowBig = BigInt(payNow);
-            const balanceBig = getCurrentBalanceBigInt();
-            if (balanceBig < payNowBig) {
-                alert('ยอดเงินคงเหลือไม่เพียงพอสำหรับจ่ายงวดนี้ กรุณาเติมเงินก่อนครับ');
-                return;
-            }
-            setCurrentBalanceBigInt(balanceBig - payNowBig);
-            const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
-            item.paidAmount = (Number(item.paidAmount) || 0) + payNow;
-            item.remainingAmount = Math.max(0, (Number(item.remainingAmount) || 0) - payNow);
-            item.paidPeriods = Math.min(totalPeriods, (Number(item.paidPeriods) || 1) + 1);
-            if (item.remainingAmount === 0) {
-                item.isFullyPaid = true;
-            }
-            bookings[bookingIndex] = item;
-            localStorage.setItem('bookings', JSON.stringify(bookings));
-            renderBookings(true);
-        }
+  function updateText() {
+    const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const secs = String(remaining % 60).padStart(2, '0');
+    timerEl.textContent = `กรุณาชำระภายใน ${mins}:${secs} นาที`;
+  }
 
-        function findUserContact(username) {
-            const key = (username || '').trim().toLowerCase();
-            const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
-            if (map[key] && (map[key].email || map[key].phone)) {
-                return { email: map[key].email || '-', phone: map[key].phone || '-' };
-            }
-            const savedProfile = JSON.parse(localStorage.getItem('profile_' + key) || 'null');
-            if (savedProfile && (savedProfile.email || savedProfile.phone)) {
-                return { email: savedProfile.email || '-', phone: savedProfile.phone || '-' };
-            }
-            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-            const found = users.find(u => (u.username || '').trim().toLowerCase() === key);
-            if (found) {
-                return {
-                    email: (found.email || '').trim() || localStorage.getItem('userEmail') || '-',
-                    phone: (found.phone || '').trim() || localStorage.getItem('userPhone') || '-'
-                };
-            }
-            return {
-                email: localStorage.getItem('userEmail') || '-',
-                phone: localStorage.getItem('userPhone') || '-'
-            };
-        }
+  updateText();
+  qrTimerInterval = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(qrTimerInterval);
+      timerEl.textContent = 'QR Code หมดอายุแล้ว กรุณากดสร้างใหม่';
+      if (pendingTopup) pendingTopup.expired = true;
+      document.getElementById('verifyPayBtn').disabled = true;
+      const statusBox = document.getElementById('verifyStatusBox');
+      statusBox.style.color = '#ff6b9d';
+      statusBox.textContent = 'ไม่พบการชำระเงินภายในเวลาที่กำหนด';
+      return;
+    }
+    updateText();
+  }, 1000);
+}
 
-        function renderBookings(keepOpenState = false) {
-            if (!requireAuth()) return;
-            if (!keepOpenState) {
-                isHistoryOpen = false;
-            }
-            applyHistoryCollapseState();
-            const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
-            const contact = findUserContact(savedUser);
-            document.getElementById('profileName').textContent = savedUser;
-            renderAvatarDisplay(savedUser);
-            document.getElementById('profileMeta').textContent = 'อีเมล: ' + contact.email + ' | เบอร์โทร: ' + contact.phone;
-            updateBalanceDisplay();
+async function verifyTopupPayment() {
+  if (!pendingTopup || isVerifying) return;
+  const statusBox = document.getElementById('verifyStatusBox');
+  const verifyBtn = document.getElementById('verifyPayBtn');
 
-            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-            const listEl = document.getElementById('ticketList');
-            const badgeEl = document.getElementById('ticketCountBadge');
-            badgeEl.textContent = bookings.length + ' รายการ';
+  if (pendingTopup.expired) {
+    statusBox.style.color = '#ff6b9d';
+    statusBox.textContent = 'QR Code หมดอายุแล้ว กรุณาปิดและสร้างรายการใหม่ครับ';
+    return;
+  }
 
-            if (bookings.length === 0) {
-                listEl.innerHTML = `<div class="empty-state">ยังไม่มีประวัติการจองบัตร ลองเลือกคอนเสิร์ตที่ถูกใจจากหน้าจองบัตรได้เลยครับ</div>`;
-                return;
-            }
+  const completedRefs = JSON.parse(localStorage.getItem('completedTopupRefs') || '[]');
+  if (completedRefs.includes(pendingTopup.refCode) || pendingTopup.verified) {
+    statusBox.style.color = '#ff6b9d';
+    statusBox.textContent = 'รายการนี้ถูกตรวจสอบและเติมเงินเข้าระบบไปแล้วครับ';
+    return;
+  }
 
-            const indexedBookings = bookings.map((item, idx) => ({ ...item, realIndex: idx })).reverse();
-            listEl.innerHTML = indexedBookings.map((item) => {
-                const isInstallment = item.paymentMode === 'installment';
-                const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
-                const paidAmount = Number(item.paidAmount || fullPrice);
-                const remainingAmount = isInstallment ? Number(item.remainingAmount || 0) : 0;
-                const totalPeriods = Math.max(1, Number(item.totalPeriods || 1));
-                const paidPeriods = Math.min(totalPeriods, Math.max(1, Number(item.paidPeriods || 1)));
-                const leftPeriods = Math.max(0, totalPeriods - paidPeriods);
-                const isDone = !isInstallment || remainingAmount <= 0 || item.isFullyPaid;
-                const nextStepAmount = getInstallmentStepAmount({ ...item, remainingAmount });
-                const modeBadgeClass = isInstallment ? 'mode-tag-inst' : 'mode-tag-full';
-                const modeBadgeText = isInstallment
-                    ? (isDone ? `ทยอยจ่ายครบ (${totalPeriods}/${totalPeriods} งวด)` : `ทยอยจ่าย (${paidPeriods}/${totalPeriods} งวด)`)
-                    : 'ซื้อราคาเต็มจำนวน';
-                const installmentInfoHtml = isInstallment
-                    ? `<div class="installment-progress-text">จ่ายไปแล้ว ${paidPeriods} งวด | คงเหลือ ${leftPeriods} งวด (ยอดค้าง ${remainingAmount.toLocaleString()} บาท)</div>`
-                    : '';
-                const nextPayBtnHtml = (isInstallment && !isDone)
-                    ? `<button type="button" class="pay-next-btn" onclick="payNextInstallment(${item.realIndex})">จ่ายงวดถัดไป ${nextStepAmount.toLocaleString()} บาท (คงเหลือ ${leftPeriods} งวด)</button>`
-                    : '';
+  isVerifying = true;
+  verifyBtn.disabled = true;
+  verifyBtn.textContent = 'กำลังตรวจสอบ...';
+  statusBox.style.color = '#ffea00';
+  statusBox.textContent = `กำลังตรวจสอบยอดเงินเข้า ${pendingTopup.amount.toLocaleString()} บาท (${pendingTopup.refCode})...`;
 
-                return `
-                    <div class="e-ticket">
-                        <div class="ticket-strip"></div>
-                        <div class="ticket-main">
-                            <div class="ticket-top-row">
-                                <span class="ticket-code">${item.ticketCode || ('#TKT-' + (1001 + item.realIndex))}</span>
-                                <span class="${modeBadgeClass}">${modeBadgeText}</span>
-                            </div>
-                            <div class="ticket-concert">${item.concert || 'CONCERT TICKET'}</div>
-                            <div class="ticket-badges">
-                                <span class="badge-item">โซน: <strong>${item.zone || '-'}</strong></span>
-                                <span class="badge-item">จำนวน: <strong>${item.quantity || 1} ใบ</strong></span>
-                                <span class="badge-item">จ่ายแล้ว: <strong>${paidAmount.toLocaleString()} บ.</strong></span>
-                            </div>
-                            ${installmentInfoHtml}
-                            <div class="ticket-date">ทำรายการเมื่อ: ${item.date || '-'}</div>
-                            ${nextPayBtnHtml}
-                        </div>
-                        <div class="ticket-side">
-                            <div class="side-label">ราคาเต็มทั้งหมด</div>
-                            <div class="side-price">${fullPrice.toLocaleString()} บาท</div>
-                            <div class="side-sub">${isInstallment ? `จ่ายไปแล้ว ${paidPeriods} งวด<br>คงเหลือ ${leftPeriods} งวด` : 'ชำระเต็มจำนวนแล้ว'}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
+  try {
+    const url = `${CHECK_PAYMENT_API}?ref=${encodeURIComponent(pendingTopup.refCode)}&amount=${pendingTopup.amount}&user=${encodeURIComponent(pendingTopup.user)}`;
+    const res = await fetch(url);
+    const data = await res.json();
 
-        window.addEventListener('storage', () => renderBookings(true));
-        window.addEventListener('pageshow', () => renderBookings(true));
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) renderBookings(true);
-        });
-        window.onload = function() {
-            renderBookings(false);
-        };
-    </script>
+    if (data && data.paid === true && Number(data.amount) === Number(pendingTopup.amount)) {
+      completedRefs.push(pendingTopup.refCode);
+      localStorage.setItem('completedTopupRefs', JSON.stringify(completedRefs));
+      pendingTopup.verified = true;
+
+      const addedAmount = Math.floor(Number(pendingTopup.amount));
+      setCurrentBalanceBigInt(getCurrentBalanceBigInt() + BigInt(addedAmount));
+      localStorage.setItem('hasToppedUp_' + getActiveUserKey(), 'true');
+
+      clearInterval(qrTimerInterval);
+      statusBox.style.color = '#00e676';
+      statusBox.textContent = `ยืนยันเงินเข้าจริงแล้ว +${addedAmount.toLocaleString()} บาท`;
+
+      setTimeout(() => {
+        isVerifying = false;
+        closeQrModal();
+        document.getElementById('topupAmount').value = '';
+        const msgEl = document.getElementById('topupMsg');
+        msgEl.style.color = '#00e676';
+        msgEl.textContent = `ยืนยันยอดเงินเข้าจริง +${addedAmount.toLocaleString()} บาท เรียบร้อยแล้ว!`;
+      }, 1000);
+    } else {
+      isVerifying = false;
+      verifyBtn.disabled = false;
+      verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
+      statusBox.style.color = '#ff6b9d';
+      statusBox.textContent = 'ยังไม่พบยอดเงินเข้าบัญชีเจ้าของ QR กรุณาลองใหม่';
+    }
+  } catch (err) {
+    isVerifying = false;
+    verifyBtn.disabled = false;
+    verifyBtn.textContent = 'ตรวจสอบอีกครั้ง';
+    statusBox.style.color = '#ff6b9d';
+    statusBox.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ตรวจสอบยอดเงินไม่สำเร็จ';
+  }
+}
+
+function closeQrModal() {
+  clearInterval(qrTimerInterval);
+  isVerifying = false;
+  pendingTopup = null;
+  document.getElementById('qrModal').classList.remove('active');
+}
+
+function getInstallmentStepAmount(item) {
+  const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
+  const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
+  const baseStep = Number(item.installmentAmount) || Math.ceil(fullPrice / totalPeriods);
+  const remaining = Number(item.remainingAmount || 0);
+  return Math.min(baseStep, remaining);
+}
+
+function payNextInstallment(bookingIndex) {
+  const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+  const item = bookings[bookingIndex];
+  if (!item || item.isFullyPaid || (item.remainingAmount || 0) <= 0) return;
+
+  const payNow = getInstallmentStepAmount(item);
+  const payNowBig = BigInt(payNow);
+  const balanceBig = getCurrentBalanceBigInt();
+  if (balanceBig < payNowBig) {
+    alert('ยอดเงินคงเหลือไม่เพียงพอสำหรับจ่ายงวดนี้ กรุณาเติมเงินก่อนครับ');
+    return;
+  }
+
+  setCurrentBalanceBigInt(balanceBig - payNowBig);
+  const totalPeriods = Math.max(1, Number(item.totalPeriods || 2));
+  item.paidAmount = (Number(item.paidAmount) || 0) + payNow;
+  item.remainingAmount = Math.max(0, (Number(item.remainingAmount) || 0) - payNow);
+  item.paidPeriods = Math.min(totalPeriods, (Number(item.paidPeriods) || 1) + 1);
+  if (item.remainingAmount === 0) {
+    item.isFullyPaid = true;
+  }
+  bookings[bookingIndex] = item;
+  localStorage.setItem('bookings', JSON.stringify(bookings));
+  renderBookings(true);
+}
+
+function findUserContact(username) {
+  const key = (username || '').trim().toLowerCase();
+  const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
+  if (map[key] && (map[key].email || map[key].phone)) {
+    return { email: map[key].email || '-', phone: map[key].phone || '-' };
+  }
+  const savedProfile = JSON.parse(localStorage.getItem('profile_' + key) || 'null');
+  if (savedProfile && (savedProfile.email || savedProfile.phone)) {
+    return { email: savedProfile.email || '-', phone: savedProfile.phone || '-' };
+  }
+  const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+  const found = users.find(u => (u.username || '').trim().toLowerCase() === key);
+  if (found) {
+    return {
+      email: (found.email || '').trim() || localStorage.getItem('userEmail') || '-',
+      phone: (found.phone || '').trim() || localStorage.getItem('userPhone') || '-'
+    };
+  }
+  return {
+    email: localStorage.getItem('userEmail') || '-',
+    phone: localStorage.getItem('userPhone') || '-'
+  };
+}
+
+function renderBookings(keepOpenState = false) {
+  if (!requireAuth()) return;
+  if (!keepOpenState) {
+    isHistoryOpen = false;
+  }
+  applyHistoryCollapseState();
+
+  const savedUser = localStorage.getItem('authUser') || localStorage.getItem('currentUser') || 'ผู้ใช้งาน';
+  const contact = findUserContact(savedUser);
+  document.getElementById('profileName').textContent = savedUser;
+  renderAvatarDisplay(savedUser);
+  document.getElementById('profileMeta').textContent = 'อีเมล: ' + contact.email + ' | เบอร์โทร: ' + contact.phone;
+  updateBalanceDisplay();
+
+  const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+  const listEl = document.getElementById('ticketList');
+  const badgeEl = document.getElementById('ticketCountBadge');
+  badgeEl.textContent = bookings.length + ' รายการ';
+
+  if (bookings.length === 0) {
+    listEl.innerHTML = '<div class="empty-state">ยังไม่มีประวัติการจองบัตร ลองเลือกคอนเสิร์ตที่ถูกใจจากหน้าจองบัตรได้เลยครับ</div>';
+    return;
+  }
+
+  const indexedBookings = bookings.map((item, idx) => ({ ...item, realIndex: idx })).reverse();
+  listEl.innerHTML = indexedBookings.map((item) => {
+    const isInstallment = item.paymentMode === 'installment';
+    const fullPrice = Number(item.totalFullPrice || item.totalPrice || 0);
+    const paidAmount = Number(item.paidAmount || fullPrice);
+    const remainingAmount = isInstallment ? Number(item.remainingAmount || 0) : 0;
+    const totalPeriods = Math.max(1, Number(item.totalPeriods || 1));
+    const paidPeriods = Math.min(totalPeriods, Math.max(1, Number(item.paidPeriods || 1)));
+    const leftPeriods = Math.max(0, totalPeriods - paidPeriods);
+    const isDone = !isInstallment || remainingAmount <= 0 || item.isFullyPaid;
+    const nextStepAmount = getInstallmentStepAmount({ ...item, remainingAmount });
+
+    const modeBadgeClass = isInstallment ? 'mode-tag-inst' : 'mode-tag-full';
+    const modeBadgeText = isInstallment
+      ? (isDone ? `ทยอยจ่ายครบ (${totalPeriods}/${totalPeriods} งวด)` : `ทยอยจ่าย (${paidPeriods}/${totalPeriods} งวด)`)
+      : 'ซื้อราคาเต็มจำนวน';
+
+    const installmentInfoHtml = isInstallment
+      ? `<div class="installment-progress-text">จ่ายไปแล้ว ${paidPeriods} งวด | คงเหลือ ${leftPeriods} งวด (ยอดค้าง ${remainingAmount.toLocaleString()} บาท)</div>`
+      : '';
+
+    const nextPayBtnHtml = (isInstallment && !isDone)
+      ? `<button type="button" class="pay-next-btn" onclick="payNextInstallment(${item.realIndex})">จ่ายงวดถัดไป ${nextStepAmount.toLocaleString()} บาท (คงเหลือ ${leftPeriods} งวด)</button>`
+      : '';
+
+    return `
+      <div class="e-ticket">
+        <div class="ticket-strip"></div>
+        <div class="ticket-main">
+          <div class="ticket-top-row">
+            <span class="ticket-code">${item.ticketCode || ('#TKT-' + (1001 + item.realIndex))}</span>
+            <span class="${modeBadgeClass}">${modeBadgeText}</span>
+          </div>
+          <div class="ticket-concert">${item.concert || 'CONCERT TICKET'}</div>
+          <div class="ticket-badges">
+            <span class="badge-item">โซน: <strong>${item.zone || '-'}</strong></span>
+            <span class="badge-item">จำนวน: <strong>${item.quantity || 1} ใบ</strong></span>
+            <span class="badge-item">จ่ายแล้ว: <strong>${paidAmount.toLocaleString()} บ.</strong></span>
+          </div>
+          ${installmentInfoHtml}
+          <div class="ticket-date">ทำรายการเมื่อ: ${item.date || '-'}</div>
+          ${nextPayBtnHtml}
+        </div>
+        <div class="ticket-side">
+          <div class="side-label">ราคาเต็มทั้งหมด</div>
+          <div class="side-price">${fullPrice.toLocaleString()} บาท</div>
+          <div class="side-sub">${isInstallment ? `จ่ายไปแล้ว ${paidPeriods} งวด<br>คงเหลือ ${leftPeriods} งวด` : 'ชำระเต็มจำนวนแล้ว'}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.addEventListener('storage', () => renderBookings(true));
+window.addEventListener('pageshow', () => renderBookings(true));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) renderBookings(true);
+});
+window.onload = function() {
+  renderBookings(false);
+};
+</script>
 </body>
 </html>
