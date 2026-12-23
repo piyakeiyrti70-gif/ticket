@@ -102,11 +102,22 @@ body {
   border-color: #ff4d6d;
   box-shadow: 0 0 0 2px rgba(255, 77, 109, 0.18);
 }
+.field-input.warning {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.16);
+}
 .field-error {
   margin-top: 6px;
   min-height: 18px;
   font-size: 0.82rem;
+  line-height: 1.45;
   color: #ff4d6d;
+}
+.field-error.warning {
+  color: #fbbf24;
+}
+.field-error.strong {
+  color: #34d399;
 }
 .password-wrapper {
   position: relative;
@@ -218,7 +229,7 @@ body {
     <div class="field-group">
       <label class="field-label" for="regPassword">รหัสผ่าน</label>
       <div class="password-wrapper">
-        <input type="password" class="field-input" id="regPassword" placeholder="ตั้งรหัสผ่าน" autocomplete="new-password" required>
+        <input type="password" class="field-input" id="regPassword" placeholder="ตั้งรหัสผ่าน" autocomplete="new-password" oninput="validatePasswordLive()" required>
         <button type="button" class="toggle-password-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน" title="แสดงหรือซ่อนรหัสผ่าน" onclick="togglePasswordVisibility('regPassword', this)">
           <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -231,6 +242,7 @@ body {
           </svg>
         </button>
       </div>
+      <div class="field-error" id="regPasswordError"></div>
     </div>
     <div class="field-group">
       <label class="field-label" for="regPhone">เบอร์โทรศัพท์</label>
@@ -247,6 +259,77 @@ body {
 </div>
 
 <script>
+const COMMON_WEAK_PASSWORDS = [
+  '1234', '12345', '123456', '1234567', '12345678', '123456789', '1234567890',
+  '111111', '112233', '000000', '222222', '666666', '888888', '999999',
+  'password', 'pass1234', 'qwerty', 'qwerty123', 'abc123', 'abcdef', 'admin', 'admin123'
+];
+
+function evaluatePasswordStrength(password) {
+  const val = String(password || '');
+  const lower = val.toLowerCase();
+  const isAllSameChar = val.length > 0 && /^(.)\1+$/.test(val);
+  const isRepeatedPair = val.length > 0 && /^(.{1,3})\1+$/.test(val);
+  const isCommon = COMMON_WEAK_PASSWORDS.includes(lower);
+
+  const hasLower = /[a-z]/.test(val);
+  const hasUpper = /[A-Z]/.test(val);
+  const hasNumber = /[0-9]/.test(val);
+  const hasSymbol = /[^A-Za-z0-9]/.test(val);
+  const varietyCount = [hasLower, hasUpper, hasNumber, hasSymbol].filter(Boolean).length;
+
+  if (!val) {
+    return { valid: false, level: 'empty', message: '' };
+  }
+
+  if (val.length < 8 || isAllSameChar || isRepeatedPair || isCommon) {
+    return {
+      valid: false,
+      level: 'error',
+      message: 'รหัสผ่านง่ายเกินไป ควรตั้งรหัสผ่านที่รัดกุม (อย่างน้อย 8 ตัวอักษร ไม่ซ้ำกัน และผสมตัวอักษร ตัวเลข หรือสัญลักษณ์)'
+    };
+  }
+
+  if (varietyCount < 2) {
+    return {
+      valid: false,
+      level: 'warning',
+      message: 'รหัสผ่านยังอ่อนแอ ควรตั้งรหัสผ่านที่รัดกุมโดยผสมตัวอักษร ตัวเลข หรือสัญลักษณ์'
+    };
+  }
+
+  return {
+    valid: true,
+    level: 'strong',
+    message: 'รหัสผ่านรัดกุมพร้อมใช้งาน'
+  };
+}
+
+function validatePasswordLive() {
+  const input = document.getElementById('regPassword');
+  const errorEl = document.getElementById('regPasswordError');
+  if (!input || !errorEl) return;
+
+  const result = evaluatePasswordStrength(input.value);
+  input.classList.remove('error', 'warning');
+  errorEl.classList.remove('warning', 'strong');
+
+  if (result.level === 'error') {
+    input.classList.add('error');
+    errorEl.textContent = result.message;
+  } else if (result.level === 'warning') {
+    input.classList.add('warning');
+    errorEl.classList.add('warning');
+    errorEl.textContent = result.message;
+  } else if (result.level === 'strong') {
+    errorEl.classList.add('strong');
+    errorEl.textContent = result.message;
+  } else {
+    errorEl.textContent = '';
+  }
+  return result;
+}
+
 function clearEmailError() {
   const emailInput = document.getElementById('regEmail');
   const emailError = document.getElementById('regEmailError');
@@ -263,6 +346,13 @@ function switchTab(tab) {
   document.getElementById('loginMsg').textContent = '';
   document.getElementById('registerMsg').textContent = '';
   clearEmailError();
+  const pwInput = document.getElementById('regPassword');
+  const pwError = document.getElementById('regPasswordError');
+  if (pwInput) pwInput.classList.remove('error', 'warning');
+  if (pwError) {
+    pwError.classList.remove('warning', 'strong');
+    pwError.textContent = '';
+  }
 }
 
 function togglePasswordVisibility(inputId, btnEl) {
@@ -343,6 +433,13 @@ function handleRegister(event) {
 
   if (!username || !password || !phone || !email) {
     msgEl.textContent = 'กรุณากรอกข้อมูลให้ครบทุกช่องครับ';
+    return;
+  }
+
+  const pwCheck = validatePasswordLive();
+  if (!pwCheck || !pwCheck.valid) {
+    const pwInput = document.getElementById('regPassword');
+    if (pwInput) pwInput.focus();
     return;
   }
 
