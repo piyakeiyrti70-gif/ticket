@@ -143,30 +143,9 @@ body {
   color: #00e5ff;
   background: rgba(255, 255, 255, 0.06);
 }
-.auth-options-row {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  margin-bottom: 14px;
-  font-size: 0.86rem;
-}
-.remember-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #cbd5e1;
-  cursor: pointer;
-  user-select: none;
-}
-.remember-label input {
-  width: 16px;
-  height: 16px;
-  accent-color: #ff2a85;
-  cursor: pointer;
-}
 .submit-btn {
   width: 100%;
-  margin-top: 4px;
+  margin-top: 8px;
   padding: 13px 16px;
   border: none;
   border-radius: 14px;
@@ -186,6 +165,71 @@ body {
   color: #ff6b9d;
 }
 .auth-msg.success { color: #00e676; }
+
+/* Modal ตรงกลางหน้าจอ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 7, 20, 0.82);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+.modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+.modal-box {
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(145deg, #221c47, #14112c);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 22px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #00e5ff;
+  margin-bottom: 8px;
+}
+.modal-desc {
+  font-size: 0.92rem;
+  color: #e5e7eb;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+.modal-btns {
+  display: flex;
+  gap: 10px;
+}
+.btn-no {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-yes {
+  flex: 1.2;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #00f5d4, #00bbf9);
+  color: #07111f;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
@@ -224,14 +268,6 @@ body {
         </button>
       </div>
     </div>
-
-    <div class="auth-options-row">
-      <label class="remember-label">
-        <input type="checkbox" id="rememberCredentials" checked>
-        <span>บันทึกชื่อผู้ใช้และรหัสผ่าน</span>
-      </label>
-    </div>
-
     <button type="submit" class="submit-btn">เข้าสู่ระบบ</button>
     <div class="auth-msg" id="loginMsg"></div>
   </form>
@@ -274,8 +310,34 @@ body {
   </form>
 </div>
 
+<!-- ป๊อปอัปถามบันทึกรหัสผ่าน -->
+<div class="modal-overlay" id="savePassModal">
+  <div class="modal-box">
+    <div class="modal-title">บันทึกรหัสผ่าน</div>
+    <div class="modal-desc">ต้องการบันทึกรหัสผ่านสำหรับบัญชีนี้ไว้ป้อนอัตโนมัติในครั้งถัดไปหรือไม่</div>
+    <div class="modal-btns">
+      <button type="button" class="btn-no" onclick="chooseSavePassword(false)">ไม่บันทึกรหัสผ่าน</button>
+      <button type="button" class="btn-yes" onclick="chooseSavePassword(true)">บันทึกรหัสผ่าน</button>
+    </div>
+  </div>
+</div>
+
+<!-- ป๊อปอัปป้อนรหัสผ่านอัตโนมัติ -->
+<div class="modal-overlay" id="autofillModal">
+  <div class="modal-box">
+    <div class="modal-title">ป้อนรหัสผ่านอัตโนมัติ</div>
+    <div class="modal-desc" id="autofillDesc">พบข้อมูลที่บันทึกไว้ ต้องการวางชื่อผู้ใช้และรหัสผ่านลงในช่องหรือไม่</div>
+    <div class="modal-btns">
+      <button type="button" class="btn-no" onclick="closeAutofillModal()">ไม่ใช้</button>
+      <button type="button" class="btn-yes" onclick="applyAutofillCredentials()">ป้อนรหัสผ่านอัตโนมัติ</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const SAVED_CREDS_KEY = 'concertPassSavedCreds';
+const SAVED_PASSWORDS_MAP_KEY = 'concertPassSavedPasswords';
+const PASS_PREF_MAP_KEY = 'concertPassSavePrefs';
+const LAST_SAVED_USER_KEY = 'concertPassLastSavedUser';
 
 const COMMON_WEAK_PASSWORDS = [
   '1234', '12345', '123456', '1234567', '12345678', '123456789', '1234567890',
@@ -283,25 +345,85 @@ const COMMON_WEAK_PASSWORDS = [
   'password', 'pass1234', 'qwerty', 'qwerty123', 'abc123', 'abcdef', 'admin', 'admin123'
 ];
 
-function loadSavedCredentials() {
+let pendingLoginUser = null;
+let savedAutofillCandidate = null;
+
+function readJsonMap(key) {
   try {
-    const raw = localStorage.getItem(SAVED_CREDS_KEY);
-    if (!raw) return;
-    const creds = JSON.parse(raw);
-    if (creds && creds.username) {
-      document.getElementById('loginUsername').value = creds.username;
-      document.getElementById('loginPassword').value = creds.password || '';
-      document.getElementById('rememberCredentials').checked = true;
-    }
-  } catch (e) {}
+    const parsed = JSON.parse(localStorage.getItem(key) || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (e) {
+    return {};
+  }
 }
 
-function saveCredentials(username, password, remember) {
-  if (remember) {
-    localStorage.setItem(SAVED_CREDS_KEY, JSON.stringify({ username, password }));
-  } else {
-    localStorage.removeItem(SAVED_CREDS_KEY);
+function checkAutofillPrompt() {
+  const savedMap = readJsonMap(SAVED_PASSWORDS_MAP_KEY);
+  const lastUserKey = (localStorage.getItem(LAST_SAVED_USER_KEY) || '').trim().toLowerCase();
+  const candidateKey = lastUserKey && savedMap[lastUserKey] ? lastUserKey : Object.keys(savedMap)[0];
+  if (!candidateKey || !savedMap[candidateKey]) return;
+
+  savedAutofillCandidate = savedMap[candidateKey];
+  document.getElementById('autofillDesc').textContent =
+    `พบข้อมูลที่บันทึกไว้ของบัญชี "${savedAutofillCandidate.username}" ต้องการวางชื่อผู้ใช้และรหัสผ่านลงในช่องหรือไม่`;
+  document.getElementById('autofillModal').classList.add('active');
+}
+
+function closeAutofillModal() {
+  document.getElementById('autofillModal').classList.remove('active');
+}
+
+function applyAutofillCredentials() {
+  if (!savedAutofillCandidate) return;
+  document.getElementById('loginUsername').value = savedAutofillCandidate.username;
+  document.getElementById('loginPassword').value = savedAutofillCandidate.password;
+  closeAutofillModal();
+}
+
+function completeLoginSession(foundUser) {
+  const key = foundUser.username.trim().toLowerCase();
+  localStorage.setItem('authUser', foundUser.username);
+  localStorage.setItem('currentUser', foundUser.username);
+  localStorage.setItem('userEmail', foundUser.email || '-');
+  localStorage.setItem('userPhone', foundUser.phone || '-');
+
+  if (localStorage.getItem('balance_' + key) === null) {
+    localStorage.setItem('balance_' + key, '0');
   }
+  localStorage.setItem('balance', localStorage.getItem('balance_' + key) || '0');
+
+  const msgEl = document.getElementById('loginMsg');
+  msgEl.classList.add('success');
+  msgEl.textContent = 'เข้าสู่ระบบสำเร็จ กำลังพาไปหน้าจองบัตร...';
+  setTimeout(() => window.location.replace('app.html'), 350);
+}
+
+function chooseSavePassword(shouldSave) {
+  document.getElementById('savePassModal').classList.remove('active');
+  if (!pendingLoginUser) return;
+
+  const key = pendingLoginUser.username.trim().toLowerCase();
+  const prefsMap = readJsonMap(PASS_PREF_MAP_KEY);
+  const savedMap = readJsonMap(SAVED_PASSWORDS_MAP_KEY);
+
+  prefsMap[key] = shouldSave ? 'save' : 'nosave';
+  localStorage.setItem(PASS_PREF_MAP_KEY, JSON.stringify(prefsMap));
+
+  if (shouldSave) {
+    savedMap[key] = { username: pendingLoginUser.username, password: pendingLoginUser.password };
+    localStorage.setItem(SAVED_PASSWORDS_MAP_KEY, JSON.stringify(savedMap));
+    localStorage.setItem(LAST_SAVED_USER_KEY, key);
+  } else {
+    delete savedMap[key];
+    localStorage.setItem(SAVED_PASSWORDS_MAP_KEY, JSON.stringify(savedMap));
+    if (localStorage.getItem(LAST_SAVED_USER_KEY) === key) {
+      localStorage.removeItem(LAST_SAVED_USER_KEY);
+    }
+  }
+
+  const userToLogin = pendingLoginUser;
+  pendingLoginUser = null;
+  completeLoginSession(userToLogin);
 }
 
 function evaluatePasswordStrength(password) {
@@ -370,6 +492,7 @@ function switchTab(tab) {
   document.getElementById('loginMsg').textContent = '';
   document.getElementById('registerMsg').textContent = '';
   clearEmailError();
+  if (isLogin) checkAutofillPrompt();
 }
 
 function togglePasswordVisibility(inputId, btnEl) {
@@ -449,20 +572,19 @@ function handleRegister(event) {
   localStorage.setItem('userContactsMap', JSON.stringify(contactsMap));
   localStorage.setItem('profile_' + usernameKey, JSON.stringify({ username, email, phone }));
 
-  saveCredentials(username, password, true);
-  localStorage.setItem('authUser', username);
-  localStorage.setItem('currentUser', username);
-  localStorage.setItem('userEmail', email);
-  localStorage.setItem('userPhone', phone);
-
   if (localStorage.getItem('balance_' + usernameKey) === null) {
     localStorage.setItem('balance_' + usernameKey, '0');
   }
-  localStorage.setItem('balance', localStorage.getItem('balance_' + usernameKey) || '0');
 
-  msgEl.classList.add('success');
-  msgEl.textContent = 'สมัครสมาชิกสำเร็จ กำลังเข้าสู่ระบบ...';
-  setTimeout(() => window.location.replace('app.html'), 500);
+  // ไม่ล็อกอินอัตโนมัติ ให้กลับไปหน้าเข้าสู่ระบบก่อน
+  document.getElementById('registerForm').reset();
+  document.getElementById('regPasswordError').textContent = '';
+  switchTab('login');
+  document.getElementById('loginUsername').value = username;
+  document.getElementById('loginPassword').value = '';
+  const loginMsg = document.getElementById('loginMsg');
+  loginMsg.classList.add('success');
+  loginMsg.textContent = 'สมัครสมาชิกสำเร็จ กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบ';
 }
 
 function handleLogin(event) {
@@ -472,7 +594,6 @@ function handleLogin(event) {
 
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value;
-  const remember = document.getElementById('rememberCredentials').checked;
   const users = getRegisteredUsers();
 
   const found = users.find(
@@ -484,24 +605,25 @@ function handleLogin(event) {
     return;
   }
 
-  saveCredentials(found.username, found.password, remember);
   const key = found.username.trim().toLowerCase();
-  localStorage.setItem('authUser', found.username);
-  localStorage.setItem('currentUser', found.username);
-  localStorage.setItem('userEmail', found.email || '-');
-  localStorage.setItem('userPhone', found.phone || '-');
-
-  if (localStorage.getItem('balance_' + key) === null) {
-    localStorage.setItem('balance_' + key, '0');
+  const prefsMap = readJsonMap(PASS_PREF_MAP_KEY);
+  if (!Object.prototype.hasOwnProperty.call(prefsMap, key)) {
+    pendingLoginUser = found;
+    document.getElementById('savePassModal').classList.add('active');
+    return;
   }
-  localStorage.setItem('balance', localStorage.getItem('balance_' + key) || '0');
 
-  msgEl.classList.add('success');
-  msgEl.textContent = 'เข้าสู่ระบบสำเร็จ กำลังพาไปหน้าจองบัตร...';
-  setTimeout(() => window.location.replace('app.html'), 400);
+  if (prefsMap[key] === 'save') {
+    const savedMap = readJsonMap(SAVED_PASSWORDS_MAP_KEY);
+    savedMap[key] = { username: found.username, password: found.password };
+    localStorage.setItem(SAVED_PASSWORDS_MAP_KEY, JSON.stringify(savedMap));
+    localStorage.setItem(LAST_SAVED_USER_KEY, key);
+  }
+
+  completeLoginSession(found);
 }
 
-window.addEventListener('DOMContentLoaded', loadSavedCredentials);
+window.addEventListener('DOMContentLoaded', checkAutofillPrompt);
 </script>
 </body>
 </html>
