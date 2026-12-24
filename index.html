@@ -113,12 +113,8 @@ body {
   line-height: 1.45;
   color: #ff4d6d;
 }
-.field-error.warning {
-  color: #fbbf24;
-}
-.field-error.strong {
-  color: #34d399;
-}
+.field-error.warning { color: #fbbf24; }
+.field-error.strong { color: #34d399; }
 .password-wrapper {
   position: relative;
   display: flex;
@@ -142,15 +138,35 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
 }
 .toggle-password-btn:hover {
   color: #00e5ff;
   background: rgba(255, 255, 255, 0.06);
 }
+.auth-options-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+}
+.remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  cursor: pointer;
+  user-select: none;
+}
+.remember-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: #ff2a85;
+  cursor: pointer;
+}
 .submit-btn {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 4px;
   padding: 13px 16px;
   border: none;
   border-radius: 14px;
@@ -160,14 +176,8 @@ body {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35);
-  transition: transform 0.15s ease, filter 0.2s ease;
 }
-.submit-btn:hover {
-  filter: brightness(1.08);
-}
-.submit-btn:active {
-  transform: scale(0.98);
-}
+.submit-btn:hover { filter: brightness(1.08); }
 .auth-msg {
   margin-top: 14px;
   min-height: 22px;
@@ -175,9 +185,7 @@ body {
   text-align: center;
   color: #ff6b9d;
 }
-.auth-msg.success {
-  color: #00e676;
-}
+.auth-msg.success { color: #00e676; }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
@@ -203,7 +211,7 @@ body {
       <label class="field-label" for="loginPassword">รหัสผ่าน</label>
       <div class="password-wrapper">
         <input type="password" class="field-input" id="loginPassword" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required>
-        <button type="button" class="toggle-password-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน" title="แสดงหรือซ่อนรหัสผ่าน" onclick="togglePasswordVisibility('loginPassword', this)">
+        <button type="button" class="toggle-password-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน" onclick="togglePasswordVisibility('loginPassword', this)">
           <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
@@ -216,6 +224,14 @@ body {
         </button>
       </div>
     </div>
+
+    <div class="auth-options-row">
+      <label class="remember-label">
+        <input type="checkbox" id="rememberCredentials" checked>
+        <span>บันทึกชื่อผู้ใช้และรหัสผ่าน</span>
+      </label>
+    </div>
+
     <button type="submit" class="submit-btn">เข้าสู่ระบบ</button>
     <div class="auth-msg" id="loginMsg"></div>
   </form>
@@ -230,7 +246,7 @@ body {
       <label class="field-label" for="regPassword">รหัสผ่าน</label>
       <div class="password-wrapper">
         <input type="password" class="field-input" id="regPassword" placeholder="ตั้งรหัสผ่าน" autocomplete="new-password" oninput="validatePasswordLive()" required>
-        <button type="button" class="toggle-password-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน" title="แสดงหรือซ่อนรหัสผ่าน" onclick="togglePasswordVisibility('regPassword', this)">
+        <button type="button" class="toggle-password-btn" aria-label="แสดงหรือซ่อนรหัสผ่าน" onclick="togglePasswordVisibility('regPassword', this)">
           <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
@@ -259,11 +275,34 @@ body {
 </div>
 
 <script>
+const SAVED_CREDS_KEY = 'concertPassSavedCreds';
+
 const COMMON_WEAK_PASSWORDS = [
   '1234', '12345', '123456', '1234567', '12345678', '123456789', '1234567890',
   '111111', '112233', '000000', '222222', '666666', '888888', '999999',
   'password', 'pass1234', 'qwerty', 'qwerty123', 'abc123', 'abcdef', 'admin', 'admin123'
 ];
+
+function loadSavedCredentials() {
+  try {
+    const raw = localStorage.getItem(SAVED_CREDS_KEY);
+    if (!raw) return;
+    const creds = JSON.parse(raw);
+    if (creds && creds.username) {
+      document.getElementById('loginUsername').value = creds.username;
+      document.getElementById('loginPassword').value = creds.password || '';
+      document.getElementById('rememberCredentials').checked = true;
+    }
+  } catch (e) {}
+}
+
+function saveCredentials(username, password, remember) {
+  if (remember) {
+    localStorage.setItem(SAVED_CREDS_KEY, JSON.stringify({ username, password }));
+  } else {
+    localStorage.removeItem(SAVED_CREDS_KEY);
+  }
+}
 
 function evaluatePasswordStrength(password) {
   const val = String(password || '');
@@ -271,17 +310,13 @@ function evaluatePasswordStrength(password) {
   const isAllSameChar = val.length > 0 && /^(.)\1+$/.test(val);
   const isRepeatedPair = val.length > 0 && /^(.{1,3})\1+$/.test(val);
   const isCommon = COMMON_WEAK_PASSWORDS.includes(lower);
-
   const hasLower = /[a-z]/.test(val);
   const hasUpper = /[A-Z]/.test(val);
   const hasNumber = /[0-9]/.test(val);
   const hasSymbol = /[^A-Za-z0-9]/.test(val);
   const varietyCount = [hasLower, hasUpper, hasNumber, hasSymbol].filter(Boolean).length;
 
-  if (!val) {
-    return { valid: false, level: 'empty', message: '' };
-  }
-
+  if (!val) return { valid: false, level: 'empty', message: '' };
   if (val.length < 8 || isAllSameChar || isRepeatedPair || isCommon) {
     return {
       valid: false,
@@ -289,7 +324,6 @@ function evaluatePasswordStrength(password) {
       message: 'รหัสผ่านง่ายเกินไป ควรตั้งรหัสผ่านที่รัดกุม (อย่างน้อย 8 ตัวอักษร ไม่ซ้ำกัน และผสมตัวอักษร ตัวเลข หรือสัญลักษณ์)'
     };
   }
-
   if (varietyCount < 2) {
     return {
       valid: false,
@@ -297,23 +331,15 @@ function evaluatePasswordStrength(password) {
       message: 'รหัสผ่านยังอ่อนแอ ควรตั้งรหัสผ่านที่รัดกุมโดยผสมตัวอักษร ตัวเลข หรือสัญลักษณ์'
     };
   }
-
-  return {
-    valid: true,
-    level: 'strong',
-    message: 'รหัสผ่านรัดกุมพร้อมใช้งาน'
-  };
+  return { valid: true, level: 'strong', message: 'รหัสผ่านรัดกุมพร้อมใช้งาน' };
 }
 
 function validatePasswordLive() {
   const input = document.getElementById('regPassword');
   const errorEl = document.getElementById('regPasswordError');
-  if (!input || !errorEl) return;
-
   const result = evaluatePasswordStrength(input.value);
   input.classList.remove('error', 'warning');
   errorEl.classList.remove('warning', 'strong');
-
   if (result.level === 'error') {
     input.classList.add('error');
     errorEl.textContent = result.message;
@@ -331,10 +357,8 @@ function validatePasswordLive() {
 }
 
 function clearEmailError() {
-  const emailInput = document.getElementById('regEmail');
-  const emailError = document.getElementById('regEmailError');
-  if (emailInput) emailInput.classList.remove('error');
-  if (emailError) emailError.textContent = '';
+  document.getElementById('regEmail').classList.remove('error');
+  document.getElementById('regEmailError').textContent = '';
 }
 
 function switchTab(tab) {
@@ -346,27 +370,14 @@ function switchTab(tab) {
   document.getElementById('loginMsg').textContent = '';
   document.getElementById('registerMsg').textContent = '';
   clearEmailError();
-  const pwInput = document.getElementById('regPassword');
-  const pwError = document.getElementById('regPasswordError');
-  if (pwInput) pwInput.classList.remove('error', 'warning');
-  if (pwError) {
-    pwError.classList.remove('warning', 'strong');
-    pwError.textContent = '';
-  }
 }
 
 function togglePasswordVisibility(inputId, btnEl) {
   const input = document.getElementById(inputId);
-  if (!input || !btnEl) return;
   const nextIsText = input.type === 'password';
   input.type = nextIsText ? 'text' : 'password';
-
-  const openIcon = btnEl.querySelector('.eye-open');
-  const closedIcon = btnEl.querySelector('.eye-closed');
-  if (openIcon && closedIcon) {
-    openIcon.style.display = nextIsText ? 'none' : 'block';
-    closedIcon.style.display = nextIsText ? 'block' : 'none';
-  }
+  btnEl.querySelector('.eye-open').style.display = nextIsText ? 'none' : 'block';
+  btnEl.querySelector('.eye-closed').style.display = nextIsText ? 'block' : 'none';
   btnEl.style.color = nextIsText ? '#00e5ff' : '#9ca3af';
 }
 
@@ -387,35 +398,16 @@ function isEmailAlreadyRegistered(email, excludeUsername = '') {
   const targetEmail = normalizeEmail(email);
   const excludeKey = (excludeUsername || '').trim().toLowerCase();
   if (!targetEmail) return false;
-
   const users = getRegisteredUsers();
-  const hitInUsers = users.some((u) => {
-    const uKey = (u.username || '').trim().toLowerCase();
-    if (excludeKey && uKey === excludeKey) return false;
-    return normalizeEmail(u.email) === targetEmail;
-  });
-  if (hitInUsers) return true;
-
+  if (users.some((u) => (u.username || '').trim().toLowerCase() !== excludeKey && normalizeEmail(u.email) === targetEmail)) {
+    return true;
+  }
   try {
     const map = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
-    const hitInMap = Object.entries(map).some(([k, v]) => {
-      if (excludeKey && String(k).trim().toLowerCase() === excludeKey) return false;
-      return v && normalizeEmail(v.email) === targetEmail;
-    });
-    if (hitInMap) return true;
+    if (Object.entries(map).some(([k, v]) => String(k).trim().toLowerCase() !== excludeKey && v && normalizeEmail(v.email) === targetEmail)) {
+      return true;
+    }
   } catch (e) {}
-
-  for (let i = 0; i < localStorage.length; i++) {
-    const key = localStorage.key(i);
-    if (!key || !key.startsWith('profile_')) continue;
-    const ownerKey = key.replace('profile_', '').trim().toLowerCase();
-    if (excludeKey && ownerKey === excludeKey) continue;
-    try {
-      const prof = JSON.parse(localStorage.getItem(key) || 'null');
-      if (prof && normalizeEmail(prof.email) === targetEmail) return true;
-    } catch (e) {}
-  }
-
   return false;
 }
 
@@ -431,36 +423,25 @@ function handleRegister(event) {
   const phone = document.getElementById('regPhone').value.trim();
   const email = document.getElementById('regEmail').value.trim();
 
-  if (!username || !password || !phone || !email) {
-    msgEl.textContent = 'กรุณากรอกข้อมูลให้ครบทุกช่องครับ';
-    return;
-  }
-
   const pwCheck = validatePasswordLive();
-  if (!pwCheck || !pwCheck.valid) {
-    const pwInput = document.getElementById('regPassword');
-    if (pwInput) pwInput.focus();
+  if (!pwCheck.valid) {
+    document.getElementById('regPassword').focus();
     return;
   }
 
   const users = getRegisteredUsers();
   const usernameKey = username.toLowerCase();
-  const existsUsername = users.some((u) => (u.username || '').trim().toLowerCase() === usernameKey);
-  if (existsUsername) {
+  if (users.some((u) => (u.username || '').trim().toLowerCase() === usernameKey)) {
     msgEl.textContent = 'ชื่อผู้ใช้นี้ถูกใช้งานไปแล้ว กรุณาใช้ชื่ออื่นครับ';
     return;
   }
-
   if (isEmailAlreadyRegistered(email, username)) {
-    const emailInput = document.getElementById('regEmail');
-    const emailError = document.getElementById('regEmailError');
-    if (emailInput) emailInput.classList.add('error');
-    if (emailError) emailError.textContent = 'อีเมลนี้ถูกใช้งานไปแล้ว';
+    document.getElementById('regEmail').classList.add('error');
+    document.getElementById('regEmailError').textContent = 'อีเมลนี้ถูกใช้งานไปแล้ว';
     return;
   }
 
-  const newUser = { username, password, phone, email };
-  users.push(newUser);
+  users.push({ username, password, phone, email });
   localStorage.setItem('registeredUsers', JSON.stringify(users));
 
   const contactsMap = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
@@ -468,6 +449,7 @@ function handleRegister(event) {
   localStorage.setItem('userContactsMap', JSON.stringify(contactsMap));
   localStorage.setItem('profile_' + usernameKey, JSON.stringify({ username, email, phone }));
 
+  saveCredentials(username, password, true);
   localStorage.setItem('authUser', username);
   localStorage.setItem('currentUser', username);
   localStorage.setItem('userEmail', email);
@@ -480,9 +462,7 @@ function handleRegister(event) {
 
   msgEl.classList.add('success');
   msgEl.textContent = 'สมัครสมาชิกสำเร็จ กำลังเข้าสู่ระบบ...';
-  setTimeout(() => {
-    window.location.replace('app.html');
-  }, 500);
+  setTimeout(() => window.location.replace('app.html'), 500);
 }
 
 function handleLogin(event) {
@@ -492,6 +472,7 @@ function handleLogin(event) {
 
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value;
+  const remember = document.getElementById('rememberCredentials').checked;
   const users = getRegisteredUsers();
 
   const found = users.find(
@@ -503,19 +484,12 @@ function handleLogin(event) {
     return;
   }
 
+  saveCredentials(found.username, found.password, remember);
   const key = found.username.trim().toLowerCase();
   localStorage.setItem('authUser', found.username);
   localStorage.setItem('currentUser', found.username);
   localStorage.setItem('userEmail', found.email || '-');
   localStorage.setItem('userPhone', found.phone || '-');
-
-  const contactsMap = JSON.parse(localStorage.getItem('userContactsMap') || '{}');
-  contactsMap[key] = {
-    username: found.username,
-    email: found.email || '-',
-    phone: found.phone || '-'
-  };
-  localStorage.setItem('userContactsMap', JSON.stringify(contactsMap));
 
   if (localStorage.getItem('balance_' + key) === null) {
     localStorage.setItem('balance_' + key, '0');
@@ -524,10 +498,10 @@ function handleLogin(event) {
 
   msgEl.classList.add('success');
   msgEl.textContent = 'เข้าสู่ระบบสำเร็จ กำลังพาไปหน้าจองบัตร...';
-  setTimeout(() => {
-    window.location.replace('app.html');
-  }, 400);
+  setTimeout(() => window.location.replace('app.html'), 400);
 }
+
+window.addEventListener('DOMContentLoaded', loadSavedCredentials);
 </script>
 </body>
 </html>
